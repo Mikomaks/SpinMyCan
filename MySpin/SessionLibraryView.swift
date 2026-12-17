@@ -1006,7 +1006,7 @@ enum SessionShareHelper {
     static func sharePoster(_ img: UIImage, for s: SessionSummary) {
         let df = DateFormatter(); df.dateFormat = "yyyy-MM-dd_HH-mm"
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("MySpin_\(df.string(from: s.startTime)).png")
+            .appendingPathComponent("SpinMyCan_\(df.string(from: s.startTime)).png")
         if let data = img.pngData() {
             try? data.write(to: url)
             present(items: [url])

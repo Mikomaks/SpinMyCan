@@ -76,7 +76,7 @@ final class NavManager: NSObject, ObservableObject {
                 if let dest {
                     self.navigate(to: dest, name: name, from: coord)
                 } else {
-                    self.statusNote = String(localized: "Link bez współrzędnych — użyj Udostępnij → MySpin Nawiguj")
+                    self.statusNote = String(localized: "Link bez współrzędnych — użyj Udostępnij → SpinMyCan Nawiguj")
                 }
             }
         }.resume()

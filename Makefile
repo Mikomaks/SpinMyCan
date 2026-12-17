@@ -17,6 +17,7 @@
 #   make fw-key    → klucz do podpisu (raz; plik poza repozytorium, płytka poznaje go przy fw-flash)
 #   make fw-flash → skompiluj i wgraj program płytki CAN (płytka na USB)
 #   make fw-monitor → podgląd tego, co płytka wypisuje na USB
+#   make icon     → regenerate the app icon (tools/generate_icon.swift)
 #   make clean    → usuń DerivedData
 #
 # WERYFIKACJA WYNIKU (ważne):
@@ -66,7 +67,7 @@ VIDEO_OUT = MySpin/video_tt.mjpg
 # Film wbudowany jest opcjonalny (nie ma go w repozytorium): bez pliku źródłowego build go pomija.
 VIDEO_DEP = $(if $(wildcard $(VIDEO_SRC)),$(VIDEO_OUT),)
 
-.PHONY: all build install clean-old-builds launch refresh expiry clear-profiles restore-profiles devices sim sim-build sim-launch log clean canlogs cancheck can-test can-cap can-panel video fw-build fw-key fw-bundle fw-flash fw-monitor
+.PHONY: all build install clean-old-builds launch refresh expiry clear-profiles restore-profiles devices sim sim-build sim-launch log clean canlogs cancheck can-test can-cap can-panel video fw-build fw-key fw-bundle fw-flash fw-monitor icon
 
 # ── Domyślny cel: build → install → launch ──────────────────────────────────
 all: install launch
@@ -346,6 +347,9 @@ fw-flash:
 	@PORT=$$(ls /dev/cu.usbmodem* 2>/dev/null | head -1); \
 	if [ -z "$$PORT" ]; then echo -e "$(RED)❌ Płytka nie jest podłączona przez USB$(RESET)"; exit 1; fi; \
 	cd $(FW_DIR) && pio run -e waveshare-s3-can -t upload --upload-port $$PORT
+
+icon:
+	@swift tools/generate_icon.swift
 
 fw-monitor:
 	@PORT=$$(ls /dev/cu.usbmodem* 2>/dev/null | head -1); \

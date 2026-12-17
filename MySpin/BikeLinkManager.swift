@@ -672,7 +672,7 @@ final class BikeLinkManager: NSObject, ObservableObject {
             switch self {
             case .off:          return String(localized: "Wyłączony")
             case .bluetoothOff: return String(localized: "Bluetooth w telefonie jest wyłączony")
-            case .unauthorized: return String(localized: "Brak zgody na Bluetooth (Ustawienia → MySpin)")
+            case .unauthorized: return String(localized: "Brak zgody na Bluetooth (Ustawienia → SpinMyCan)")
             case .unsupported:  return String(localized: "To urządzenie nie obsługuje Bluetooth LE")
             case .searching:    return String(localized: "Czekam na płytkę (włącz zapłon)")
             case .connecting:   return String(localized: "Łączę…")
