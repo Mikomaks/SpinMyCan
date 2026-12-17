@@ -1,13 +1,13 @@
 {
   "sourceLanguage": "pl",
   "strings": {
-    "✓ Cel zapisany — otwórz MySpin": {
+    "✓ Cel zapisany — otwórz SpinMyCan": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "✓ Destination saved — open MySpin"
+            "value": "✓ Destination saved — open SpinMyCan"
           }
         }
       }

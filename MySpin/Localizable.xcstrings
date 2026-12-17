@@ -738,13 +738,13 @@
         }
       }
     },
-    "Brak zgody na Bluetooth (Ustawienia → MySpin)": {
+    "Brak zgody na Bluetooth (Ustawienia → SpinMyCan)": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bluetooth permission denied (Settings → MySpin)"
+            "value": "Bluetooth permission denied (Settings → SpinMyCan)"
           }
         }
       }
@@ -1794,13 +1794,13 @@
         }
       }
     },
-    "Link bez współrzędnych — użyj Udostępnij → MySpin Nawiguj": {
+    "Link bez współrzędnych — użyj Udostępnij → SpinMyCan Nawiguj": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Link has no coordinates — use Share → MySpin Navigate"
+            "value": "Link has no coordinates — use Share → SpinMyCan Navigate"
           }
         }
       }
@@ -4907,13 +4907,13 @@
         }
       }
     },
-    "Wskaż folder na iCloud Drive (np. utwórz „MySpin”), a apka będzie tam kopiować trasy i zwalniać miejsce w telefonie.": {
+    "Wskaż folder na iCloud Drive (np. utwórz „SpinMyCan”), a apka będzie tam kopiować trasy i zwalniać miejsce w telefonie.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick a folder in iCloud Drive (e.g. create “MySpin”) and the app will copy routes there and free up space on your phone."
+            "value": "Pick a folder in iCloud Drive (e.g. create “SpinMyCan”) and the app will copy routes there and free up space on your phone."
           }
         }
       }

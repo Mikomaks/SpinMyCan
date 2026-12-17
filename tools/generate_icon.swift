@@ -1,6 +1,8 @@
 #!/usr/bin/env swift
-// generate_icon.swift — ikona MySpin: tachometr
-// Uruchom: swift generate_icon.swift
+// generate_icon.swift — SpinMyCan app icon: a tachometer.
+// Run: make icon   (or: swift tools/generate_icon.swift)
+// Draws a full-bleed, opaque 1024×1024 square — iOS rounds the corners itself and an
+// icon with transparency is rejected.
 
 import CoreGraphics
 import Foundation
@@ -32,17 +34,15 @@ func drawIcon(size: CGFloat) -> CGImage? {
         data: nil, width: s, height: s,
         bitsPerComponent: 8, bytesPerRow: s * 4,
         space: CGColorSpaceCreateDeviceRGB(),
-        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue   // opaque: icons must not have alpha
     ) else { return nil }
 
     let cx = size / 2
     let cy = size / 2   // środek = (size/2, size/2) — tak samo w obu układach
 
-    // ── Zaokrąglone tło ──
-    let cr = size * 0.225
+    // ── Background: the whole square (iOS applies its own corner mask) ──
     let bgPath = CGMutablePath()
-    bgPath.addRoundedRect(in: CGRect(x:0, y:0, width:size, height:size),
-                          cornerWidth: cr, cornerHeight: cr)
+    bgPath.addRect(CGRect(x: 0, y: 0, width: size, height: size))
     ctx.saveGState()
     ctx.addPath(bgPath)
     ctx.clip()
@@ -166,7 +166,7 @@ func drawIcon(size: CGFloat) -> CGImage? {
     //
     // Pozycje podane jako Y od DOŁU obrazka (CG natural):
     //   "RPM"    → cy + size*0.085   (trochę powyżej centrum)
-    //   "mySPIN" → size * 0.17       (dolna część, z marginesem)
+    //   "SpinMyCan" → size * 0.165   (lower part, with a margin)
 
     func drawLabel(_ text: String, fontName: String, ptSize: CGFloat,
                    color: CGColor, centerX: CGFloat, baselineFromBottom: CGFloat) {
@@ -191,9 +191,9 @@ func drawIcon(size: CGFloat) -> CGImage? {
               centerX: cx,
               baselineFromBottom: cy + size * 0.085)
 
-    drawLabel("mySPIN",
+    drawLabel("SpinMyCan",
               fontName: "Helvetica Neue Bold",
-              ptSize: size * 0.072,
+              ptSize: size * 0.066,
               color: textLight,
               centerX: cx,
               baselineFromBottom: size * 0.165)
@@ -215,28 +215,15 @@ func savePNG(_ img: CGImage, to url: URL) {
 
 // MARK: — Main
 
-let project = URL(fileURLWithPath: #file).deletingLastPathComponent()
+let project = URL(fileURLWithPath: #file).deletingLastPathComponent().deletingLastPathComponent()
 let iconDir  = project.appendingPathComponent("MySpin/Assets.xcassets/AppIcon.appiconset")
 
-let sizes: [(CGFloat, String)] = [
-    (1024, "icon_1024.png"),
-    ( 180, "icon_180.png"),
-    ( 167, "icon_167.png"),
-    ( 152, "icon_152.png"),
-    ( 120, "icon_120.png"),
-    (  87, "icon_87.png"),
-    (  80, "icon_80.png"),
-    (  76, "icon_76.png"),
-    (  60, "icon_60.png"),
-    (  58, "icon_58.png"),
-    (  40, "icon_40.png"),
-    (  29, "icon_29.png"),
-    (  20, "icon_20.png"),
-]
+// The asset catalog uses one 1024 px image (iOS scales it down for every size).
+let sizes: [(CGFloat, String)] = [(1024, "icon_1024.png")]
 
-print("\n🎨 Generuję ikonę MySpin...\n")
+print("\n🎨 Generating the SpinMyCan icon...\n")
 for (sz, nm) in sizes {
     if let img = drawIcon(size: sz) { savePNG(img, to: iconDir.appendingPathComponent(nm)) }
-    else { print("⚠️  Błąd: \(nm)") }
+    else { print("⚠️  Failed: \(nm)") }
 }
-print("\n🏁 Gotowe → \(iconDir.path)\n")
+print("\n🏁 Done → \(iconDir.path)\n")

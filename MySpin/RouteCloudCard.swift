@@ -29,7 +29,7 @@ struct RouteCloudCard: View {
                 .buttonStyle(.bordered)
                 .disabled(cloud.busy)
             } else {
-                Text("Wskaż folder na iCloud Drive (np. utwórz „MySpin”), a apka będzie tam kopiować trasy i zwalniać miejsce w telefonie.")
+                Text("Wskaż folder na iCloud Drive (np. utwórz „SpinMyCan”), a apka będzie tam kopiować trasy i zwalniać miejsce w telefonie.")
                     .font(.caption).foregroundStyle(.secondary)
                 Button { pickFolder = true } label: {
                     Label("Wybierz folder", systemImage: "folder.badge.plus")
