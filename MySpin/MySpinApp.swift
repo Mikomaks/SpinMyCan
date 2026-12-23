@@ -15,7 +15,11 @@ struct MySpinApp: App {
     }
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
+            if let mode = ProcessInfo.processInfo.environment["LIB_UI"] { DebugLibraryRoot(mode: mode) } else { ContentView() }
+            #else
             ContentView()
+            #endif
         }
     }
 }

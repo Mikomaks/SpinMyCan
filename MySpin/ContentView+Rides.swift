@@ -151,13 +151,12 @@ extension ContentView {
                         }
                     } label: {
                         HStack(spacing: 10) {
-                            Image(systemName: "play.circle.fill")
-                                .font(.title3)
-                                .foregroundColor(.purple)
+                            RouteThumb(lines: rideDigests.digests[meta.id]?.lines ?? []).frame(width: 46, height: 46)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(libRowTitle(meta))
+                                Text(rideDigests.title(meta))
                                     .font(.system(size: 13, weight: .semibold))
-                                    .foregroundColor(.primary)
+                                    .foregroundColor(.primary).lineLimit(1)
+                                Text(libRowTitle(meta)).font(.caption2).foregroundColor(.secondary)
                                 Text(libRowSubtitle(meta))
                                     .font(.system(size: 10, design: .monospaced))
                                     .foregroundColor(.secondary)
