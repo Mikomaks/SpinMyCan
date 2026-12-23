@@ -264,7 +264,7 @@ sim-build: $(VIDEO_DEP)
 sim-launch:
 	@echo -e "$(YELLOW)▶ Uruchamiam Simulator + instaluję...$(RESET)"
 	@open -a Simulator 2>/dev/null; sleep 1
-	@UDID=$$(xcrun simctl list devices available | grep "$(SIM_NAME)" | head -1 \
+	@UDID=$$(xcrun simctl list devices available | grep "^ *$(SIM_NAME) (" | head -1 \
 		| grep -o '[A-F0-9-]\{36\}'); \
 	APP=$$(find $(SIM_DERIVED) -name "$(SCHEME).app" -not -path "*/PlugIns/*" 2>/dev/null | head -1); \
 	if [ -z "$$UDID" ]; then echo -e "$(RED)❌ Nie znalazłem symulatora „$(SIM_NAME)\"$(RESET)"; exit 1; fi; \
@@ -338,7 +338,7 @@ test: sim-build
 	@$(MAKE) -s -j3 sim-test can-test strings
 
 sim-test:
-	@tools/sim_selftest.sh $(SIM_DERIVED)/Build/Products/Debug-iphonesimulator/$(SCHEME).app
+	@tools/sim_selftest.sh $(SIM_DERIVED)/Build/Products/Debug-iphonesimulator/$(SCHEME).app "$(SIM_NAME)"
 
 strings:
 	@python3 tools/strings_check.py
