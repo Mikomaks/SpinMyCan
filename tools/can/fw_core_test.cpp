@@ -141,7 +141,7 @@ static void testGolden() {
     c.secondTick();
     c.seq = 7;
     bridge::Telemetry p = c.telemetry(1100, false);
-    // Identyczne bajty jak `tele` w MySpin/FeatureSelfTest.swift (testBikeLink).
+    // Identyczne bajty jak `tele` w SpinMyCan/FeatureSelfTest.swift (testBikeLink).
     const uint8_t expect[18] = {2, 0x07, 0x18, 0x15, 40, 0x54, 0xE2, 0x74,
                                 0x48, 0x80, 0x3F, 0x6D, 0x6C, 0x85, 0x84, 0x03, 7, bridge::FW_VERSION};
     std::string got;
@@ -151,7 +151,7 @@ static void testGolden() {
           p.flags2 == 0 && p.coolant == 0xC4 && p.switches == 0 && p.tps[0] == 4 && p.wheel[0] == 0 && p.cruise == 0, got);
 
     // Część rozszerzona (FW 4): prawdziwe ramki z testów na postoju 2026-10-10.
-    // Identyczne bajty jak `teleExt` w MySpin/FeatureSelfTest.swift.
+    // Identyczne bajty jak `teleExt` w SpinMyCan/FeatureSelfTest.swift.
     const uint8_t fEngine[8] = {0x07, 0x08, 0x56, 0x82, 0x51, 0xC0, 1, 0};   // 1800 obr/min, gaz 346/690, bieg 2, przepustnica 327
     const uint8_t fLean[8]   = {0x75, 0x46, 0x80, 0, 0xBE, 0x04, 1, 0};      // płyn 190 → 88,75 °C, sprzęgło wciśnięte
     const uint8_t fWheel[8]  = {0x2E, 0xE0, 0x2F, 0xA8, 0, 0, 1, 0};         // koła 12000 i 12200

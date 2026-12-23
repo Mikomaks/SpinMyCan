@@ -2,7 +2,7 @@
 """Narzędzia do rozszyfrowywania magistrali CAN motocykla (GSX-S1000GX).
 
 Czyta dwa formaty:
-  * log z apki MySpin (Documents/canlogs/can_*.csv): linie C (ramki, 10 Hz na ID),
+  * log z apki SpinMyCan (Documents/canlogs/can_*.csv): linie C (ramki, 10 Hz na ID),
     P (telefon: prędkość GPS, przechył, wysokość…), L (zgubione pakiety), M (znaczniki)
   * `candump -l` z Raspberry Pi: (czas) can0 ID#DANE
 

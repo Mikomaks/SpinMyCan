@@ -9,7 +9,7 @@ tym łukiem to z definicji nie opona.
 import glob, math, os
 from PIL import Image
 
-A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "MySpin", "Assets.xcassets")
+A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "SpinMyCan", "Assets.xcassets")
 
 def cap(name):
     p = glob.glob(f"{A}/{name}.imageset/*.png")[0]

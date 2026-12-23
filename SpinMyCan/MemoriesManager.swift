@@ -58,7 +58,7 @@ final class MemoriesManager: NSObject, ObservableObject {
     private var index  = 0
     private var cache  = [String: UIImage]()     // localIdentifier → obraz (okno prefetch)
     private var advanceTimer: DispatchSourceTimer?
-    private let imgQueue = DispatchQueue(label: "MySpin.memories", qos: .utility)
+    private let imgQueue = DispatchQueue(label: "SpinMyCan.memories", qos: .utility)
     private let manager = PHImageManager.default()
     private var isRunning = false
     private let slideSeconds: Double = 7.0        // ile trzyma jeden kadr

@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.mikomaks.myspin</string>
+		<string>group.com.mikomaks.spinmycan</string>
 	</array>
 </dict>
 </plist>

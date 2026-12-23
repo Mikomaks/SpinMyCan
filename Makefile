@@ -1,4 +1,4 @@
-# Makefile — MySpin iOS
+# Makefile — SpinMyCan iOS
 # Użycie:
 #   make          → build + install + uruchom (fizyczny telefon)
 #   make build    → tylko build (telefon)
@@ -35,8 +35,8 @@ SHELL := /bin/bash
 #   DEVELOPMENT_TEAM = ABCDE12345
 -include local.mk
 
-SCHEME        = MySpin
-BUNDLE_ID     = wassup.MySpin
+SCHEME        = SpinMyCan
+BUNDLE_ID     = com.mikomaks.spinmycan
 # UDID telefonu: xcrun devicectl list devices (albo w local.mk, albo: make install DEVICE_UDID=...)
 DEVICE_UDID  ?= TWOJ-UDID-TELEFONU
 # Zespół podpisu Apple (Xcode ▸ Settings ▸ Accounts) — w local.mk; pusty = ten z projektu Xcode
@@ -46,7 +46,7 @@ DEVELOPMENT_TEAM ?=
 DERIVED_DATA  = /tmp/SpinMyCan_build
 BUILD_LOG     = /tmp/SpinMyCan_build.log
 # Projekt leży na Pulpicie synchronizowanym z iCloud. Gdy iCloud (fileproviderd) mieli,
-# trzyma blokadę na MySpin.xcodeproj i xcodebuild czeka bez końca, nic nie pisząc.
+# trzyma blokadę na SpinMyCan.xcodeproj i xcodebuild czeka bez końca, nic nie pisząc.
 # Dlatego budujemy z kopii poza iCloud (rsync kopiuje tylko zmienione pliki, sekundy).
 SRC_COPY      = /tmp/SpinMyCan_src
 SYNC_SRC      = mkdir -p $(SRC_COPY) && rsync -a --delete --exclude .git --exclude canlogs \
@@ -64,7 +64,7 @@ SIM_DERIVED   = /tmp/SpinMyCan_sim
 
 # Klatki dla ekranu „Wideo TT” (reguła niżej, przy `video`)
 VIDEO_SRC = video/isle_of_man_tt.mp4
-VIDEO_OUT = MySpin/video_tt.mjpg
+VIDEO_OUT = SpinMyCan/video_tt.mjpg
 # Film wbudowany jest opcjonalny (nie ma go w repozytorium): bez pliku źródłowego build go pomija.
 VIDEO_DEP = $(if $(wildcard $(VIDEO_SRC)),$(VIDEO_OUT),)
 
@@ -142,7 +142,7 @@ install: clear-profiles build
 	@$(MAKE) --no-print-directory clean-old-builds
 
 # ── Sprzątanie po udanej instalacji ─────────────────────────────────────────
-# Stare buildy MySpin z Xcode (DerivedData; nasze buildy są w $(DERIVED_DATA) i zostają,
+# Stare buildy SpinMyCan z Xcode (DerivedData; nasze buildy są w $(DERIVED_DATA) i zostają,
 # żeby kolejne szły szybko) oraz pliki systemu iPhone'a (iOS DeviceSupport, ~5–6 GB na
 # wersję iOS) — WSZYSTKIE: do instalacji nie są potrzebne (devicectl wgrywa bez nich),
 # służą tylko do debugowania w Xcode, a Xcode ściąga je od nowa przy podpięciu kablem.
@@ -201,8 +201,8 @@ expiry:
 	@APP=$$(find $(DERIVED_DATA) -name "$(SCHEME).app" -not -path "*/PlugIns/*" 2>/dev/null | head -1); \
 	if [ -z "$$APP" ] || [ ! -f "$$APP/embedded.mobileprovision" ]; then \
 		echo -e "$(YELLOW)   Brak zbudowanej apki — uruchom: make build$(RESET)"; exit 0; fi; \
-	security cms -D -i "$$APP/embedded.mobileprovision" > /tmp/myspin_prof.plist 2>/dev/null; \
-	EXP=$$(/usr/libexec/PlistBuddy -c "Print :ExpirationDate" /tmp/myspin_prof.plist 2>/dev/null); \
+	security cms -D -i "$$APP/embedded.mobileprovision" > /tmp/spinmycan_prof.plist 2>/dev/null; \
+	EXP=$$(/usr/libexec/PlistBuddy -c "Print :ExpirationDate" /tmp/spinmycan_prof.plist 2>/dev/null); \
 	EXP_TS=$$(date -j -f "%a %b %d %H:%M:%S %Z %Y" "$$EXP" +%s 2>/dev/null); \
 	NOW_TS=$$(date +%s); \
 	DAYS=$$(( ($$EXP_TS - $$NOW_TS) / 86400 )); \
@@ -353,7 +353,7 @@ fw-key:
 	@/usr/bin/python3 tools/fw_bundle.py key
 
 fw-bundle: fw-build
-	@/usr/bin/python3 tools/fw_bundle.py sign $(FW_DIR)/.pio/build/waveshare-s3-can/firmware.bin MySpin
+	@/usr/bin/python3 tools/fw_bundle.py sign $(FW_DIR)/.pio/build/waveshare-s3-can/firmware.bin SpinMyCan
 
 fw-flash:
 	@PORT=$$(ls /dev/cu.usbmodem* 2>/dev/null | head -1); \

@@ -1,6 +1,6 @@
 // TachoLogo.swift
 // The app's logo, drawn: main screen, home-screen widget, Dynamic Island.
-// The same file is in MySpin/ and in ride_widget/ (tools/imports_check.py compares them).
+// The same file is in SpinMyCan/ and in ride_widget/ (tools/imports_check.py compares them).
 
 import SwiftUI
 

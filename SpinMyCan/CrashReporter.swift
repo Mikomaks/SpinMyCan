@@ -16,7 +16,7 @@
 //
 // Pull z urządzenia:
 //  xcrun devicectl device copy from --device <UDID> --domain-type appDataContainer \
-//    --domain-identifier wassup.MySpin --source Documents/crashes --destination .
+//    --domain-identifier com.mikomaks.spinmycan --source Documents/crashes --destination .
 
 import Foundation
 import Darwin
@@ -80,7 +80,7 @@ enum CrashReporter {
     // MARK: — Zapis / odczyt
 
     private static func write(_ text: String) {
-        let full = "=== MySpin crash @ \(ISO8601DateFormatter().string(from: Date())) ===\n\(text)\n"
+        let full = "=== SpinMyCan crash @ \(ISO8601DateFormatter().string(from: Date())) ===\n\(text)\n"
         try? full.write(to: crashURL, atomically: true, encoding: .utf8)
     }
 

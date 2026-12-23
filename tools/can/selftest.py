@@ -68,7 +68,7 @@ def write_log(path, r, bike_lean_alive=True):
     gps_alt = r["alt"][(np.arange(n) // 10) * 10]
 
     with open(path, "w") as f:
-        f.write("# MySpin CAN log v1, start 2026-10-10T10:00:00Z (dane sztuczne)\n")
+        f.write("# SpinMyCan CAN log v1, start 2026-10-10T10:00:00Z (dane sztuczne)\n")
         f.write("M,0.000,start testu\n")
         for i in range(n):
             ti, ms, c = t[i], int(t[i] * 1000) + 5000, i % 16

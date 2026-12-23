@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Przerabia film na gotowe klatki JPEG dla wyświetlacza motocykla (ekran „Wideo TT”).
 
-    tools/video_frames.py video/isle_of_man_tt.mp4 MySpin/video_tt.mjpg
+    tools/video_frames.py video/isle_of_man_tt.mp4 SpinMyCan/video_tt.mjpg
 
 Po co: apka nie dekoduje filmu w telefonie. Odtwarzacz iOS (AVPlayer) i odświeżanie
 ekranu (CADisplayLink) stają, gdy telefon jest zablokowany albo apka jest w tle — a tak

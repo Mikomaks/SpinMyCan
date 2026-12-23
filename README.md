@@ -180,8 +180,8 @@ GPS track on a map).
 
 Requirements: macOS with Xcode 26, an iPhone on iOS 26, Python 3; PlatformIO for the board.
 
-1. In Xcode set your own signing team for the `MySpin`, `ride_widget` and `share_extension`
-   targets, and your own identifiers (`wassup.MySpin…`, `group.com.mikomaks.myspin`).
+1. In Xcode set your own signing team for the `SpinMyCan`, `ride_widget` and `share_extension`
+   targets, and your own identifiers (`com.mikomaks.spinmycan…`, `group.com.mikomaks.spinmycan`).
 2. Simulator: `make sim-build`
 3. Phone: `make install DEVICE_UDID=<UDID>` (UDID: `xcrun devicectl list devices`)
 4. Board (optional): `make fw-key` (once — your own update signing key), then
@@ -191,7 +191,7 @@ The built-in video for the "Video" screen is optional: `video/isle_of_man_tt.mp4
 (ffmpeg) — or add your own videos in the app from Photos / Files.
 
 The images in this README are made by the app itself: `README_SHOTS=1` in the simulator
-(`MySpin/ReadmeMedia.swift`), and `tools/readme_media.sh` turns them into animations.
+(`SpinMyCan/ReadmeMedia.swift`), and `tools/readme_media.sh` turns them into animations.
 </details>
 
 ## 📜 Interoperability and licenses

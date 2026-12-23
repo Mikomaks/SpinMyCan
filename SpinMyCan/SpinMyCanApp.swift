@@ -1,10 +1,10 @@
-// MySpinApp.swift
+// SpinMyCanApp.swift
 // Punkt wejścia aplikacji
 
 import SwiftUI
 
 @main
-struct MySpinApp: App {
+struct SpinMyCanApp: App {
     // Potrzebny WYŁĄCZNIE do blokady orientacji w trybie pasażera.
     // Domyślnie trzyma pion — czyli zachowanie głównej apki bez zmian.
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate

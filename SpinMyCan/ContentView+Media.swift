@@ -147,7 +147,7 @@ extension ContentView {
                     Text("Wymaga bezpłatnego Spotify Developer Account:")
                         .font(.caption)
                         .foregroundColor(.secondary)
-                    Text("1. developer.spotify.com → utwórz app\n2. Redirect URI: wassup-myspin://spotify-callback\n3. Wklej Client ID poniżej")
+                    Text("1. developer.spotify.com → utwórz app\n2. Redirect URI: spinmycan://spotify-callback\n3. Wklej Client ID poniżej")
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundColor(.secondary)
                         .padding(6)

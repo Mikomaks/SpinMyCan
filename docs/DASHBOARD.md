@@ -17,7 +17,7 @@ dash**. The grid is 4 × 3. Tap a tile in the list to add it, drag it on the pre
 shows on the motorcycle at once. Tiles marked *CAN board* stay empty without the board.
 
 For developers: a tile is a case of `DashTile.Kind` with its allowed sizes, and a drawing in
-`FrameRenderer.draw(_ t: DashTile, in:)` (`MySpin/CustomLayout.swift`).
+`FrameRenderer.draw(_ t: DashTile, in:)` (`SpinMyCan/CustomLayout.swift`).
 
 ## The ghost on segments
 

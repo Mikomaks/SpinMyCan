@@ -1,4 +1,4 @@
-// Mostek CAN -> BLE dla MySpin.
+// Mostek CAN -> BLE dla SpinMyCan.
 //
 // Płytka słucha szyny napędowej GSX-S1000GX (500 kb/s) i 30 razy na sekundę
 // wysyła do telefonu obroty, gaz, bieg, kąt przechyłu i przyspieszenia przez

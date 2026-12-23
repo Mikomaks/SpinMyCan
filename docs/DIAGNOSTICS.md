@@ -96,6 +96,6 @@ lists before and after, the replies and the transmission counters.
 - SAE J1979 / ISO 15031-5 — OBD services (`03` read stored codes, `04` clear)
 - ISO 15765-4 — OBD on CAN: addresses, timing; ISO 15765-2 — multi-frame replies
 - SAE J2012 — trouble code format and the generic code list
-- Code: `MySpin/ObdDiagnostics.swift`, `MySpin/BikeLinkManager.swift` (section "Trouble codes"),
-  `firmware/can-ble-bridge/src/diag_core.h`; tests: `MySpin/FeatureSelfTest.swift`,
+- Code: `SpinMyCan/ObdDiagnostics.swift`, `SpinMyCan/BikeLinkManager.swift` (section "Trouble codes"),
+  `firmware/can-ble-bridge/src/diag_core.h`; tests: `SpinMyCan/FeatureSelfTest.swift`,
   `tools/can/fw_core_test.cpp`

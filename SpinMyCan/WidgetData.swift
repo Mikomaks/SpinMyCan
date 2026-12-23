@@ -1,6 +1,6 @@
 // WidgetData.swift
 // What the home-screen widget shows, handed over by the app through the App Group.
-// The same file is in MySpin/ and in ride_widget/ (tools/imports_check.py compares them).
+// The same file is in SpinMyCan/ and in ride_widget/ (tools/imports_check.py compares them).
 
 import Foundation
 
@@ -21,7 +21,7 @@ struct WidgetData: Codable, Equatable {
     var seasonRides = 0
     var ride: Ride?
 
-    static var folder: URL? { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.mikomaks.myspin") }
+    static var folder: URL? { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.mikomaks.spinmycan") }
     static func mapURL(dark: Bool, in folder: URL? = folder) -> URL? { folder?.appendingPathComponent(dark ? "last_ride_dark.jpg" : "last_ride_light.jpg") }
 
     static func load(from folder: URL? = folder) -> WidgetData? {

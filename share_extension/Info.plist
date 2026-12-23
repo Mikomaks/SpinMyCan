@@ -5,12 +5,12 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>MySpin Nawiguj</string>
+	<string>SpinMyCan Nawiguj</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key>
 		<dict>
-			<!-- Pokazuj MySpin w share sheet dla 1 linku (Apple Maps) lub tekstu z linkiem -->
+			<!-- Pokazuj SpinMyCan w share sheet dla 1 linku (Apple Maps) lub tekstu z linkiem -->
 			<key>NSExtensionActivationRule</key>
 			<dict>
 				<key>NSExtensionActivationSupportsWebURLWithMaxCount</key>

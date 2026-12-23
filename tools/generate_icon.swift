@@ -218,7 +218,7 @@ func savePNG(_ img: CGImage, to url: URL) {
 // MARK: — Main
 
 let project = URL(fileURLWithPath: #file).deletingLastPathComponent().deletingLastPathComponent()
-let iconDir  = project.appendingPathComponent("MySpin/Assets.xcassets/AppIcon.appiconset")
+let iconDir  = project.appendingPathComponent("SpinMyCan/Assets.xcassets/AppIcon.appiconset")
 
 // The asset catalog uses one 1024 px image (iOS scales it down for every size).
 let sizes: [(CGFloat, String)] = [(1024, "icon_1024.png")]

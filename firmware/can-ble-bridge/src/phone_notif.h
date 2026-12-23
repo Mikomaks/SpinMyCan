@@ -5,7 +5,7 @@
 // paired Bluetooth accessory through ANCS — the same way a smartwatch gets them. The board
 // is that accessory. It does not interpret anything: it subscribes to the two ANCS
 // characteristics and passes the raw bytes on to the app over NOTIF_UUID; the app parses
-// them (MySpin/PhoneNotifications.swift, covered by FeatureSelfTest) and writes ANCS
+// them (SpinMyCan/PhoneNotifications.swift, covered by FeatureSelfTest) and writes ANCS
 // commands back through the board.
 //
 // Rules:

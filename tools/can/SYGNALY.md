@@ -7,7 +7,7 @@ To jest opis dla ludzi. Źródłem prawdy dla programów jest tabela `KNOWN` w
 [canlog.py](canlog.py); test [verify_decode.py](verify_decode.py) sprawdza ją na
 wycinkach prawdziwych nagrań z katalogu [dowody/](dowody/) (`make can-test`).
 Przy każdej zmianie tutaj trzeba zmienić też `KNOWN`, a jeśli sygnał idzie do apki —
-`firmware/can-ble-bridge/src/bridge_core.h` i `MySpin/BikeLinkManager.swift`.
+`firmware/can-ble-bridge/src/bridge_core.h` i `SpinMyCan/BikeLinkManager.swift`.
 
 Zapis: bajty liczone od 0; słowa 16-bitowe są big-endian (starszy bajt pierwszy);
 „górna/dolna połówka” = starsze/młodsze 4 bity bajtu. W większości ramek bajt 6 to
@@ -140,9 +140,9 @@ Płytka (program od wersji 4) wysyła 20 razy na sekundę pakiet 48 bajtów: pie
 jak dotąd (obroty, gaz, bieg, przechył, przyspieszenia), dalej surowe bajty ramek
 `1A5`, `1A1`, `19D`, `221`, `17D`, `231`, `331`, `335`, `1AD`, `32D`, `341`. Układ pakietu
 jest opisany na początku `firmware/can-ble-bridge/src/main.cpp`, a przeliczenia robi
-apka w `BikeTelemetry.parse` (`MySpin/BikeLinkManager.swift`) — zmiana skali nie wymaga
+apka w `BikeTelemetry.parse` (`SpinMyCan/BikeLinkManager.swift`) — zmiana skali nie wymaga
 więc wgrywania płytki. Wspólny wektor testowy: `tools/can/fw_core_test.cpp` i
-`MySpin/FeatureSelfTest.swift` (`teleExt`).
+`SpinMyCan/FeatureSelfTest.swift` (`teleExt`).
 
 Na desce (od apki v1.12.0): tryb jazdy z trakcją, płyn chłodzący, pasek gazu, powietrze
 w nagłówku, słupki ugięcia zawieszenia, przechył bez obcinania. Prędkość z przedniego

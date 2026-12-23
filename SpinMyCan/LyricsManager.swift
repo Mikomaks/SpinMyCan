@@ -99,7 +99,7 @@ final class LyricsManager: ObservableObject {
         var req = URLRequest(url: url)
         req.timeoutInterval = 8
         // LRCLIB prosi o identyfikujący User-Agent.
-        req.setValue("MySpin/1.0 (motorcycle dashboard; github.com/mikomaks)", forHTTPHeaderField: "User-Agent")
+        req.setValue("SpinMyCan/1.0 (motorcycle dashboard; github.com/mikomaks)", forHTTPHeaderField: "User-Agent")
         task = URLSession.shared.dataTask(with: req) { data, _, _ in
             let obj = data.flatMap { try? JSONSerialization.jsonObject(with: $0) }
             DispatchQueue.main.async { done(obj) }
