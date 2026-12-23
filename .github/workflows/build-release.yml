@@ -20,7 +20,9 @@ jobs:
       run: python3 tools/strings_check.py && python3 tools/imports_check.py
     - name: Xcode version
       run: xcodebuild -version
-    - name: Build (simulator, no-sign)
+    # Signed to run locally (no account needed): without a signature there is no App Group,
+    # and the app could not hand data to the widget.
+    - name: Build (simulator)
       run: |
         xcodebuild build \
           -project MySpin.xcodeproj \
@@ -28,8 +30,7 @@ jobs:
           -configuration Debug \
           -destination 'generic/platform=iOS Simulator' \
           -derivedDataPath build/ci \
-          ONLY_ACTIVE_ARCH=YES ARCHS=arm64 \
-          CODE_SIGNING_ALLOWED=NO
+          ONLY_ACTIVE_ARCH=YES ARCHS=arm64
     - name: Self-tests in the simulator
       run: tools/sim_selftest.sh build/ci/Build/Products/Debug-iphonesimulator/MySpin.app
 

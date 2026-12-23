@@ -21,6 +21,9 @@ RULES = {
     "CoreBluetooth": (r"\bCB(?:Central|Peripheral|UUID|Characteristic|Advertisement)\w*", set()),
 }
 
+# Files compiled into both the app and the widget.
+TWINS = ["RideActivityAttributes.swift", "TachoLogo.swift", "WidgetData.swift"]
+
 
 def main():
     fix, bad = "--fix" in sys.argv, 0
@@ -38,6 +41,10 @@ def main():
                 src = src[:last.end()] + f"import {module}\n" + src[last.end():]
         if fix:
             open(path, "w", encoding="utf-8").write(src)
+    for name in TWINS:
+        if open(f"MySpin/{name}").read() != open(f"ride_widget/{name}").read():
+            print(f"{name}: the copies in MySpin/ and ride_widget/ differ")
+            return 1
     print(f"imports: {bad} missing" + (" (added)" if fix and bad else ""))
     return 1 if bad and not fix else 0
 

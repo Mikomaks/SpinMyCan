@@ -73,6 +73,7 @@ z czujnika motocykla.
   wynik ([jak to działa](docs/DIAGNOSTICS.md), po angielsku)
 - **Gra**: wąż 🐍 z rekordem (na postoju, proszę)
 - **Dynamic Island** i ekran blokady z prędkością i biegiem
+- **Widget na ekranie początkowym**: ostatnia trasa na mapie albo przebieg motocykla (czytany przez płytkę CAN)
 - Jasny i ciemny motyw (skrót ▲▼▲▼ na joysticku); dwie czcionki deski: gładka zaokrąglona albo
   ostra pikselowa 1:1 z wyświetlaczem
 
@@ -104,6 +105,8 @@ sygnałów i lista kodów błędów.
 | Sezon | Twoje drogi | Plakat sezonu | Zakręty |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/media/app_stats.jpg" width="200"> | <img src="docs/media/app_roads.jpg" width="200"> | <img src="docs/media/app_season.jpg" width="200"> | <img src="docs/media/app_corners.jpg" width="200"> |
+
+<p align="center"><img src="docs/media/app_widget.jpg" width="404" alt="Widget: ostatnia trasa"></p>
 
 ### Plakat trasy
 

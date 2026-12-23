@@ -65,6 +65,7 @@ extension ContentView {
     /// Once a second: is there anything the rider should know about?
     func checkAlerts() {
         let b = bikeLink.snapshot().flatMap { $0.simulated ? nil : $0 }
+        if let km = b?.odometer { Odometer().note(km) }
         let device = UIDevice.current
         if !device.isBatteryMonitoringEnabled { device.isBatteryMonitoringEnabled = true }
         let input = DashAlerts.Input(coolantC: b?.coolantC, airC: b?.airC ?? weather.temperatureC, speedKmh: motion.speedKmh,

@@ -36,6 +36,9 @@ extension ContentView {
                              NavStop(name: "Szczawnica", coord: .init(latitude: 49.4237, longitude: 20.4869))])
             }
         }
+        #if targetEnvironment(simulator)
+        if ProcessInfo.processInfo.environment["HOME_DEMO"] != nil { debugSeedHome() }
+        #endif
         if ProcessInfo.processInfo.environment["DASH_SHOT"] != nil { FrameRenderer.debugWriteDashShots() }
         if ProcessInfo.processInfo.environment["EDITOR_UI"] != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { showLayoutEditor = true } }
         if ProcessInfo.processInfo.environment["FALL_UI"] != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { fallAlarm.begin() } }
@@ -151,5 +154,17 @@ extension ContentView {
             }
         }
     }
+
+    #if targetEnvironment(simulator)
+    /// HOME_DEMO=1: a made-up season and mileage, only where there is nothing yet.
+    /// HOME_DEMO=wifi|ride: also the step of the big button.
+    func debugSeedHome() {
+        if storage.library.isEmpty { for s in FeatureSelfTest.demoSeason().suffix(12) { try? storage.save(s) } }
+        if Odometer().km == nil { Odometer().note(12_480) }
+        let mode = ProcessInfo.processInfo.environment["HOME_DEMO"]
+        if mode == "wifi" { wifiSSID = "MOTO-1234"; wifiPassword = "demo" }
+        if mode == "ride" { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { startRide() } }
+    }
+    #endif
 }
 #endif

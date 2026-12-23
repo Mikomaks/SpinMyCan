@@ -42,6 +42,10 @@ struct ContentView: View {
     @StateObject var videoProvider = VideoFrameProvider()
     @ObservedObject var storage  = SessionStorage.shared
     @ObservedObject var rideDigests = RideDigestStore.shared
+    @ObservedObject var widgetFeed = WidgetFeed.shared
+    @Environment(\.colorScheme) var scheme
+    /// Sensors opened by hand on the main screen while not riding.
+    @State var showLive = false
 
     // Podsumowanie sesji — gdy non-nil wyświetlamy RideSheet (ten sam widok co trasa z biblioteki)
     @State var sessionSummary:      SessionSummary? = nil
@@ -188,11 +192,9 @@ struct ContentView: View {
                         appHeader
                         if ProvisioningInfo.isExpiringSoon { expiryWarningCard }
 
+                        rideCard.id("ride")
+                        if ridingNow { liveCard.id("live") }
                         heroCard.id("hero")
-                        statusPills
-                        if wifiSSID != nil, !session.tcpState.isConnected { wifiHintCard }
-                        liveCard.id("live")
-
                         screenStrip.id("screens")
                         if activeScreen == DashboardScreen.performance.rawValue { perfCard }
                         if activeScreen == DashboardScreen.navigation.rawValue
@@ -202,18 +204,10 @@ struct ContentView: View {
                         if activeScreen == DashboardScreen.video.rawValue {
                             VideoPlaylistCard(video: videoProvider)
                         }
-
-                        recorderCard.id("ride")
-                        segmentsCard.id("segments")
-                        libraryCard.id("library")
+                        lastRideCard.id("library")
                         musicCard
-
-                        Button { openSettings() } label: {
-                            LinkRow(title: String(localized: "Ustawienia i diagnostyka"), icon: "gearshape.fill", tint: .secondary)
-                        }
-                        .buttonStyle(.plain)
-                        .card(padding: 6)
-                        .id("settings")
+                        moreCard.id("settings")
+                        if showLive, !ridingNow { liveCard.id("live") }
 
                     }
                     .padding(.horizontal, 16)
@@ -299,7 +293,12 @@ struct ContentView: View {
         .onAppear { setup() }
         // Digests for the library and statistics; the first pass waits until the app has settled.
         .onChange(of: storage.library) { rideDigests.refresh(storage.library) }
-        .task { try? await Task.sleep(for: .seconds(4)); rideDigests.refresh(storage.library) }
+        .onChange(of: rideDigests.pending) { _, left in if left == nil { refreshWidget() } }
+        .task {
+            refreshWidget()
+            try? await Task.sleep(for: .seconds(4))
+            rideDigests.refresh(storage.library)
+        }
         // Połączenie z motocyklem = BT aktywne LUB deska (TCP) połączona.
         // BT (iAP2) to w mySPIN głównie kanał handshake — po aktywacji deska jedzie
         // po WiFi/TCP, a BT bywa „nieaktywne" mimo normalnej jazdy. Dlatego stanem
@@ -320,6 +319,7 @@ struct ContentView: View {
         // ── Background task: trzyma app żywą gdy zminimalizowana ──
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
             startBackgroundTask()
+            refreshWidget()          // mileage after the ride
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
             endBackgroundTask()

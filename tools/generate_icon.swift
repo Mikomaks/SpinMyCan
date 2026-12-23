@@ -179,7 +179,9 @@ func drawIcon(size: CGFloat) -> CGImage? {
         let line = CTLineCreateWithAttributedString(aStr)
         let b    = CTLineGetBoundsWithOptions(line, .useOpticalBounds)
         ctx.saveGState()
-        ctx.translateBy(x: centerX - b.width/2, y: baselineFromBottom)
+        // The text position survives restoreGState: without this every label starts where the last one ended.
+        ctx.textPosition = .zero
+        ctx.translateBy(x: centerX - b.midX, y: baselineFromBottom)
         CTLineDraw(line, ctx)
         ctx.restoreGState()
     }

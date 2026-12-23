@@ -34,16 +34,11 @@ extension ContentView {
     /// Wersja zostaje na widoku — po niej widać, która kompilacja jest na telefonie.
     var appHeader: some View {
         HStack(spacing: 12) {
-            Image(systemName: "motorcycle.fill")
-                .font(.system(size: 20, weight: .bold))
-                .foregroundStyle(.white)
+            TachoLogo()
+                .padding(9)
                 .frame(width: 48, height: 48)
-                .background(
-                    LinearGradient(colors: [Color(red: 1.0, green: 0.30, blue: 0.26), AppStyle.accent,
-                                            Color(red: 0.55, green: 0.03, blue: 0.10)],
-                                   startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .shadow(color: AppStyle.accent.opacity(0.35), radius: 8, y: 4)
+                .background(Tacho.bg, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(.white.opacity(0.14)))
 
             VStack(alignment: .leading, spacing: 1) {
                 Text("SpinMyCan")
@@ -96,7 +91,7 @@ extension ContentView {
                     .fill(session.tcpState.isConnected ? Color.green : Color.gray.opacity(0.5))
                     .frame(width: 7, height: 7)
                 Text(session.tcpState.isConnected
-                     ? String(localized: "Na wyświetlaczu motocykla · \(session.framesSent) klatek")
+                     ? String(localized: "Na wyświetlaczu motocykla")
                      : String(localized: "Podgląd — tak będzie wyglądać deska"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -162,33 +157,163 @@ extension ContentView {
         .buttonStyle(.plain)
     }
 
-    /// Motocykl podał swoją sieć WiFi, a obraz jeszcze nie leci — trzeba do niej dołączyć.
-    var wifiHintCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            CardHeader(String(localized: "Dołącz do WiFi motocykla"), icon: "wifi", tint: .green)
-            Text("Motocykl czeka w sieci \(wifiSSID ?? ""). Hasło skopiuję do schowka — wybierz tę sieć w ustawieniach i wklej.")
-                .font(.caption).foregroundColor(.secondary)
-            Button {
-                if let pw = wifiPassword {
-                    UIPasteboard.general.string = pw
-                    wifiConnectStatus = String(localized: "✅ Hasło w schowku — wybierz \(wifiSSID ?? "") i wklej")
+    // MARK: — Ride: the one big button
+
+    /// What the big button does next.
+    enum HomeStep: Equatable { case ride, joinWifi, stop }
+    static func homeStep(recording: Bool, imageOn: Bool, wifiKnown: Bool) -> HomeStep {
+        recording ? .stop : (wifiKnown && !imageOn ? .joinWifi : .ride)
+    }
+
+    /// The connection in one sentence, and what to do about it.
+    var connectionText: (title: String, hint: String) {
+        if session.tcpState.isConnected { return (String(localized: "Połączono z motocyklem"), String(localized: "Obraz jest na wyświetlaczu.")) }
+        if recorder.isRecording {
+            return (recorder.isPaused ? String(localized: "Trasa wstrzymana") : String(localized: "Nagrywam trasę"),
+                    recorder.isPaused ? String(localized: "Ruszy dalej, gdy motocykl wróci.") : String(localized: "Bez wyświetlacza motocykla."))
+        }
+        if wifiSSID != nil { return (String(localized: "Motocykl czeka w WiFi"), String(localized: "Hasło skopiuję — w ustawieniach wybierz sieć \(wifiSSID ?? "") i wklej.")) }
+        if bt.state.isActive { return (String(localized: "Łączę z motocyklem…"), String(localized: "Bluetooth działa, czekam na sieć WiFi motocykla.")) }
+        return (String(localized: "Motocykl niepołączony"),
+                autoRecord ? String(localized: "Włącz zapłon — telefon połączy się sam i zacznie nagrywać trasę.")
+                           : String(localized: "Włącz zapłon — telefon połączy się sam."))
+    }
+
+    var rideCard: some View {
+        let step = Self.homeStep(recording: recorder.isRecording, imageOn: session.tcpState.isConnected, wifiKnown: wifiSSID != nil)
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: 12) {
+                Circle().fill(bikeStatus.color).frame(width: 11, height: 11).padding(.top, 6)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(connectionText.title).font(.system(.title3, design: .rounded).weight(.bold))
+                    Text(connectionText.hint).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
-                if let url = URL(string: "App-Prefs:root=WIFI"),
-                   UIApplication.shared.canOpenURL(url) {
-                    UIApplication.shared.open(url)
-                } else if let url = URL(string: UIApplication.openSettingsURLString) {
-                    UIApplication.shared.open(url)
+                Spacer(minLength: 0)
+            }
+            if recorder.isRecording {
+                HStack(spacing: 0) {
+                    StatTile(label: recorder.isPaused ? String(localized: "PAUZA") : String(localized: "CZAS"), value: motionFmtTime(recorder.recordingSec),
+                             color: recorder.isPaused ? .orange : .primary)
+                    StatTile(label: "KM", value: String(format: "%.1f", recorder.currentDistKm))
+                    StatTile(label: "MAX KM/H", value: "\(Int(recorder.maxSpeedKmh))")
+                    StatTile(label: "MAX L / P", value: String(format: "%.0f°/%.0f°", recorder.maxLeanLeft, recorder.maxLeanRight))
+                }
+                .padding(.vertical, 10)
+                .background(AppStyle.inset, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            Button {
+                switch step {
+                case .stop:     if let s = recorder.stop() { sessionSummary = s }
+                case .joinWifi: joinBikeWifi()
+                case .ride:     startRide()
                 }
             } label: {
-                Label("Otwórz ustawienia WiFi", systemImage: "wifi.circle.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity).padding(.vertical, 6)
+                Label(step == .stop ? String(localized: "Zakończ jazdę") : step == .joinWifi ? String(localized: "Połącz z motocyklem") : String(localized: "Jedź"),
+                      systemImage: step == .stop ? "stop.fill" : step == .joinWifi ? "wifi" : "motorcycle.fill")
+                    .font(.system(size: 22, weight: .heavy, design: .rounded))
+                    .frame(maxWidth: .infinity).frame(height: 64)
+                    .foregroundStyle(step == .stop ? Color(.systemBackground) : .white)
+                    .background(step == .stop ? AnyShapeStyle(Color(.label)) : AnyShapeStyle((step == .joinWifi ? Color.green : AppStyle.accent).gradient),
+                                in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
-            .buttonStyle(.borderedProminent)
-            .tint(.green)
+            .buttonStyle(.plain)
+            if step == .joinWifi {
+                Button("Jedź bez deski") { startRide() }
+                    .font(.subheadline.weight(.semibold)).tint(.secondary).frame(maxWidth: .infinity)
+            }
+            if let status = wifiConnectStatus, step == .joinWifi { Text(status).font(.caption).foregroundStyle(.green) }
+            statusPills
         }
         .card()
     }
+
+    /// Recording by hand; with the ignition on it starts by itself.
+    func startRide() {
+        sensorsManuallyStopped = false
+        if !motion.isActive { motion.start() }
+        recorder.start()
+    }
+
+    /// iOS lets no app join a network by itself here: the password goes to the clipboard, the settings open.
+    func joinBikeWifi() {
+        if let pw = wifiPassword {
+            UIPasteboard.general.string = pw
+            wifiConnectStatus = String(localized: "✅ Hasło w schowku — wybierz \(wifiSSID ?? "") i wklej")
+        }
+        if let url = URL(string: "App-Prefs:root=WIFI"), UIApplication.shared.canOpenURL(url) {
+            UIApplication.shared.open(url)
+        } else if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
+    }
+
+    // MARK: — Last ride, the rest
+
+    @ViewBuilder var lastRideCard: some View {
+        if let m = storage.library.max(by: { $0.startTime < $1.startTime }) {
+            Button {
+                if let s = storage.load(id: m.id) { replay.load(s); replay.play(); showPlayer = true }
+            } label: {
+                VStack(alignment: .leading, spacing: 0) {
+                    ZStack(alignment: .topLeading) {
+                        if let img = scheme == .dark ? widgetFeed.dark : widgetFeed.light {
+                            Color.clear.overlay { Image(uiImage: img).resizable().scaledToFill() }
+                        } else {
+                            RouteThumb(lines: rideDigests.digests[m.id]?.lines ?? [])
+                        }
+                        Text("Ostatnia trasa").font(.system(size: 11, weight: .bold)).padding(.horizontal, 9).padding(.vertical, 5)
+                            .background(.ultraThinMaterial, in: Capsule()).padding(10)
+                    }
+                    .frame(maxWidth: .infinity).frame(height: 122).clipped()
+                    HStack(alignment: .center) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(rideDigests.title(m)).font(.system(.headline, design: .rounded)).lineLimit(1)
+                            Text(m.startTime, format: .dateTime.weekday(.wide).day().month(.wide)).font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 8)
+                        HStack(spacing: 14) {
+                            StatTile(label: "KM", value: String(format: "%.0f", m.totalDistKm))
+                            StatTile(label: "MAX", value: String(format: "%.0f°", max(m.maxLeanLeft, m.maxLeanRight)))
+                        }
+                        .fixedSize()
+                    }
+                    .padding(14)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .card(padding: 0)
+        }
+    }
+
+    var moreCard: some View {
+        VStack(spacing: 8) {
+            Button { showLibrary = true } label: {
+                LinkRow(title: String(localized: "Trasy i statystyki (\(storage.library.count))"), icon: "books.vertical.fill", tint: .purple)
+            }
+            Button { showSegments = true } label: {
+                LinkRow(title: segments.liveText.isEmpty ? String(localized: "Odcinki (\(segments.segments.count))") : segments.liveText, icon: "flag.checkered", tint: .green)
+            }
+            Button { showRiderMode = true } label: {
+                LinkRow(title: String(localized: "Licznik przechyłu na cały ekran"), icon: "iphone.gen3.radiowaves.left.and.right", tint: .orange)
+            }
+            if !ridingNow {
+                Button { withAnimation { showLive.toggle() } } label: {
+                    LinkRow(title: showLive ? String(localized: "Ukryj czujniki na żywo") : String(localized: "Czujniki na żywo"), icon: "speedometer", tint: .blue)
+                }
+            }
+            Button { openSettings() } label: {
+                LinkRow(title: String(localized: "Ustawienia i diagnostyka"), icon: "gearshape.fill", tint: .secondary)
+            }
+        }
+        .buttonStyle(.plain)
+        .card(padding: 10)
+    }
+
+    /// Live numbers are on the main screen by themselves only when there is something to see.
+    var ridingNow: Bool { recorder.isRecording || session.tcpState.isConnected || bikeLink.live?.engineFresh == true }
+
+    func refreshWidget() { widgetFeed.refresh(library: storage.library, digests: rideDigests) }
 
     /// Skąd idzie przechył — mały znaczek w nagłówku „Na żywo" (jak na desce).
     @ViewBuilder var leanSourceBadge: some View {
