@@ -66,7 +66,7 @@ extension ContentView {
                     bindButton(keyId: KeyBindings.doubleKey(screen: activeScreen),
                                bindId: "dbl.\(activeScreen)", title: String(localized: "Podwójne kliknięcie"), accent: .orange)
                 }
-                Text("Back na motocyklu wychodzi z mySPIN — nie użyjemy go. Zamiast tego 2× szybko wybrany guzik.")
+                Text("Przycisk Back na motocyklu zamyka mySPIN, więc cofanie to 2× szybko wybrany guzik.")
                     .font(.system(size: 10)).foregroundColor(.secondary)
             }
 

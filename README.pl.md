@@ -66,8 +66,8 @@ z czujnika motocykla.
   w szklanym banerze, OK rozwija treść ([jak to działa](docs/NOTIFICATIONS.md), po angielsku)
 - **Szybkie menu**: 2× OK — motyw, czcionka, wyciszenie i inne bez dotykania telefonu
 - **Własna deska** z kafelków na siatce i pięć motywów kolorów
-- **Ostrzeżenia** na desce: gorący silnik, lód, nowy kod błędu, mało powietrza, bateria telefonu;
-  eksperymentalne wykrywanie wywrotki i czujniki opon Bluetooth ([szczegóły](docs/DASHBOARD.md),
+- **Ostrzeżenia** na desce: gorący silnik, lód, nowy kod błędu, bateria telefonu;
+  eksperymentalne wykrywanie wywrotki ([szczegóły](docs/DASHBOARD.md),
   po angielsku)
 - **Kody błędów**: odczyt zapisanych kodów i kasowanie (lampka FI) — apka sama sprawdza
   wynik ([jak to działa](docs/DIAGNOSTICS.md), po angielsku)
@@ -189,6 +189,9 @@ Wymagania: macOS z Xcode 26, iPhone z iOS 26, Python 3; dla płytki PlatformIO.
 3. Telefon: `make install DEVICE_UDID=<UDID>` (UDID: `xcrun devicectl list devices`)
 4. Płytka (opcjonalnie): `make fw-key` (raz — twój klucz podpisu aktualizacji), potem
    `make fw-flash` po USB albo `make fw-bundle` + `make install` (aktualizacja z apki).
+5. Spotify (opcjonalnie): utwórz aplikację na [developer.spotify.com](https://developer.spotify.com/dashboard),
+   dodaj Redirect URI `spinmycan://spotify-callback` i wklej jej Client ID w apce:
+   Ustawienia → Spotify.
 
 Film wbudowany w ekran „Wideo” jest opcjonalny: `video/isle_of_man_tt.mp4` + `make video`
 (ffmpeg) — albo dodaj własne filmy w apce z Galerii / Plików.

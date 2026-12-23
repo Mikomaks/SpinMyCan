@@ -8,7 +8,7 @@ import UIKit
 struct DashTile: Codable, Equatable, Identifiable {
     enum Kind: String, Codable, CaseIterable {
         case speed, lean, map, music, stats                 // the big blocks of the ready-made screens
-        case gear, rpm, throttle, coolant, air, mode, tyres // from the CAN board / sensors
+        case gear, rpm, throttle, coolant, air, mode        // from the CAN board
         case trip, odo, time, clock, average, top, maxLean, gforce, altitude, compass
 
         var title: String {
@@ -24,7 +24,6 @@ struct DashTile: Codable, Equatable, Identifiable {
             case .coolant:  return String(localized: "Płyn")
             case .air:      return String(localized: "Powietrze")
             case .mode:     return String(localized: "Tryb jazdy")
-            case .tyres:    return String(localized: "Opony")
             case .trip:     return String(localized: "Dystans")
             case .odo:      return String(localized: "Przebieg")
             case .time:     return String(localized: "Czas jazdy")
@@ -50,7 +49,6 @@ struct DashTile: Codable, Equatable, Identifiable {
             case .coolant: return "thermometer.medium"
             case .air: return "wind"
             case .mode: return "dial.medium"
-            case .tyres: return "circle.circle"
             case .trip: return "arrow.left.and.right"
             case .odo: return "number"
             case .time: return "timer"
@@ -104,6 +102,19 @@ struct CustomLayout: Codable, Equatable {
     static let standard = CustomLayout(tiles: [
         DashTile(.lean, 0, 0), DashTile(.speed, 1, 0), DashTile(.gear, 1, 2), DashTile(.coolant, 2, 2), DashTile(.music, 3, 0),
     ])
+
+    init(header: Bool = true, tiles: [DashTile] = []) { self.header = header; self.tiles = tiles }
+
+    /// A tile this version does not know is skipped, so removing one does not reset the whole layout.
+    init(from decoder: Decoder) throws {
+        struct Maybe: Decodable {
+            let tile: DashTile?
+            init(from d: Decoder) { tile = try? DashTile(from: d) }
+        }
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        header = try c.decode(Bool.self, forKey: .header)
+        tiles = try c.decode([Maybe].self, forKey: .tiles).compactMap(\.tile)
+    }
 
     static let key = "customLayout"
     static func load(_ d: UserDefaults = .standard) -> CustomLayout {
@@ -211,7 +222,6 @@ extension FrameRenderer {
         case .rpm where t.size.w == 2:   drawBarTile(in: r, label: "RPM", value: bike.map { "\($0.rpm)" }, fraction: bike.map { Double($0.rpm) / 11_000 }, hot: 0.85)
         case .throttle where t.size.w == 2:
             drawBarTile(in: r, label: "THROTTLE", value: bike.map { "\(Int($0.throttlePct.rounded()))%" }, fraction: bike.map { $0.throttlePct / 100 }, hot: 2)
-        case .tyres:                     drawTyresTile(in: r)
         case .compass:
             writeCtr("HEADING", x: r.midX, y: r.minY + 14, size: 11, color: DIMMER, bold: true)
             drawCompassCell(cx: r.midX, cy: r.midY + 8, size: 26)
@@ -249,7 +259,7 @@ extension FrameRenderer {
         case .maxLean:  return ("MAX LEAN", String(format: "%.0f°/%.0f°", maxLeanLeft, maxLeanRight), "", ORANGE)
         case .gforce:   return ("G-FORCE", String(format: "%.1f", gForce), "g", gForce > 1 ? ORANGE : WHITE)
         case .altitude: return ("ALT", String(format: "%.0f", altitudeM), "m", WHITE)
-        case .map, .music, .stats, .tyres, .compass: return ("", "", "", WHITE)
+        case .map, .music, .stats, .compass: return ("", "", "", WHITE)
         }
     }
 
@@ -304,17 +314,6 @@ extension FrameRenderer {
         if npDuration > 0 {
             ACCENT.setFill()
             UIBezierPath(roundedRect: CGRect(x: x, y: bar.minY, width: max(3, w * CGFloat(max(0, min(1, npElapsed / npDuration)))), height: 5), cornerRadius: 2.5).fill()
-        }
-    }
-
-    /// Two wheels with their pressures. Drawn grey until a sensor has been heard.
-    func drawTyresTile(in r: CGRect) {
-        writeCtr("TYRES", x: r.midX, y: r.minY + 14, size: 11, color: DIMMER, bold: true)
-        for (i, side) in [tyres?.front, tyres?.rear].enumerated() {
-            let cx = r.minX + r.width * (i == 0 ? 0.27 : 0.73)
-            writeCtr(i == 0 ? "F" : "R", x: cx, y: r.maxY - 14, size: 11, color: DIMMER, bold: true)
-            let col: UIColor = side.map { $0.isLow ? RED : ($0.isStale ? DIM : WHITE) } ?? DIM
-            writeCtr(side.map { String(format: "%.1f", $0.bar) } ?? "—", x: cx, y: r.midY + 4, size: 30, color: col, bold: true)
         }
     }
 }

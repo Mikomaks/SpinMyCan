@@ -166,7 +166,6 @@ extension FrameRenderer {
         b.ext = true; b.envFresh = true; b.modeFresh = true; b.tcFresh = true; b.dampFresh = true
         b.rideModeRaw = 2; b.tcLevel = 3; b.dampMode = 1; b.odometerKm = 23_418; b.coolantRaw = 189; b.airRaw = 51; b.throttle10 = 235; b.throttleRaw = 58
         r.bike = b; r.leanSource = .bike
-        r.tyres = TyreSnapshot(front: .init(bar: 2.5, tempC: 31, isLow: false, isStale: false), rear: .init(bar: 2.9, tempC: 34, isLow: false, isStale: false))
         return r
     }
 }

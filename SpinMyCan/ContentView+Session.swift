@@ -69,7 +69,7 @@ extension ContentView {
         let device = UIDevice.current
         if !device.isBatteryMonitoringEnabled { device.isBatteryMonitoringEnabled = true }
         let input = DashAlerts.Input(coolantC: b?.coolantC, airC: b?.airC ?? weather.temperatureC, speedKmh: motion.speedKmh,
-                                     engineRunning: (b?.rpm ?? 0) > 0, codes: bikeLink.passiveCodes(), tyres: tyres.snapshot(),
+                                     engineRunning: (b?.rpm ?? 0) > 0, codes: bikeLink.passiveCodes(),
                                      phoneBattery: device.batteryLevel >= 0 ? Double(device.batteryLevel) : nil,
                                      phoneCharging: device.batteryState == .charging || device.batteryState == .full)
         for n in alerts.update(input) { overlay.post(n, at: ProcessInfo.processInfo.systemUptime, force: true) }
@@ -207,7 +207,7 @@ extension ContentView {
         feed.connect(motion: motion, bike: bikeLink, nav: navManager, map: mapSnap, weather: weather,
                      segments: segments, recorder: recorder, nowPlaying: nowPlaying, spotify: spotify,
                      lyrics: lyrics, memories: memories, snake: snakeGame, perf: perfMeter,
-                     video: videoProvider, overlay: overlay, tyres: tyres)
+                     video: videoProvider, overlay: overlay)
         // Ustaw motyw na starcie
         renderer.isDarkMode = isDark
         renderer.dashFont = DashFont(rawValue: dashFontRaw) ?? .rounded
@@ -351,7 +351,6 @@ extension ContentView {
         fall.speedKmh = { [weak motion] in motion?.speedKmh ?? 0 }
         fall.location = { [weak motion] in motion?.lastLocationCoord }
         fall.start()
-        tyres.start()
         joyState.callAction = { [weak bikeLink] uid, accept in
             if uid == FallAlarm.bannerID { DispatchQueue.main.async { fall.cancel() }; return }
             if !DashNotification.isDemo(uid) { bikeLink?.callAction(uid: uid, accept: accept) }

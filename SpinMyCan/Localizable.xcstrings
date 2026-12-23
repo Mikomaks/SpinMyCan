@@ -342,17 +342,6 @@
         }
       }
     },
-    "1. developer.spotify.com → utwórz app\n2. Redirect URI: spinmycan://spotify-callback\n3. Wklej Client ID poniżej": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1. developer.spotify.com → create an app\n2. Redirect URI: spinmycan://spotify-callback\n3. Paste the Client ID below"
-          }
-        }
-      }
-    },
     "10 i więcej": {
       "extractionState": "manual",
       "localizations": {
@@ -481,17 +470,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "BT: session open"
-          }
-        }
-      }
-    },
-    "Back na motocyklu wychodzi z mySPIN — nie użyjemy go. Zamiast tego 2× szybko wybrany guzik.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back on the motorcycle exits mySPIN — we can't use it. Instead, quickly press the chosen button twice."
           }
         }
       }
@@ -958,28 +936,6 @@
         }
       }
     },
-    "Ciśnienie w oponach": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tyre pressure"
-          }
-        }
-      }
-    },
-    "Client ID (32 znaki hex)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Client ID (32 hex characters)"
-          }
-        }
-      }
-    },
     "Codziennie: motocykl na nóżce + kierownica maksymalnie w lewo → 1 klik → po wyprostowaniu idealne zero.": {
       "extractionState": "manual",
       "localizations": {
@@ -1156,17 +1112,6 @@
         }
       }
     },
-    "Czujniki Bluetooth na wentylach": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bluetooth valve sensors"
-          }
-        }
-      }
-    },
     "Czujniki na żywo": {
       "extractionState": "manual",
       "localizations": {
@@ -1251,28 +1196,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Motorcycle data"
-          }
-        }
-      }
-    },
-    "Darmowe konto Apple podpisuje apkę na 7 dni. Odświeżenie na Macu: make refresh": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A free Apple account signs the app for 7 days. Refresh on the Mac: make refresh"
-          }
-        }
-      }
-    },
-    "Darmowe konto Apple podpisuje apkę tylko na 7 dni. Odśwież PRZED wyjazdem.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A free Apple account signs the app for only 7 days. Refresh BEFORE you ride."
           }
         }
       }
@@ -1563,17 +1486,6 @@
         }
       }
     },
-    "Format: 26B header + JPEG (z pcapng)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Format: 26B header + JPEG (from pcapng)"
-          }
-        }
-      }
-    },
     "GAZ (SUR.)": {
       "extractionState": "manual",
       "localizations": {
@@ -1629,13 +1541,13 @@
         }
       }
     },
-    "Gorący silnik, możliwe oblodzenie, nowy kod błędu, mało powietrza w oponie, słaba bateria telefonu.": {
+    "Gorący silnik, możliwe oblodzenie, nowy kod błędu, słaba bateria telefonu.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hot engine, possible ice, a new fault code, low tyre pressure, low phone battery."
+            "value": "Hot engine, possible ice, a new fault code, low phone battery."
           }
         }
       }
@@ -1783,13 +1695,13 @@
         }
       }
     },
-    "Jest nowszy program płytki (v%lld). Ta wersja płytki nie umie jeszcze aktualizacji przez Bluetooth — raz trzeba wgrać kablem: make fw-flash": {
+    "Jest nowszy program płytki (v%lld). Ten jeden raz trzeba go wgrać kablem, następne pójdą przez Bluetooth.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Newer board firmware is available (v%lld). This board version can't update over Bluetooth yet — flash it once via cable: make fw-flash"
+            "value": "There is newer board firmware (v%lld). This once it has to be installed by cable; later ones go over Bluetooth."
           }
         }
       }
@@ -2366,17 +2278,6 @@
         }
       }
     },
-    "Mało powietrza, %@: %.1f bar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Low pressure, %@: %.1f bar"
-          }
-        }
-      }
-    },
     "Meta": {
       "extractionState": "manual",
       "localizations": {
@@ -2586,13 +2487,13 @@
         }
       }
     },
-    "Na Macu:  make refresh": {
+    "Na desce: %@ — %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On the Mac:  make refresh"
+            "value": "On the dash: %@ — %@"
           }
         }
       }
@@ -3444,17 +3345,6 @@
         }
       }
     },
-    "Opony": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tyres"
-          }
-        }
-      }
-    },
     "Ostatnia trasa": {
       "extractionState": "manual",
       "localizations": {
@@ -3484,17 +3374,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sharp right"
-          }
-        }
-      }
-    },
-    "Ostrzegaj poniżej %.1f bar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Warn below %.1f bar"
           }
         }
       }
@@ -3983,17 +3862,6 @@
         }
       }
     },
-    "Popularne nakrętki BLE (ZEEPIN / TP630 albo SYTPMS). Nie trzeba ich parować. Jeszcze niesprawdzone z prawdziwym czujnikiem.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Common BLE valve caps (ZEEPIN / TP630 or SYTPMS). No pairing needed. Not tried with a real sensor yet."
-          }
-        }
-      }
-    },
     "Porównaj": {
       "extractionState": "manual",
       "localizations": {
@@ -4034,6 +3902,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stops with the motorcycle connected (traffic lights, jams) are recorded normally. Only stops without a connection are skipped"
+          }
+        }
+      }
+    },
+    "Potem apka się nie uruchomi. Wgraj ją ponownie przed wyjazdem.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After that the app will not start. Install it again before you ride."
           }
         }
       }
@@ -4089,6 +3968,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect"
+          }
+        }
+      }
+    },
+    "Połącz Spotify ponownie, żeby sterować muzyką z kierownicy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Spotify again to control music from the handlebar."
           }
         }
       }
@@ -4456,6 +4346,17 @@
         }
       }
     },
+    "Przycisk Back na motocyklu zamyka mySPIN, więc cofanie to 2× szybko wybrany guzik.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The motorcycle's Back button closes mySPIN, so going back is a quick double press of the button you choose."
+          }
+        }
+      }
+    },
     "Przyspieszenia": {
       "extractionState": "manual",
       "localizations": {
@@ -4496,17 +4397,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hold to delete the ride"
-          }
-        }
-      }
-    },
-    "Przód": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Front"
           }
         }
       }
@@ -5369,17 +5259,6 @@
         }
       }
     },
-    "Szukam czujników… Nadają, gdy koło się kręci albo zmienia się ciśnienie.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looking for sensors… They transmit when the wheel turns or the pressure changes."
-          }
-        }
-      }
-    },
     "Szukam…": {
       "extractionState": "manual",
       "localizations": {
@@ -5893,17 +5772,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only with engine data"
-          }
-        }
-      }
-    },
-    "Tył": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rear"
           }
         }
       }
@@ -6447,17 +6315,6 @@
         }
       }
     },
-    "Wybierz czujnik": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a sensor"
-          }
-        }
-      }
-    },
     "Wybierz folder": {
       "extractionState": "manual",
       "localizations": {
@@ -6586,17 +6443,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fall detection"
-          }
-        }
-      }
-    },
-    "Wymaga bezpłatnego Spotify Developer Account:": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Requires a free Spotify Developer Account:"
           }
         }
       }
@@ -7250,13 +7096,13 @@
         }
       }
     },
-    "Zatrzymaj się i rusz — pomiar startuje automatycznie. GPS + akcelerometr telefonu, zero zależności od motocykla.": {
+    "Zatrzymaj się i rusz — pomiar startuje sam.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop and go — the run starts automatically. Phone GPS + accelerometer, no dependence on the motorcycle."
+            "value": "Stop, then set off — timing starts by itself."
           }
         }
       }
@@ -7393,13 +7239,13 @@
         }
       }
     },
-    "Zmień": {
+    "Zmień Client ID": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change"
+            "value": "Change Client ID"
           }
         }
       }
@@ -7499,17 +7345,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synced %@"
-          }
-        }
-      }
-    },
-    "Zwolnij i sprawdź oponę przy najbliższej okazji.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slow down and check the tyre as soon as you can."
           }
         }
       }
@@ -7712,13 +7547,13 @@
         }
       }
     },
-    "iOS przestanie uruchamiać apkę. Podłącz telefon do Maca i odśwież.": {
+    "iOS nie uruchomi już apki. Trzeba ją wgrać ponownie.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS will stop launching the app. Connect the phone to your Mac and refresh."
+            "value": "iOS will no longer start the app. It has to be installed again."
           }
         }
       }
@@ -7998,17 +7833,6 @@
         }
       }
     },
-    "przód": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "front"
-          }
-        }
-      }
-    },
     "płytka CAN": {
       "extractionState": "manual",
       "localizations": {
@@ -8203,17 +8027,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "rides"
-          }
-        }
-      }
-    },
-    "tył": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "rear"
           }
         }
       }
@@ -8845,24 +8658,24 @@
         }
       }
     },
-    "⚠️ Rozłącz i połącz Spotify ponownie (brak uprawnienia modify)": {
+    "⚠️ Połącz Spotify ponownie": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "⚠️ Disconnect and reconnect Spotify (missing modify permission)"
+            "value": "⚠️ Connect Spotify again"
           }
         }
       }
     },
-    "⚠️ Wprowadź Client ID z Spotify Developer Dashboard": {
+    "⚠️ Wpisz Client ID": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "⚠️ Enter the Client ID from the Spotify Developer Dashboard"
+            "value": "⚠️ Enter the Client ID"
           }
         }
       }
@@ -8907,17 +8720,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "❌ Merge failed"
-          }
-        }
-      }
-    },
-    "💡 Rozłącz i połącz ponownie — potrzebne nowe uprawnienie do sterowania odtwarzaniem": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "💡 Disconnect and reconnect — a new permission for playback control is needed"
           }
         }
       }

@@ -45,7 +45,6 @@ final class FrameRenderer: ObservableObject {
         if now != themeColorsFor { themeColors = now.0.colors(dark: now.1); themeColorsFor = now }
     }
     var customLayout = CustomLayout.standard
-    var tyres: TyreSnapshot? = nil
     var ghost: GhostSnapshot? = nil
     /// What lies on top of the dashboard this frame: notification banner, quick menu (DashOverlayPaint.swift).
     var overlay: DashOverlay.Snapshot? = nil

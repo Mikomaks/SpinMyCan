@@ -176,16 +176,6 @@ extension ContentView {
                 .buttonStyle(.borderedProminent)
                 .tint(session.tcpState.isConnected ? .red : .blue)
             }
-
-            // Format klatki — ustalony z pcapng (26-byte header + JPEG)
-            HStack {
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(.green)
-                    .font(.caption)
-                Text("Format: 26B header + JPEG (z pcapng)")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
         }
         .card()
     }
@@ -399,7 +389,6 @@ extension ContentView {
                                          at: ProcessInfo.processInfo.systemUptime, force: true)
                         }
                         .id("safety")
-                        TyreCard(tyres: tyres).id("tyres")
 
                         SectionTitle(String(localized: "Muzyka"))
                         spotifyCard.id("spotify")
@@ -467,8 +456,6 @@ extension ContentView {
                         .font(.system(.subheadline, design: .monospaced))
                         .foregroundColor(ProvisioningInfo.isExpiringSoon ? .red : .secondary)
                 }
-                Text("Darmowe konto Apple podpisuje apkę na 7 dni. Odświeżenie na Macu: make refresh")
-                    .font(.caption2).foregroundColor(.secondary)
             }
         }
         .card()
