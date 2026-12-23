@@ -68,6 +68,7 @@ temperatures, suspension, odometer and the exact lean angle from the bike's own 
   result itself ([how it works](docs/DIAGNOSTICS.md))
 - **Game**: snake 🐍 with a high score (when parked, please)
 - **Dynamic Island** and Lock Screen with speed and gear
+- **Home-screen widget**: the last ride on a map, or the motorcycle's mileage (read by the CAN board)
 - Light and dark theme (▲▼▲▼ joystick shortcut); two dashboard fonts: smooth rounded or a crisp
   pixel font rendered 1:1 with the display
 
@@ -99,6 +100,8 @@ the stored fault code list on the right.
 | Season | Your roads | Season poster | Corners |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/media/app_stats.jpg" width="200"> | <img src="docs/media/app_roads.jpg" width="200"> | <img src="docs/media/app_season.jpg" width="200"> | <img src="docs/media/app_corners.jpg" width="200"> |
+
+<p align="center"><img src="docs/media/app_widget.jpg" width="480" alt="Home-screen widget: last ride and mileage"></p>
 
 ### Ride poster
 

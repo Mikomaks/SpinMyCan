@@ -419,17 +419,6 @@
         }
       }
     },
-    "Auto-nagrywanie jest wyłączone — trasę startujesz ręcznie.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auto-recording is off — you start rides manually."
-          }
-        }
-      }
-    },
     "Auto-nagrywanie rusza tylko wtedy, gdy telefon jest połączony z motocyklem": {
       "extractionState": "manual",
       "localizations": {
@@ -518,13 +507,13 @@
         }
       }
     },
-    "Biblioteka tras": {
+    "Bez wyświetlacza motocykla.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ride library"
+            "value": "Without the motorcycle display."
           }
         }
       }
@@ -558,6 +547,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bluetooth OK"
+          }
+        }
+      }
+    },
+    "Bluetooth działa, czekam na sieć WiFi motocykla.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth works, waiting for the motorcycle's WiFi."
           }
         }
       }
@@ -679,17 +679,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No recorded routes"
-          }
-        }
-      }
-    },
-    "Brak nagranych tras. Każda nagrana trasa pojawi się tutaj.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No recorded rides. Every recorded ride will appear here."
           }
         }
       }
@@ -877,6 +866,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "CSV"
+          }
+        }
+      }
+    },
+    "CZAS": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TIME"
           }
         }
       }
@@ -1167,6 +1167,17 @@
         }
       }
     },
+    "Czujniki na żywo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live sensors"
+          }
+        }
+      }
+    },
     "Czujniki telefonu": {
       "extractionState": "manual",
       "localizations": {
@@ -1372,17 +1383,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap the map to add a point. Drag to change the order."
-          }
-        }
-      }
-    },
-    "Dołącz do WiFi motocykla": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Join the motorcycle WiFi"
           }
         }
       }
@@ -1651,6 +1651,17 @@
         }
       }
     },
+    "Hasło skopiuję — w ustawieniach wybierz sieć %@ i wklej.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I will copy the password — in Settings choose the network %@ and paste it."
+          }
+        }
+      }
+    },
     "Hasło: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1724,6 +1735,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ride"
+          }
+        }
+      }
+    },
+    "Jedź bez deski": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ride without the dash"
           }
         }
       }
@@ -2432,13 +2454,13 @@
         }
       }
     },
-    "Motocykl czeka w sieci %@. Hasło skopiuję do schowka — wybierz tę sieć w ustawieniach i wklej.": {
+    "Motocykl czeka w WiFi": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The motorcycle is waiting on network %@. I'll copy the password to the clipboard — pick this network in Settings and paste."
+            "value": "The motorcycle is waiting on WiFi"
           }
         }
       }
@@ -2450,6 +2472,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The bike is moving or the engine is running. Turn off the engine and try again."
+          }
+        }
+      }
+    },
+    "Motocykl niepołączony": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorcycle not connected"
           }
         }
       }
@@ -2597,13 +2630,13 @@
         }
       }
     },
-    "Na wyświetlaczu motocykla · %lld klatek": {
+    "Na wyświetlaczu motocykla": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On the motorcycle display · %lld frames"
+            "value": "On the motorcycle display"
           }
         }
       }
@@ -2630,17 +2663,6 @@
         }
       }
     },
-    "Nagraj trasę": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Record ride"
-          }
-        }
-      }
-    },
     "Nagrywaj trasę automatycznie": {
       "extractionState": "manual",
       "localizations": {
@@ -2659,6 +2681,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recording segment…"
+          }
+        }
+      }
+    },
+    "Nagrywam trasę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording the ride"
           }
         }
       }
@@ -3169,6 +3202,17 @@
         }
       }
     },
+    "Obraz jest na wyświetlaczu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The picture is on the display."
+          }
+        }
+      }
+    },
     "Obraz leci": {
       "extractionState": "manual",
       "localizations": {
@@ -3275,6 +3319,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Segments"
+          }
+        }
+      }
+    },
+    "Odcinki (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segments (%lld)"
           }
         }
       }
@@ -3400,6 +3455,17 @@
         }
       }
     },
+    "Ostatnia trasa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last ride"
+          }
+        }
+      }
+    },
     "Ostro w lewo": {
       "extractionState": "manual",
       "localizations": {
@@ -3473,6 +3539,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open WiFi settings"
+          }
+        }
+      }
+    },
+    "PAUZA": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PAUSED"
           }
         }
       }
@@ -4027,6 +4104,17 @@
         }
       }
     },
+    "Połącz z motocyklem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to the motorcycle"
+          }
+        }
+      }
+    },
     "Połączenie przychodzące": {
       "extractionState": "manual",
       "localizations": {
@@ -4067,6 +4155,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connected"
+          }
+        }
+      }
+    },
+    "Połączono z motocyklem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected to the motorcycle"
           }
         }
       }
@@ -4885,6 +4984,17 @@
         }
       }
     },
+    "Ruszy dalej, gdy motocykl wróci.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goes on when the motorcycle is back."
+          }
+        }
+      }
+    },
     "Różnica Δ": {
       "extractionState": "manual",
       "localizations": {
@@ -5622,13 +5732,13 @@
         }
       }
     },
-    "Trasa zacznie się nagrywać sama po połączeniu z motocyklem.": {
+    "Trasa wstrzymana": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The ride will start recording by itself once connected to the motorcycle."
+            "value": "Ride paused"
           }
         }
       }
@@ -5640,6 +5750,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rides"
+          }
+        }
+      }
+    },
+    "Trasy i statystyki (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rides and statistics (%lld)"
           }
         }
       }
@@ -5816,6 +5937,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share the poster"
+          }
+        }
+      }
+    },
+    "Ukryj czujniki na żywo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide live sensors"
           }
         }
       }
@@ -6293,17 +6425,6 @@
         }
       }
     },
-    "Wszystkie odcinki i przejazdy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All segments and runs"
-          }
-        }
-      }
-    },
     "Wszystkie ramki + GPS i przechył telefonu, ok. 50 MB na godzinę jazdy. Logi starsze niż 14 dni znikają same. Zajęte: %.0f MB z %.0f.": {
       "extractionState": "manual",
       "localizations": {
@@ -6311,17 +6432,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "All frames + phone GPS and lean, about 50 MB per hour of riding. Logs older than 14 days are deleted automatically. Used: %.0f MB of %.0f."
-          }
-        }
-      }
-    },
-    "Wszystkie zapisane trasy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All saved rides"
           }
         }
       }
@@ -6722,6 +6832,28 @@
         }
       }
     },
+    "Włącz zapłon — telefon połączy się sam i zacznie nagrywać trasę.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the ignition — the phone connects by itself and starts recording."
+          }
+        }
+      }
+    },
+    "Włącz zapłon — telefon połączy się sam.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the ignition — the phone connects by itself."
+          }
+        }
+      }
+    },
     "Z Galerii": {
       "extractionState": "manual",
       "localizations": {
@@ -6894,6 +7026,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "End and save route"
+          }
+        }
+      }
+    },
+    "Zakończ jazdę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End the ride"
           }
         }
       }
@@ -7092,17 +7235,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ignition on, engine OFF, motorcycle stationary. The board will transmit on the bus for a few seconds, then go back to listen-only. If the fault is still present, the code and light will return."
-          }
-        }
-      }
-    },
-    "Zatrzymaj i podsumuj": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stop and summarize"
           }
         }
       }
@@ -8313,6 +8445,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecting to the board…"
+          }
+        }
+      }
+    },
+    "Łączę z motocyklem…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to the motorcycle…"
           }
         }
       }

@@ -1,6 +1,17 @@
 {
   "sourceLanguage": "pl",
   "strings": {
+    "%lld km w sezonie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km this season"
+          }
+        }
+      }
+    },
     "BIEG": {
       "extractionState": "manual",
       "localizations": {
@@ -34,6 +45,17 @@
         }
       }
     },
+    "Motocykl": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorcycle"
+          }
+        }
+      }
+    },
     "OBR/MIN": {
       "extractionState": "manual",
       "localizations": {
@@ -41,6 +63,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "RPM"
+          }
+        }
+      }
+    },
+    "Otwórz SpinMyCan, a tu pojawi się przebieg i ostatnia trasa.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open SpinMyCan and your mileage and last ride will show up here."
           }
         }
       }
@@ -67,6 +100,17 @@
         }
       }
     },
+    "Przebieg i ostatnia trasa.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mileage and the last ride."
+          }
+        }
+      }
+    },
     "PŁYN": {
       "extractionState": "manual",
       "localizations": {
@@ -74,6 +118,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "COOLANT"
+          }
+        }
+      }
+    },
+    "km w tym sezonie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km this season"
+          }
+        }
+      }
+    },
+    "przebieg, km": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mileage, km"
           }
         }
       }

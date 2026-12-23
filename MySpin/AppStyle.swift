@@ -142,7 +142,7 @@ struct StatusPill: View {
         .padding(.horizontal, 11)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AppStyle.cardBackground)
+        .background(AppStyle.inset)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }

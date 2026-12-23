@@ -10,6 +10,7 @@ import WidgetKit
 struct RideWidgetBundle: WidgetBundle {
     var body: some Widget {
         RideLiveActivity()
+        HomeWidget()
     }
 }
 

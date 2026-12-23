@@ -50,6 +50,7 @@ enum FeatureSelfTest {
         testDashExtras()
         testFall()
         testTyres()
+        testHomeAndWidget()
         testGPX()
 
         lines.append("")
@@ -377,6 +378,32 @@ enum FeatureSelfTest {
         check("wywrotka: odwołane ręcznie", c.phase(at: 50) == .cancelled)
         let wav = FallAlarm.wav(seconds: 0.5) { _ in 1000 }
         check("wywrotka: dźwięk to poprawny plik", (try? AVAudioPlayer(data: wav)).map { abs($0.duration - 0.5) < 0.02 } == true)
+    }
+
+    // MARK: — Mileage, widget, main screen
+
+    private static func testHomeAndWidget() {
+        lines.append("── PRZEBIEG, WIDGET, EKRAN GŁÓWNY ──")
+        let d = UserDefaults(suiteName: "odotest")!; d.removePersistentDomain(forName: "odotest")
+        let odo = Odometer(defaults: d), base = Date(timeIntervalSince1970: 1_750_000_000)
+        func ride(_ h: Double, _ km: Double) -> SessionMeta {
+            SessionMeta(from: SessionSummary(id: UUID(), startTime: base.addingTimeInterval(h * 3600), endTime: base.addingTimeInterval((h + 1) * 3600), totalDistKm: km,
+                                             maxSpeedKmh: 90, avgSpeedKmh: 50, maxLeanLeft: 30, maxLeanRight: 34, maxGforce: 0.5, points: []))
+        }
+        check("przebieg: nieznany, dopóki płytka go nie poda", odo.km == nil)
+        odo.note(12_130); check("przebieg: zapamiętany z CAN", odo.km == 12_130)
+        odo.note(0); check("przebieg: zero z płytki pominięte", odo.km == 12_130)
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("widgettest"); try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let metas = [ride(1, 50), ride(30, 80)]
+        let w = MainActor.assumeIsolated { WidgetFeed.data(library: metas, digests: RideDigestStore(folder: folder), odometer: odo, now: base) }
+        w.save(to: folder)
+        check("widget: dane dochodzą bez zmian", WidgetData.load(from: folder) == w && w.odometerKm == 12_130 && w.ride?.km == 80 && w.seasonRides == 2 && w.ride?.maxLean == 34, "\(w)")
+        check("widget: wspólny folder z apką działa", WidgetData.folder != nil)
+        try? FileManager.default.removeItem(at: folder); d.removePersistentDomain(forName: "odotest")
+
+        check("ekran główny: co robi duży przycisk", ContentView.homeStep(recording: false, imageOn: false, wifiKnown: false) == .ride
+              && ContentView.homeStep(recording: false, imageOn: false, wifiKnown: true) == .joinWifi && ContentView.homeStep(recording: false, imageOn: true, wifiKnown: true) == .ride
+              && ContentView.homeStep(recording: true, imageOn: false, wifiKnown: true) == .stop)
     }
 
     private static func testTyres() {
