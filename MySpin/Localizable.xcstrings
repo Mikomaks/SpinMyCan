@@ -177,17 +177,6 @@
         }
       }
     },
-    "%lld kanałów": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld channels"
-          }
-        }
-      }
-    },
     "%lld obr/min": {
       "extractionState": "manual",
       "localizations": {
@@ -327,17 +316,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "> connect CAN board, ignition on"
-          }
-        }
-      }
-    },
-    "AKTYWNY": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ACTIVE"
           }
         }
       }
@@ -591,17 +569,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No WiFi data — start BT first"
-          }
-        }
-      }
-    },
-    "Brak danych — połącz TCP": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No data — connect TCP"
           }
         }
       }
@@ -1068,17 +1035,6 @@
         }
       }
     },
-    "Dane na żywo 🟢": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Live data 🟢"
-          }
-        }
-      }
-    },
     "Dane płyną": {
       "extractionState": "manual",
       "localizations": {
@@ -1339,17 +1295,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Format: 26B header + JPEG (from pcapng)"
-          }
-        }
-      }
-    },
-    "GAZ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "THR"
           }
         }
       }
@@ -1827,17 +1772,6 @@
         }
       }
     },
-    "Log telemetrii": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telemetry log"
-          }
-        }
-      }
-    },
     "Logi · %.0f MB": {
       "extractionState": "manual",
       "localizations": {
@@ -2076,17 +2010,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "RECORD"
-          }
-        }
-      }
-    },
-    "NIEAKTYWNY": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "INACTIVE"
           }
         }
       }
@@ -2454,17 +2377,6 @@
         }
       }
     },
-    "Noc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Night"
-          }
-        }
-      }
-    },
     "OBR/MIN": {
       "extractionState": "manual",
       "localizations": {
@@ -2553,17 +2465,6 @@
         }
       }
     },
-    "Oczekiwanie na dane...": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waiting for data..."
-          }
-        }
-      }
-    },
     "Odcinek": {
       "extractionState": "manual",
       "localizations": {
@@ -2630,17 +2531,6 @@
         }
       }
     },
-    "Odebrane: %lld  |  Niezerowe: %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Received: %lld  |  Non-zero: %lld"
-          }
-        }
-      }
-    },
     "Odpowiedź OBD dotyczy tylko kodów emisyjnych — pełną listę pokazuje „Odczytaj”.": {
       "extractionState": "manual",
       "localizations": {
@@ -2703,17 +2593,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open WiFi settings"
-          }
-        }
-      }
-    },
-    "PALIWO": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "FUEL"
           }
         }
       }
@@ -2861,17 +2740,6 @@
         }
       }
     },
-    "Pauza": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pause"
-          }
-        }
-      }
-    },
     "Pikselowa": {
       "extractionState": "manual",
       "localizations": {
@@ -2923,17 +2791,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Route poster"
-          }
-        }
-      }
-    },
-    "Play": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Play"
           }
         }
       }
@@ -3884,17 +3741,6 @@
         }
       }
     },
-    "Silnik wyłączony — dane statyczne": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Engine off — static data"
-          }
-        }
-      }
-    },
     "Skalibrowano": {
       "extractionState": "manual",
       "localizations": {
@@ -4159,17 +4005,6 @@
         }
       }
     },
-    "Szukaj (np. RPM, Gear)...": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search (e.g. RPM, Gear)..."
-          }
-        }
-      }
-    },
     "Szukam…": {
       "extractionState": "manual",
       "localizations": {
@@ -4353,17 +4188,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The phone does not share notifications with the board. In Settings → Bluetooth → MySpin-CAN (i) turn on “Share System Notifications”."
-          }
-        }
-      }
-    },
-    "Telemetria": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telemetry"
           }
         }
       }
@@ -4984,28 +4808,6 @@
         }
       }
     },
-    "Wszystkie kanały (%lld)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All channels (%lld)"
-          }
-        }
-      }
-    },
-    "Wszystkie kanały = 'not supported' — niekompatybilny motocykl?": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All channels = 'not supported' — incompatible bike?"
-          }
-        }
-      }
-    },
     "Wszystkie odcinki i przejazdy": {
       "extractionState": "manual",
       "localizations": {
@@ -5035,17 +4837,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "All saved rides"
-          }
-        }
-      }
-    },
-    "Wszystko": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All"
           }
         }
       }
@@ -6667,28 +6458,6 @@
         }
       }
     },
-    "← odebrane = nie 'not supported'": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "← received = not 'not supported'"
-          }
-        }
-      }
-    },
-    "⊙ Kalibracja": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⊙ Calibration"
-          }
-        }
-      }
-    },
     "⊙ Kalibracja (OK)": {
       "extractionState": "manual",
       "localizations": {
@@ -6711,17 +6480,6 @@
         }
       }
     },
-    "⏭ Następny": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⏭ Next"
-          }
-        }
-      }
-    },
     "⏭ Następny utwór": {
       "extractionState": "manual",
       "localizations": {
@@ -6729,17 +6487,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "⏭ Next track"
-          }
-        }
-      }
-    },
-    "⏮ Poprzedni": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⏮ Previous"
           }
         }
       }
@@ -6773,17 +6520,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "⏯ Pause / resume (OK)"
-          }
-        }
-      }
-    },
-    "⏯ Play / Pause": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⏯ Play / Pause"
           }
         }
       }
@@ -6975,17 +6711,6 @@
         }
       }
     },
-    "⚠️ Uwagi": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⚠️ Warnings"
-          }
-        }
-      }
-    },
     "⚠️ Wprowadź Client ID z Spotify Developer Dashboard": {
       "extractionState": "manual",
       "localizations": {
@@ -7048,50 +6773,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "💡 Disconnect and reconnect — a new permission for playback control is needed"
-          }
-        }
-      }
-    },
-    "🔄 Zmiany": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "🔄 Changes"
-          }
-        }
-      }
-    },
-    "🔌 Połączenie": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "🔌 Connection"
-          }
-        }
-      }
-    },
-    "🟢 Niezerowe": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "🟢 Non-zero"
-          }
-        }
-      }
-    },
-    "🟢 Wartości": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "🟢 Values"
           }
         }
       }

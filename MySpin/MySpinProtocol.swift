@@ -70,10 +70,6 @@ enum MySpinPacket: UInt8 {
     }
 }
 
-func packetName(_ type: UInt8) -> String {
-    MySpinPacket(rawValue: type)?.name ?? "Unknown(\(type))"
-}
-
 // MARK: — Kodowanie binarne (little-endian)
 
 extension Data {
@@ -81,13 +77,6 @@ extension Data {
     mutating func appendLE(_ value: UInt32) {
         var v = value.littleEndian
         append(Data(bytes: &v, count: 4))
-    }
-
-    /// String z 4-bajtowym prefixem długości (LE) — format mySPIN
-    mutating func appendWStr(_ s: String) {
-        let bytes = s.utf8
-        appendLE(UInt32(bytes.count))
-        append(contentsOf: bytes)
     }
 
     /// Inicjalizacja z hex stringa (spacje ignorowane). "04 01 00" → Data([4,1,0])
@@ -339,17 +328,6 @@ struct SoftkeyEvent {
     var description: String {
         "Key \(keyId) \(isPressed ? "WCIŚNIĘTY" : "PUSZCZONY") | hex: \(rawPayload.hex)"
     }
-}
-
-// MARK: — Parsowanie PositionInformation (type 27) — GPS i dane pojazdu
-
-struct VehicleData {
-    // Dane odczytywane z motocykla — klucze oparte na protokole mySPIN
-    var speedKmh:     Double?
-    var rpm:          Double?
-    var gear:         Int?
-    var fuelLevel:    Double?
-    var rawPayload:   Data
 }
 
 // MARK: — Pomocnicze

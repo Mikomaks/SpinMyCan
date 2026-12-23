@@ -101,13 +101,6 @@ struct SessionSummary: Identifiable, Codable {
         return Int(total)
     }
 
-    /// Tytuł sesji do wyświetlenia w bibliotece — "12.05 14:32 · 18 km · 102 km/h".
-    var displayTitle: String {
-        let f = DateFormatter()
-        f.dateFormat = "dd.MM HH:mm"
-        return "\(f.string(from: startTime)) · \(String(format: "%.1f km", totalDistKm)) · \(Int(maxSpeedKmh)) km/h"
-    }
-
     func csvString() -> String {
         var lines = ["timestamp,speed_kmh,lean_deg,gforce,latitude,longitude,altitude_m,heading_deg,is_moving,rpm,gear,throttle_raw,song"]
         let fmt = ISO8601DateFormatter()

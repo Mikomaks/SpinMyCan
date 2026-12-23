@@ -194,7 +194,6 @@ final class FrameRenderer: ObservableObject {
         var cX:    CGFloat { lW }           // center panel x start
         var cW:    CGFloat { W - lW - sW }  // center panel width (444px)
         var stX:   CGFloat { W - sW }       // stats panel x start
-        var ftY:   CGFloat { H - fH }       // footer y
     }
 
     // MARK: — Palety kolorów

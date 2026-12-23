@@ -43,8 +43,6 @@ struct RiderModeView: View {
 
     // ── Motyw czerwony (Candy Daring Red, jak plakat trasy) ──
     private static let redBright = Color(red: 1.00, green: 0.22, blue: 0.22)
-    private static let redMain   = Color(red: 0.84, green: 0.04, blue: 0.13)
-    private static let redDeep   = Color(red: 0.35, green: 0.01, blue: 0.05)
     /// Strony rekordów jak w małym wskaźniku na desce: lewa niebieska, prawa czerwona.
     private static let maxLeftColor  = Color(red: 0.20, green: 0.62, blue: 1.00)
     private static let maxRightColor = Color(red: 1.00, green: 0.22, blue: 0.14)

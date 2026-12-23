@@ -354,17 +354,6 @@ extension FrameRenderer {
         }
     }
 
-    /// Komórka „kropka + tekst" wyśrodkowana jako grupa na cx.
-    func drawDotText(cx: CGFloat, cy: CGFloat, dot: UIColor, text: String,
-                             color: UIColor, size: CGFloat, dotSize: CGFloat = 10) {
-        let tw = (text as NSString).size(withAttributes: [.font: mono(size, bold: true)]).width
-        let gap: CGFloat = 5
-        let startX = cx - (dotSize + gap + tw) / 2
-        dot.setFill()
-        UIBezierPath(ovalIn: CGRect(x: startX, y: cy - dotSize/2, width: dotSize, height: dotSize)).fill()
-        write(text, x: startX + dotSize + gap, y: cy, size: size, color: color, bold: true)
-    }
-
     /// Komórka kompasu (strzałka + „N 045°") wyśrodkowana jako grupa na cx.
     func drawCompassCell(cx: CGFloat, cy: CGFloat, size: CGFloat) {
         guard headingDeg >= 0 else {

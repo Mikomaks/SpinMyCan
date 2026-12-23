@@ -49,10 +49,6 @@ final class NavManager: NSObject, ObservableObject {
 
     /// Parsuje link maps.apple.com i startuje nawigację do tych współrzędnych 1:1
     /// (ten sam silnik Apple = identyczna trasa co w Apple Maps).
-    func navigateToAppleMapsLink(_ link: String, from coord: CLLocationCoordinate2D?) {
-        navigateToSharedLink(link, name: nil, from: coord)
-    }
-
     /// Wspólne wejście dla share sheet i „wklej link". Stare linki (?ll=…) parsujemy
     /// lokalnie; nowe krótkie (maps.apple/p/…) NIE mają współrzędnych w URL —
     /// pobieramy stronę przez sieć i wyciągamy je z przekierowania albo HTML.

@@ -3,19 +3,21 @@ name: Build & Release
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  pull_request:          # every PR, also one stacked on another branch
 
 concurrency:
-  group: ${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    name: App (build + self-tests)
     runs-on: macos-26
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v7
+    - name: Check translations
+      run: python3 tools/strings_check.py
     - name: Xcode version
       run: xcodebuild -version
     - name: Build (simulator, no-sign)
@@ -25,35 +27,58 @@ jobs:
           -scheme MySpin \
           -configuration Debug \
           -destination 'generic/platform=iOS Simulator' \
+          -derivedDataPath build/ci \
+          ONLY_ACTIVE_ARCH=YES ARCHS=arm64 \
           CODE_SIGNING_ALLOWED=NO
-  release:
-      if: github.event_name == 'push'
-      needs: build
-      permissions:
-        contents: write   # needed to create tags and releases
-      runs-on: ubuntu-latest   # Linux is enough, nothing is built here
-      steps:
-      - uses: actions/checkout@v7
-  
-      - name: Read app version from the Xcode project
-        id: ver
-        run: |
-          VERSION=$(grep -m1 'MARKETING_VERSION' MySpin.xcodeproj/project.pbxproj \
-                    | sed -E 's/.*= ([0-9.]+);/\1/')
-          echo "Version: $VERSION"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-  
-      - name: Create the release if this version doesn't exist yet
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.ver.outputs.version }}
-        run: |
-          if gh release view "v$VERSION" >/dev/null 2>&1; then
-            echo "v$VERSION already exists, skipping"
-          else
-            gh release create "v$VERSION" \
-              --target "$GITHUB_SHA" \
-              --title "v$VERSION" \
-              --generate-notes
-          fi
+    - name: Self-tests in the simulator
+      run: tools/sim_selftest.sh build/ci/Build/Products/Debug-iphonesimulator/MySpin.app
 
+  board:
+    name: Board (tests + firmware build)
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/cache@v4
+      with:
+        path: ~/.platformio
+        key: platformio-${{ hashFiles('firmware/can-ble-bridge/platformio.ini') }}
+    - name: Install tools
+      run: |
+        /usr/bin/python3 -m pip install --user --quiet numpy
+        pipx install platformio
+    - name: Decoder and protocol tests
+      run: make can-test
+    - name: Compile the firmware
+      run: make fw-build
+
+  release:
+    if: github.event_name == 'push'
+    needs: [build, board]
+    permissions:
+      contents: write   # needed to create tags and releases
+    runs-on: ubuntu-latest   # Linux is enough, nothing is built here
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Read app version from the Xcode project
+      id: ver
+      run: |
+        VERSION=$(grep -m1 'MARKETING_VERSION' MySpin.xcodeproj/project.pbxproj \
+                  | sed -E 's/.*= ([0-9.]+);/\1/')
+        echo "Version: $VERSION"
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+    - name: Create the release if this version doesn't exist yet
+      env:
+        GH_TOKEN: ${{ github.token }}
+        VERSION: ${{ steps.ver.outputs.version }}
+      run: |
+        if gh release view "v$VERSION" >/dev/null 2>&1; then
+          echo "v$VERSION already exists, skipping"
+        else
+          gh release create "v$VERSION" \
+            --target "$GITHUB_SHA" \
+            --title "v$VERSION" \
+            --generate-notes
+        fi
