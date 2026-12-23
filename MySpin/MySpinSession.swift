@@ -36,7 +36,6 @@ enum TCPState: Equatable {
 
 enum MySpinEvent {
     case softkeyPressed(SoftkeyEvent)
-    case vehicleData(VehicleData)
     case screenRequest
     case rawPacket(type: UInt8, payload: Data)
 }
@@ -51,13 +50,6 @@ final class MySpinSession: ObservableObject {
     /// Kiedy stan TCP ostatnio się ZMIENIŁ (każdy krok handshake resetuje licznik).
     private(set) var tcpStateChangedAt = Date()
     var displaySize = CGSize(width: 864, height: 320)
-    // packets — NIE @Published (powodowało re-rendery na każdy log).
-    // UI czyta przez timer/refresh. Ring buffer 200 wpisów wystarczy do diagnostyki.
-    var packets: [RawPacketEntry] = []
-    /// Notyfikacja dla UI — wywoływana raz na 1s zamiast per-append (throttling)
-    @Published var packetsRevision: Int = 0
-    private var pendingPacketNotify = false
-
     var onEvent: ((MySpinEvent) -> Void)?
     var frameProvider: (() -> Data?)?
     /// Callback wywoływany przy evencie joysticka — pełny event (keyId, action, raw hex).
@@ -67,9 +59,10 @@ final class MySpinSession: ObservableObject {
     var onUnknownPacket: ((UInt8, String) -> Void)?
     /// Callback gdy motocykl zmienia tryb noc/dzień (IS_NIGHT channel 0x00000003)
     var onIsNightChanged: ((Bool) -> Void)?
-    /// Store telemetrii — aktualizowany bezpośrednio z type 55
-    /// STRONG ref (nie weak) — TelemetryStore nie trzyma Session, brak cyklu retencji.
-    var telemetryStore: TelemetryStore?
+    /// The display sends ~80 data channels (type 55); the GSX-S1000GX answers "not supported" to
+    /// all the interesting ones, so only two facts are kept: that it answered at all, and day/night.
+    private var gotDataUpdate = false
+    private var isNight = false
 
     private(set) var screenWidth:  UInt32 = 864
     private(set) var screenHeight: UInt32 = 320
@@ -136,9 +129,6 @@ final class MySpinSession: ObservableObject {
         connection?.start(queue: queue)
     }
 
-    func clearPackets() {
-        DispatchQueue.main.async { self.packets.removeAll() }
-    }
 
     func disconnect() {
         // Guard: jeśli już rozłączeni — nic nie rób (zapobiega double-disconnect chaos)
@@ -182,13 +172,6 @@ final class MySpinSession: ObservableObject {
         default:
             break
         }
-    }
-
-    // MARK: — Re-subskrypcja danych (publiczna — przycisk "Resub" w UI)
-
-    func resubscribeData() {
-        guard tcpState.isConnected else { return }
-        sendActivationSequence()
     }
 
     // MARK: — Stan TCP
@@ -372,9 +355,6 @@ final class MySpinSession: ObservableObject {
     /// Ostatnia klatka JPEG FAKTYCZNIE wysłana na wyświetlacz — podgląd w apce
     /// pokazuje dokładnie to, co widzi motocykl (zero rozjazdu render↔ekran).
     private(set) var lastSentFrame: Data?
-    var type55Count  = 0
-    var pingCount    = 0
-    var resubCount   = 0
 
     /// Blokada: tylko jedna klatka w locie jednocześnie — zapobiega kolejkowaniu
     private var isSendingFrame = false
@@ -414,7 +394,7 @@ final class MySpinSession: ObservableObject {
                 // Fallback: jeśli po 2s nie dostaniemy potwierdzenia, wysyłamy DataSub ręcznie
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { [weak self] in
                     guard let self, self.tcpState.isConnected else { return }
-                    if self.telemetryStore?.rawChannels.isEmpty ?? true {
+                    if !self.gotDataUpdate {
                         self.sendActivationSequence()
                     }
                 }
@@ -435,16 +415,13 @@ final class MySpinSession: ObservableObject {
             onEvent?(.screenRequest)
             sendCurrentFrame()
 
-        case 27:   // PositionInformation / VehicleData (binary)
-            let vd = VehicleData(rawPayload: payload)
-            onEvent?(.vehicleData(vd))
+        case 27:   // PositionInformation — empty on this bike, ignored
+            break
 
         case 55:   // DataUpdate — JSON z wartością kanału danych (NAJWAŻNIEJSZE!)
-            type55Count += 1
             handleDataUpdate(payload)
 
         case 129:  // Ping od motocykla — cicho, tylko odpowiedź
-            pingCount += 1
             if payload.count >= 4 {
                 let counter = payload.readLE32(at: 0)
                 sendRaw(MySpinPacketBuilder.pingResponse(counter: counter))
@@ -478,38 +455,6 @@ final class MySpinSession: ObservableObject {
         lastActivationAt = now
         sendRaw(MySpinPacketBuilder.screenActivation(on: true))
         sendRaw(MySpinPacketBuilder.dataSubscription())
-        resubCount += 1
-    }
-
-    /// Czytelna nazwa kanału telemetrii do wyświetlenia w logu
-    private func telemetryChannelName(_ id: UInt32) -> String {
-        switch id {
-        case 0x9FCB4386: return "RPM"
-        case 0x833F41EB: return "Speed"          // DISPLAY_VEHICLE_SPEED
-        case 0xE343911B: return "Fuel%"
-        case 0x02EDB78E: return "Gear"
-        case 0x318E5203: return "RideMode"        // TRANSFER_SHIFT_INDICATION
-        case 0x32DA65B1: return "Temp°C"
-        case 0xDE74F274: return "Pitch°"          // PITCH_ANGLE
-        case 0xEE3DD907: return "Throttle%"       // PEDAL_POSITION
-        case 0x90F66D09: return "YawRate"         // YAW_RATE
-        case 0xC8CC087B: return "EngineOn"        // RUNNING_STANDBY
-        case 0x00000002: return "IsMoving"        // IS_MOVING
-        case 0x00000003: return "IsNight"         // IS_NIGHT
-        case 0xB45CEC94: return "DistToEmpty"     // DISTANCE_TO_EMPTY
-        case 0x7D22F7FE: return "SpeedAccurate"
-        case 0x2821BD75: return "LowFuel"
-        case 0x271F516C: return "Mileage"
-        case 0xDC55FE4A: return "RPM_acc"
-        case 0x42CF35C6: return "RollAngle"
-        case 0xEDCE10E1: return "VehicleID"
-        case 0x3FEBE1C1: return "LateralAccel"
-        case 0x6D982AAC: return "SteeringAngle"
-        case 0x0BC7DF81: return "ParkBrake"
-        case 0x0267A2BB: return "Unk_0267"
-        case 0x0F6F3287: return "Unk_0F6F"
-        default:         return String(format: "0x%08X", id)
-        }
     }
 
     // MARK: — DataUpdate (type 55) — szybki bypass (ECU zablokowane)
@@ -520,32 +465,16 @@ final class MySpinSession: ObservableObject {
         guard payload.count >= 5 else { return }
         let channelId = payload.readLE32(at: 0)
 
-        // PATENT 100%: parsujemy JSON KAŻDEGO kanału (4B channelId + JSON).
-        // Jeśli ma "value" → realna telemetria. Jeśli tylko "status" → zapisujemy status
-        // (np. "not supported" / "no_auth" / "error") — żeby DOKŁADNIE wiedzieć co moto wysyła.
-        let jsonSlice = payload.subdata(in: 4 ..< payload.count)
-        guard let json = try? JSONSerialization.jsonObject(with: jsonSlice) as? [String: Any] else {
-            return
-        }
-
-        if let val = json["value"] {
-            let wasNight = telemetryStore?.isNight ?? false
-            telemetryStore?.update(channelId: channelId, value: val)
-            // Auto night mode — tylko na realną zmianę
-            if channelId == 0x00000003 {
-                let isNight = telemetryStore?.isNight ?? false
-                if isNight != wasNight { onIsNightChanged?(isNight) }
-            }
-        } else {
-            // Brak "value" — zapisz realny status zwrócony przez motocykl
-            let status = (json["status"] as? String)
-                      ?? (json["error"]  as? String)
-                      ?? "no_value"
-            telemetryStore?.markUnsupported(channelId: channelId, status: status)
-        }
+        // 4-byte channel id + JSON: {"value": …} or {"status": "not supported" …}.
+        guard let json = try? JSONSerialization.jsonObject(with: payload.subdata(in: 4 ..< payload.count)) as? [String: Any] else { return }
+        gotDataUpdate = true
+        // 0x00000003 = IS_NIGHT → automatic dark / light dashboard, only on a real change.
+        guard channelId == 0x0000_0003, let value = json["value"] else { return }
+        let night = (value as? Bool) ?? (value as? Double).map { $0 != 0 }
+            ?? (value as? String).flatMap(Double.init).map { $0 > 0 } ?? false
+        if night != isNight { isNight = night; onIsNightChanged?(night) }
     }
 
-    // Flush statystyk: gdy mamy 80 kanałów lub po 2s od pierwszego pakietu w cyklu
     // MARK: — Klatki
 
     private var frameSourceTimer: DispatchSourceTimer?
@@ -691,53 +620,5 @@ final class MySpinSession: ObservableObject {
         // Print do konsoli — widoczne w `log stream`, zerowy koszt SwiftUI
         print("[MySpin] \(text)")
         onLog?(text)
-        let entry = RawPacketEntry(direction: .system, type: 0,
-                                   name: text, payloadLen: 0, detail: "")
-        let append: () -> Void = {
-            self.packets.append(entry)
-            if self.packets.count > 200 {
-                self.packets.removeFirst(self.packets.count - 200)
-            }
-            // Throttle SwiftUI notification do 1Hz
-            if !self.pendingPacketNotify {
-                self.pendingPacketNotify = true
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                    self.pendingPacketNotify = false
-                    self.packetsRevision &+= 1
-                }
-            }
-        }
-        if Thread.isMainThread { append() }
-        else { DispatchQueue.main.async(execute: append) }
-    }
-}
-
-// MARK: — RawPacketEntry
-
-struct RawPacketEntry: Identifiable {
-    enum Direction { case sent, received, system }
-    let id        = UUID()
-    let timestamp = Date()
-    let direction: Direction
-    let type:      UInt8
-    let name:      String
-    let payloadLen: Int
-    let detail:    String
-
-    // Statyczny formatter — pojedyncza instancja zamiast tworzenia nowej na każdy access
-    private static let timeFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "HH:mm:ss.SSS"
-        return f
-    }()
-
-    var timeString: String { Self.timeFormatter.string(from: timestamp) }
-
-    var prefix: String {
-        switch direction {
-        case .sent:     return "→"
-        case .received: return "←"
-        case .system:   return "·"
-        }
     }
 }

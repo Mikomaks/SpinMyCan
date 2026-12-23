@@ -48,7 +48,6 @@ final class BTManager: NSObject, ObservableObject, StreamDelegate {
     @Published var state: BTState = .idle {
         didSet { stateChangedAt = Date() }   // do watchdoga zablokowanego handshake'u
     }
-    @Published var receivedMessages: [BTMessage] = []
 
     /// Kiedy stan BT ostatnio się ZMIENIŁ — każdy krok handshake resetuje licznik.
     private(set) var stateChangedAt = Date()
@@ -435,38 +434,10 @@ final class BTManager: NSObject, ObservableObject, StreamDelegate {
 
     // MARK: — Log
 
-    func appendMessage(direction: BTMessage.Direction, text: String) {
+    enum LogKind { case sent, received, system }
+
+    /// Only our own notes go to the link log; raw traffic is dropped — it may hold the Wi-Fi password.
+    func appendMessage(direction: LogKind, text: String) {
         if direction == .system { onEvent?(text) }
-        let msg = BTMessage(direction: direction, text: text)
-        DispatchQueue.main.async {
-            self.receivedMessages.append(msg)
-            if self.receivedMessages.count > 300 {
-                self.receivedMessages.removeFirst(self.receivedMessages.count - 300)
-            }
-        }
-    }
-}
-
-// MARK: — BTMessage
-
-struct BTMessage: Identifiable {
-    enum Direction { case sent, received, system }
-    let id        = UUID()
-    let timestamp = Date()
-    let direction: Direction
-    let text:      String
-
-    var timeString: String {
-        let f = DateFormatter()
-        f.dateFormat = "HH:mm:ss.SSS"
-        return f.string(from: timestamp)
-    }
-
-    var prefix: String {
-        switch direction {
-        case .sent:     return "→"
-        case .received: return "←"
-        case .system:   return "·"
-        }
     }
 }

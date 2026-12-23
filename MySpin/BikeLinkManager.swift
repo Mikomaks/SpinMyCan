@@ -991,13 +991,6 @@ final class BikeLinkManager: NSObject, ObservableObject {
         DispatchQueue.main.async { self.wheelFactor = k }
     }
 
-    /// Zapomina przelicznik — deska wraca do GPS, dopóki nie nauczy się go od nowa.
-    func resetWheelCalibration() {
-        lock.lock(); wheelCal = WheelSpeedCalibration(); lock.unlock()
-        UserDefaults.standard.removeObject(forKey: Self.wheelKey)
-        wheelFactor = nil
-    }
-
     /// Ruch zawieszenia −1…+1 (przód, tył) względem położenia w równej jeździe; + = ugięcie.
     func suspensionTravel() -> (front: Double, rear: Double)? {
         lock.lock(); defer { lock.unlock() }

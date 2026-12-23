@@ -631,6 +631,10 @@ enum FeatureSelfTest {
         let v = VideoFrameProvider()
         check("wideo: przed start() brak klatki", v.currentFrame() == nil)
         v.start()
+        // The built-in film is not in the repository (git-ignored), so a clean checkout has none.
+        guard Bundle.main.url(forResource: "video_tt", withExtension: "mjpg") != nil else {
+            lines.append("(no built-in film — frame checks skipped)"); return
+        }
         guard let a = v.currentFrame() else { check("wideo: jest plik video_tt.mjpg i klatka", false); return }
         let jpeg = a.count > 4 && a[a.startIndex] == 0xFF && a[a.startIndex + 1] == 0xD8
             && a[a.endIndex - 2] == 0xFF && a[a.endIndex - 1] == 0xD9

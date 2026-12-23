@@ -5,6 +5,7 @@
 #   make install  → odnów podpis (7 dni) + build + install (telefon)
 #   make launch   → uruchom zainstalowaną aplikację (telefon)
 #   make devices  → pokaż widziane urządzenia
+#   make test     → build for the simulator and run every test (app, board, translations)
 #   make sim      → build + install + uruchom na Simulatorze iPhone 17
 #   make log      → pokaż logi aplikacji (Console)
 #   make canlogs  → ściągnij z telefonu logi magistrali CAN do ./canlogs
@@ -67,7 +68,7 @@ VIDEO_OUT = MySpin/video_tt.mjpg
 # Film wbudowany jest opcjonalny (nie ma go w repozytorium): bez pliku źródłowego build go pomija.
 VIDEO_DEP = $(if $(wildcard $(VIDEO_SRC)),$(VIDEO_OUT),)
 
-.PHONY: all build install clean-old-builds launch refresh expiry clear-profiles restore-profiles devices sim sim-build sim-launch log clean canlogs cancheck can-test can-cap can-panel video fw-build fw-key fw-bundle fw-flash fw-monitor icon
+.PHONY: all build install clean-old-builds launch refresh expiry clear-profiles restore-profiles devices sim sim-build sim-launch log clean canlogs cancheck can-test can-cap can-panel video fw-build fw-key fw-bundle fw-flash fw-monitor icon test sim-test strings
 
 # ── Domyślny cel: build → install → launch ──────────────────────────────────
 all: install launch
@@ -263,7 +264,7 @@ sim-build: $(VIDEO_DEP)
 sim-launch:
 	@echo -e "$(YELLOW)▶ Uruchamiam Simulator + instaluję...$(RESET)"
 	@open -a Simulator 2>/dev/null; sleep 1
-	@UDID=$$(xcrun simctl list devices available | grep "$(SIM_NAME)" | head -1 \
+	@UDID=$$(xcrun simctl list devices available | grep "^ *$(SIM_NAME) (" | head -1 \
 		| grep -o '[A-F0-9-]\{36\}'); \
 	APP=$$(find $(SIM_DERIVED) -name "$(SCHEME).app" -not -path "*/PlugIns/*" 2>/dev/null | head -1); \
 	if [ -z "$$UDID" ]; then echo -e "$(RED)❌ Nie znalazłem symulatora „$(SIM_NAME)\"$(RESET)"; exit 1; fi; \
@@ -327,10 +328,20 @@ video: $(VIDEO_OUT)
 # Rdzeń programu płytki skompilowany na komputerze (z nagraniami z canlogs/pi-2026-06-25,
 # jeśli są) oraz test narzędzi analizy na sztucznej jeździe.
 can-test:
-	@clang++ -std=c++17 -Wall -Wextra -Wno-deprecated-declarations -I $(FW_DIR)/src tools/can/fw_core_test.cpp -o /tmp/fw_core_test \
+	@set -o pipefail; clang++ -std=c++17 -Wall -Wextra -Wno-deprecated-declarations -I $(FW_DIR)/src tools/can/fw_core_test.cpp -o /tmp/fw_core_test \
 		&& /tmp/fw_core_test | grep -E "FAIL|WYNIK|pomijam|brak katalogu"
-	@/usr/bin/python3 tools/can/selftest.py | grep -E "FAIL|WYNIK"
-	@/usr/bin/python3 tools/can/verify_decode.py | grep -E "FAIL|WYNIK|brak wycinków"
+	@set -o pipefail; /usr/bin/python3 tools/can/selftest.py | grep -E "FAIL|WYNIK"
+	@set -o pipefail; /usr/bin/python3 tools/can/verify_decode.py | grep -E "FAIL|WYNIK|brak wycinków"
+
+# Everything that can be checked without a phone or the motorcycle (the same as in GitHub Actions).
+test: sim-build
+	@$(MAKE) -s -j3 sim-test can-test strings
+
+sim-test:
+	@tools/sim_selftest.sh $(SIM_DERIVED)/Build/Products/Debug-iphonesimulator/$(SCHEME).app "$(SIM_NAME)"
+
+strings:
+	@python3 tools/strings_check.py
 
 fw-build:
 	@cd $(FW_DIR) && pio run -e waveshare-s3-can
