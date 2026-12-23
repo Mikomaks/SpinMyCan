@@ -43,6 +43,8 @@ enum FeatureSelfTest {
         testSnake()
         testNotifications()
         testOverlay()
+        testRouteGuide()
+        testGPX()
 
         lines.append("")
         lines.append(failed == 0 ? "WYNIK: wszystko OK" : "WYNIK: \(failed) błędów")
@@ -263,6 +265,143 @@ enum FeatureSelfTest {
     // MARK: — Mostek CAN: pakiety w formacie firmware + plik logu
 
     /// Dekodowanie kodów błędów (te same bajty co w logu z 2026-10-25, ramka 0x441).
+    // MARK: — Navigation
+
+    /// A point `x` metres east and `y` metres north of a place near Kraków.
+    private static func at(_ x: Double, _ y: Double) -> CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: 50 + y / 111_195, longitude: 20 + x / (111_195 * cos(50 * .pi / 180)))
+    }
+
+    private static func testRouteGuide() {
+        lines.append("── NAWIGACJA ──")
+        // Direction from geometry and text
+        check("manewr: kąt → kierunek", Maneuver.from(angle: -90) == .left && Maneuver.from(angle: 90) == .right
+              && Maneuver.from(angle: 5) == .straight && Maneuver.from(angle: 30) == .slightRight
+              && Maneuver.from(angle: -140) == .sharpLeft && Maneuver.from(angle: 178) == .uTurn)
+        check("manewr: rondo z numerem zjazdu", Maneuver.from(angle: 10, text: "Na rondzie drugi zjazd w Długą") == .roundabout(exit: 2)
+              && Maneuver.from(angle: 80, text: "At the roundabout, take the 3rd exit") == .roundabout(exit: 3)
+              && Maneuver.from(angle: 80, text: "Wjedź na rondo") == .roundabout(exit: nil))
+        check("manewr: „trzymaj się” i zawracanie z tekstu", Maneuver.from(angle: -5, text: "Trzymaj się lewej w Ks Józefa") == .keepLeft
+              && Maneuver.from(angle: 3, text: "Keep right at the fork") == .keepRight && Maneuver.from(angle: 170, text: "Zawróć") == .uTurn)
+        check("manewr: łagodny skręt — stronę zna tekst", Maneuver.from(angle: 8, text: "Skręć w prawo w Kolna") == .slightRight
+              && Maneuver.from(angle: -8, text: "Turn left onto Bright St") == .slightLeft)
+        check("manewr: nazwa ulicy nie myli strony", Maneuver.from(angle: 88, text: "Skręć w prawo w lewobrzeżną, dalej w lewo") == .right)
+
+        // 1 km north, right turn, 500 m east, left turn, 500 m north — laid out like Apple's steps:
+        // an empty first step, and instructions that belong to the END of a step.
+        func line(_ a: (Double, Double), _ b: (Double, Double)) -> [CLLocationCoordinate2D] {
+            (0...10).map { i in at(a.0 + (b.0 - a.0) * Double(i) / 10, a.1 + (b.1 - a.1) * Double(i) / 10) }
+        }
+        let steps: [(line: [CLLocationCoordinate2D], text: String)] = [
+            ([at(0, 0)], ""), (line((0, 0), (0, 1000)), "Skręć w prawo w Długą"),
+            (line((0, 1000), (500, 1000)), "Skręć w lewo w Krótką"), (line((500, 1000), (500, 1500)), "Cel znajduje się po lewej"),
+        ]
+        let plan = RoutePlan.fromSteps(steps, travelTime: 200, destination: "Dom")
+        check("trasa: długość z kroków", abs(plan.lengthM - 2000) < 5, "\(plan.lengthM)")
+        check("trasa: manewry na końcach kroków", plan.maneuvers.map(\.kind) == [.right, .left, .arrive]
+              && abs(plan.maneuvers[0].distM - 1000) < 5 && abs(plan.maneuvers[1].distM - 1500) < 5, "\(plan.maneuvers)")
+        check("trasa: wycinek linii", abs(RoutePlan.metres(plan.slice(from: 900, to: 1100).first!, at(0, 900))) < 3
+              && RoutePlan.metres(plan.slice(from: 900, to: 1100).last!, at(100, 1000)) < 3)
+
+        // Riding it at 20 m/s
+        var g = RouteGuide(plan), said: [String] = [], arrived = false
+        var y = 0.0
+        while y <= 980 { if case .say(let t) = g.update(at(3, y), accuracy: 5, speedMS: 20) { said.append(t) }; y += 20 }
+        check("jazda: zapowiedź z daleka i przed skrętem", said.count == 3 && said[1].contains("400 m") && said[2] == "Skręć w prawo w Długą", "\(said)")
+        check("jazda: odległość do skrętu", abs(g.toNextM - 20) < 3 && abs(g.remainingM - 1020) < 4, "\(g.toNextM)")
+        _ = g.update(at(0, 996), accuracy: 5, speedMS: 20)
+        check("jazda: po skręcie następny manewr", g.nextManeuver?.kind == .left && g.thenManeuver == nil)
+        for x in stride(from: 20.0, through: 500, by: 20) { _ = g.update(at(x, 1000), accuracy: 5, speedMS: 20) }
+        for y in stride(from: 1020.0, through: 1500, by: 20) where !arrived { arrived = g.update(at(500, y), accuracy: 5, speedMS: 20) == .arrived }
+        check("jazda: dojazd do celu", arrived)
+        check("jazda: czas maleje z drogą", RouteGuide(plan).remainingTime == 200)
+
+        // Missed the turn: straight on instead of right
+        g = RouteGuide(plan)
+        var off: Double?
+        for y in stride(from: 0.0, through: 1600, by: 20) where off == nil {
+            if g.update(at(0, y), accuracy: 5, speedMS: 20) == .offRoute { off = y }
+        }
+        check("zjazd z trasy: wykryty po przegapionym skręcie", off != nil && off! > 1050 && off! < 1180, "\(off ?? -1)")
+        check("zjazd z trasy: zgłoszony raz", g.isOff && g.update(at(0, 1300), accuracy: 5, speedMS: 20) == .none)
+        _ = g.update(at(100, 1000), accuracy: 5, speedMS: 10)
+        check("zjazd z trasy: powrót na linię kasuje", !g.isOff && g.nextManeuver?.kind == .left)
+        g = RouteGuide(plan)
+        for y in [0.0, 20, 40] { _ = g.update(at(0, y), accuracy: 5, speedMS: 20) }
+        let jump = [g.update(at(300, 60), accuracy: 5, speedMS: 20), g.update(at(2, 80), accuracy: 5, speedMS: 20)]
+        check("zjazd z trasy: pojedynczy skok GPS nie przelicza", !jump.contains(.offRoute) && !g.isOff)
+        g = RouteGuide(plan)
+        for y in stride(from: 0.0, through: 200, by: 20) { _ = g.update(at(75, y), accuracy: 40, speedMS: 20) }
+        check("zjazd z trasy: słaby GPS ma większy margines", !g.isOff)
+
+        // A route that comes back the same way keeps its order
+        let there = RoutePlan.fromTrack(line((0, 0), (0, 2000)) + line((0, 2000), (0, 0)), destination: "Start")
+        g = RouteGuide(there)
+        for y in stride(from: 0.0, through: 600, by: 20) { _ = g.update(at(0, y), accuracy: 5, speedMS: 20) }
+        check("ślad tam i z powrotem: jesteśmy na pierwszej połowie", abs(g.progressM - 600) < 25, "\(g.progressM)")
+        for y in stride(from: 620.0, through: 2000, by: 20) { _ = g.update(at(0, y), accuracy: 5, speedMS: 20) }
+        for y in stride(from: 1980.0, through: 1400, by: -20) { _ = g.update(at(0, y), accuracy: 5, speedMS: 20) }
+        check("ślad tam i z powrotem: a potem na drugiej", abs(g.progressM - 2600) < 40, "\(g.progressM)")
+
+        // Turns found in a bare track; a winding road is not a series of junctions
+        let track = RoutePlan.fromTrack(line((0, 0), (0, 1000)) + line((0, 1000), (800, 1000)), destination: "Meta")
+        check("ślad: skrzyżowanie z kształtu linii", track.maneuvers.map(\.kind) == [.right, .arrive] && abs(track.maneuvers[0].distM - 1000) < 15, "\(track.maneuvers)")
+        let bends = (0...600).map { i -> CLLocationCoordinate2D in at(60 * sin(Double(i) / 12), Double(i) * 5) }
+        check("ślad: kręta droga bez fałszywych skrętów", RoutePlan.fromTrack(bends, destination: "Meta").maneuvers.count == 1)
+
+        // Stops on the way
+        var two = RoutePlan.fromSteps([(line((0, 0), (0, 600)), "Cel")], travelTime: 60, destination: "Kawa")
+        two.append(RoutePlan.fromSteps([(line((0, 600), (0, 1200)), "Cel")], travelTime: 60, destination: "Dom"), stopName: "Kawa")
+        check("przystanki: sklejone odcinki", two.maneuvers.map(\.kind) == [.waypoint, .arrive] && two.maneuvers[0].text == "Kawa"
+              && abs(two.lengthM - 1200) < 3 && two.travelTime == 120)
+        g = RouteGuide(two)
+        var events: [RouteGuide.Event] = []
+        for y in stride(from: 0.0, through: 1200, by: 20) { events.append(g.update(at(0, y), accuracy: 5, speedMS: 20)) }
+        check("przystanki: zgłoszony po drodze, potem cel", events.contains(.stopReached("Kawa")) && events.last(where: { $0 != .none }) == .arrived)
+
+        // Back to a track after leaving it: ahead, never behind
+        let long = RouteGuide(RoutePlan.fromTrack(line((0, 0), (0, 5000)), destination: "Meta"))
+        let join = long.rejoinPoint(from: at(300, 2000), after: 1800)
+        check("ślad: powrót przed nami, nie za nami", join > 2200 && join < 2500, "\(join)")
+        check("ślad: najbliższe miejsce", abs(long.closest(to: at(50, 3000)) - 3000) < 3)
+
+        // Between GPS fixes the distance keeps counting down
+        let n = NavSnapshot(maneuver: .left, text: "", toNextM: 100, then: nil, remainingM: 1000, remainingTime: 60, speedMS: 20, at: 10)
+        check("deska: metry maleją między pozycjami GPS", n.advanced(to: 10.5).toNextM == 90 && n.advanced(to: 99).toNextM == 70 && n.advanced(to: 9).toNextM == 100)
+        check("deska: zapis odległości", FrameRenderer.navDistance(347) == "350 m" && FrameRenderer.navDistance(1240) == "1.2 km"
+              && FrameRenderer.navDistance(12_400) == "12 km" && FrameRenderer.navDistance(4) == "0 m")
+        // Speed: a 300 km track with a point every 15 m
+        let big = RoutePlan.fromTrack((0..<20_000).map { at(3000 * sin(Double($0) / 900), Double($0) * 15) }, destination: "Meta")
+        var bg = RouteGuide(big)
+        let t0 = Date()
+        for i in 0..<200 { _ = bg.update(at(3000 * sin(Double(i) / 900), Double(i) * 15), accuracy: 5, speedMS: 15) }
+        check("ślad 300 km: pozycja liczona szybko", Date().timeIntervalSince(t0) / 200 < 0.004, String(format: "%.2f ms", Date().timeIntervalSince(t0) * 5))
+    }
+
+    private static func testGPX() {
+        let track = """
+        <?xml version="1.0"?><gpx version="1.1"><metadata><name>Pętla &amp; kawa</name></metadata>
+        <wpt lat="50.1" lon="20.1"><name>Punkt</name></wpt>
+        <trk><name>Inna</name><trkseg><trkpt lat="50.0" lon="20.0"><ele>200</ele></trkpt><trkpt lat="50.01" lon="20.0"/></trkseg>
+        <trkseg><trkpt lat="50.02" lon="20.0"/><trkpt lat="0" lon="0"/><trkpt lat="x" lon="20"/></trkseg></trk></gpx>
+        """
+        let g = GPXFile(Data(track.utf8))
+        check("gpx: ślad z dwóch części, złe punkty pominięte", g?.track.count == 3 && g?.isTrack == true && g?.stops.isEmpty == true)
+        check("gpx: nazwa z metadanych", g?.name == "Pętla & kawa")
+        let route = GPXFile(Data("<gpx><rte><name>Wyjazd</name><rtept lat=\"50\" lon=\"20\"><name>Dom</name></rtept><rtept lat=\"50.5\" lon=\"20.5\"/></rte></gpx>".utf8))
+        check("gpx: trasa z punktów → przystanki", route?.isTrack == false && route?.stops.map(\.name) == ["Dom", ""] && route?.name == "Wyjazd")
+        check("gpx: to nie GPX", GPXFile(Data("cześć".utf8)) == nil && GPXFile(Data("<gpx></gpx>".utf8)) == nil)
+
+        // A ride written out and read back
+        let ride = demoRide()
+        let text = GPXFile.export(ride, name: "Trasa <1> & \"2\"")
+        let back = GPXFile(Data(text.utf8))
+        let good = ride.points.filter { $0.latitude != 0 }
+        check("gpx: eksport wczytuje się z powrotem", back?.track.count == good.count && back?.name == "Trasa <1> & \"2\""
+              && RoutePlan.metres(back!.track[5], CLLocationCoordinate2D(latitude: good[5].latitude, longitude: good[5].longitude)) < 1)
+        check("gpx: czas i wysokość w pliku", text.contains("<ele>") && text.contains("<time>20") && text.contains("gpxtpx:speed"))
+    }
+
     private static func testNotifications() {
         func le(_ uid: UInt32) -> [UInt8] { [UInt8(uid & 0xFF), UInt8((uid >> 8) & 0xFF), UInt8((uid >> 16) & 0xFF), UInt8(uid >> 24)] }
         func source(_ event: UInt8, flags: UInt8 = 0, category: UInt8 = 4, uid: UInt32) -> [UInt8] { [event, flags, category, 1] + le(uid) }

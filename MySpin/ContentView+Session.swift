@@ -410,7 +410,7 @@ extension ContentView {
                 rec.latestLongitude = coord.longitude
                 // Weather refresh — fetcher sam pilnuje cache (15 min lub > 5 km od ostatniego)
                 weather.updateIfNeeded(at: coord)
-                navManager.update(location: coord)   // turn-by-turn śledzenie
+                navManager.update(location: coord, accuracy: mot.gpsAccuracy, speedKmh: mot.speedKmh)
 
                 // Pogoda na trasie: z nawigacją próbkujemy trasę (krok ≥10 km, do 14 punktów,
                 // czyli cała trasa do ~130 km albo rzadziej przy dłuższej), bez — bieżące miejsce.

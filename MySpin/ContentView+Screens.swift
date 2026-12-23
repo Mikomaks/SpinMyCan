@@ -108,29 +108,12 @@ extension ContentView {
             }
 
             if navManager.isActive {
-                // Aktywna trasa
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("→ \(navManager.destinationName)")
-                        .font(.subheadline.bold()).lineLimit(1)
-                    Text(navManager.nextInstruction)
-                        .font(.caption).foregroundColor(.blue).lineLimit(2)
-                    Text(String(format: String(localized: "Pozostało %.1f km · ≈ %d min"),
-                                navManager.remainingDistance/1000, Int(navManager.remainingTime/60)))
-                        .font(.caption).foregroundColor(.secondary)
-                }
-                .padding(8).frame(maxWidth: .infinity, alignment: .leading)
-                .background(AppStyle.inset).cornerRadius(8)
-
-                Button(role: .destructive) { navManager.stop() } label: {
-                    Label("Zakończ nawigację", systemImage: "xmark.circle")
-                        .font(.caption.bold()).frame(maxWidth: .infinity).padding(.vertical, 6)
-                }
-                .buttonStyle(.bordered).tint(.red)
+                activeRoute
             } else {
-                // Wyszukiwanie celu
                 HStack(spacing: 6) {
                     TextField("Dokąd jedziemy?", text: $navSearchText)
                         .textFieldStyle(.roundedBorder)
+                        .submitLabel(.search)
                         .onSubmit { navManager.search(navSearchText, near: motion.lastLocationCoord) }
                     Button {
                         navManager.search(navSearchText, near: motion.lastLocationCoord)
@@ -140,53 +123,125 @@ extension ContentView {
                     .buttonStyle(.borderedProminent)
                     .tint(AppStyle.accent)
                 }
-
-                // Cel 1:1 z Apple Maps: udostępnij miejsce → Kopiuj → wklej tutaj
-                // (krótkie linki maps.apple/p/… NavManager rozwiązuje przez sieć)
-                Button {
-                    let link = UIPasteboard.general.string ?? ""
-                    navManager.navigateToSharedLink(link, name: nil, from: motion.lastLocationCoord)
-                } label: {
-                    Label("Wklej link z Apple Maps", systemImage: "doc.on.clipboard")
-                        .font(.caption.bold()).frame(maxWidth: .infinity).padding(.vertical, 6)
-                }
-                .buttonStyle(.bordered).tint(.secondary)
-
                 if !navManager.statusNote.isEmpty {
                     Text(navManager.statusNote).font(.caption).foregroundColor(.orange)
                 }
-
                 ForEach(navManager.searchResults.prefix(5), id: \.self) { item in
-                    Button {
-                        if let coord = motion.lastLocationCoord {
-                            navManager.startNavigation(to: item, from: coord)
-                        } else {
-                            navManager.statusNote = String(localized: "Brak GPS — nie mogę policzyć trasy")
-                        }
-                    } label: {
-                        HStack(spacing: 8) {
-                            Image(systemName: "mappin.circle.fill").foregroundColor(.red)
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(item.name ?? "—").font(.system(size: 13, weight: .semibold))
-                                    .foregroundColor(.primary).lineLimit(1)
-                                if let loc = item.placemark.title {
-                                    Text(loc).font(.system(size: 10)).foregroundColor(.secondary).lineLimit(1)
-                                }
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.caption2).foregroundColor(.secondary)
-                        }
-                        .padding(10)
-                        .background(AppStyle.inset, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    Button { openPlanner([NavStop(item)]) } label: {
+                        PlaceRow(item: item).padding(10)
+                            .background(AppStyle.inset, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
                     .buttonStyle(.plain)
                 }
+                if navManager.searchResults.isEmpty, !navManager.recents.isEmpty { recentPlaces }
 
-                Text("Mapa działa przez LTE (kafelki + trasa). Głos zapowiada manewry przez słuchawki/interkom.")
+                HStack(spacing: 6) {
+                    navButton("Zaplanuj trasę", "point.topleft.down.to.point.bottomright.curvepath") { openPlanner([]) }
+                    navButton("Wczytaj GPX", "square.and.arrow.down") { showGPXImport = true }
+                    navButton("Link z Map", "doc.on.clipboard") {
+                        navManager.navigateToSharedLink(UIPasteboard.general.string ?? "", name: nil, from: motion.lastLocationCoord)
+                    }
+                }
+                Text("Mapa i trasa idą przez LTE. Głos zapowiada manewry przez słuchawki lub interkom.")
                     .font(.system(size: 10)).foregroundColor(.secondary)
             }
         }
         .card()
+    }
+
+    /// The route being followed: what is next, how far, what stops are left.
+    private var activeRoute: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 12) {
+                ManeuverIcon(maneuver: navManager.current?.maneuver ?? .straight)
+                    .frame(width: 52, height: 52)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: FrameRenderer.navDistance(navManager.distanceToNext)).font(.title3.bold())
+                    Text(navManager.nextInstruction).font(.subheadline).lineLimit(2)
+                }
+                Spacer(minLength: 0)
+            }
+            HStack {
+                Text("→ \(navManager.destinationName)").font(.caption.bold()).lineLimit(1)
+                Spacer()
+                Text(String(format: String(localized: "Pozostało %.1f km · ≈ %d min"),
+                            navManager.remainingDistance / 1000, Int(navManager.remainingTime / 60)))
+                    .font(.caption).foregroundColor(.secondary)
+            }
+            if !navManager.statusNote.isEmpty {
+                Text(navManager.statusNote).font(.caption).foregroundColor(.orange)
+            }
+            if navManager.stops.count > 1 {
+                HStack {
+                    Label("Najpierw: \(navManager.stops[0].name)", systemImage: "mappin").font(.caption).lineLimit(1)
+                    Spacer()
+                    Button("Pomiń przystanek") { navManager.skipStop() }.font(.caption.bold()).buttonStyle(.bordered)
+                }
+            }
+            Button(role: .destructive) { navManager.stop() } label: {
+                Label("Zakończ nawigację", systemImage: "xmark.circle")
+                    .font(.caption.bold()).frame(maxWidth: .infinity).padding(.vertical, 6)
+            }
+            .buttonStyle(.bordered).tint(.red)
+        }
+        .padding(10)
+        .background(AppStyle.inset, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private var recentPlaces: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("OSTATNIE CELE").font(.caption2.bold()).foregroundColor(.secondary).padding(.bottom, 4)
+            ForEach(navManager.recents) { place in
+                Button { openPlanner([place]) } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "clock.arrow.circlepath").font(.caption).foregroundColor(.secondary)
+                        Text(place.name).font(.subheadline).foregroundColor(.primary).lineLimit(1)
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption2).foregroundColor(.secondary)
+                    }
+                    .padding(.vertical, 8).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .contextMenu {
+                    Button("Usuń z listy", systemImage: "trash", role: .destructive) { navManager.forgetRecent(place) }
+                }
+            }
+        }
+    }
+
+    private func navButton(_ title: LocalizedStringKey, _ icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                Image(systemName: icon).font(.body)
+                Text(title).font(.caption2.bold()).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity).padding(.vertical, 4)
+        }
+        .buttonStyle(.bordered).tint(.secondary)
+    }
+
+    func openPlanner(_ stops: [NavStop]) {
+        routePlanner = RoutePlanner(stops: stops, origin: motion.lastLocationCoord)
+    }
+
+    /// A GPX file picked in the app or opened from Files, Mail or another app.
+    func openGPX(_ url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let data = try? Data(contentsOf: url), let gpx = GPXFile(data) else {
+            navManager.statusNote = String(localized: "To nie jest plik GPX z trasą.")
+            return
+        }
+        routePlanner = RoutePlanner(gpx: gpx, fileName: url.deletingPathExtension().lastPathComponent,
+                                    origin: motion.lastLocationCoord)
+    }
+
+    /// Sets off and shows a navigation screen on the dash (stays on it, if one is already there).
+    func startPlanned(_ planner: RoutePlanner) {
+        planner.start(navManager)
+        if activeScreen != DashboardScreen.navigation.rawValue && activeScreen != DashboardScreen.navClassic.rawValue {
+            setActiveScreen(lastNavScreen)
+        }
     }
 
     // MARK: — Performance Card (historia pomiarów)

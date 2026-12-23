@@ -51,7 +51,7 @@ final class MapSnapshotManager: ObservableObject {
                                   heading: heading >= 0 ? heading : 0)
         opts.traitCollection = UITraitCollection(userInterfaceStyle: dark ? .dark : .light)
 
-        let routeCoords = nav?.routeCoords ?? []
+        let routeCoords = nav?.lineAhead() ?? []
 
         let snap = MKMapSnapshotter(options: opts)
         snap.start(with: DispatchQueue.global(qos: .userInitiated)) { [weak self] snapshot, _ in

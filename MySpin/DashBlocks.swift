@@ -83,7 +83,7 @@ extension FrameRenderer {
           DashSlot(block: .nowPlaying, rect: CGRect(x: l.stX, y: l.mainY, width: l.sW, height: l.mainH)),
           // Pasek pigułek u góry środka; na mapie zjeżdża pod baner manewru.
           DashSlot(block: .infoStrip,
-                   rect: CGRect(x: l.cX, y: l.mainY + ((center == .navMap && navActive) ? 62 : 7),
+                   rect: CGRect(x: l.cX, y: l.mainY + ((center == .navMap && navActive) ? 70 : 7),
                                 width: l.cW, height: 24)) ]
     }
 
@@ -173,23 +173,9 @@ extension FrameRenderer {
             writeCtr(String(localized: "albo wklej link z Apple Maps"), x: rect.midX, y: rect.midY + 14, size: 12, color: DIM)
         }
 
-        // ── Banner turn-by-turn (góra) ──
-        if navActive {
-            let bw = pw - 12
-            let bx = CGRect(x: px + 6, y: py + 6, width: bw, height: 50)
-            BG.withAlphaComponent(0.9).setFill()
-            UIBezierPath(roundedRect: bx, cornerRadius: 10).fill()
-            BLUE.withAlphaComponent(0.6).setStroke()
-            let bp = UIBezierPath(roundedRect: bx, cornerRadius: 10); bp.lineWidth = 1.5; bp.stroke()
-            writeGlow(fmtDist(navDistanceToNext), x: px + 54, y: py + 31, size: 22, color: WHITE, glow: BLUE.withAlphaComponent(0.5))
-            writeClipped(navInstruction, x: px + 104, y: py + 31, width: bw - 108, size: 14, color: WHITE, bold: true)
-
-            // Dolny pasek: pozostały dystans + ETA
-            let ey = py + ph - 14
-            BG.withAlphaComponent(0.85).setFill()
-            UIBezierPath(roundedRect: CGRect(x: px + 6, y: ey - 15, width: bw, height: 28), cornerRadius: 8).fill()
-            write(fmtDist(navRemainingDistance), x: px + 14, y: ey, size: 14, color: GREEN, bold: true)
-            writeR("≈ \(Int(navRemainingTime / 60)) min", x: px + pw - 14, y: ey, size: 14, color: WHITE, bold: true)
+        if let nav {
+            drawNavBanner(nav, on: rect)
+            drawNavFooter(nav, on: rect, speed: true)
         }
 
         // ── Mała prędkość (róg) — zastępuje utracony wielki prędkościomierz ──

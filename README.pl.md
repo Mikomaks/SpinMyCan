@@ -49,7 +49,9 @@ z czujnika motocykla.
 
 - **10 ekranów deski** przełączanych joystickiem z kierownicy (kolejność ustawiasz w apce)
 - **Przechył** na żywo z rekordami lewo / prawo, przeciążenie, kurs, wysokość, pogoda
-- **Nawigacja** z Apple Maps na desce — wyślij cel z Map przez „Udostępnij”
+- **Nawigacja** na danych Apple Maps: strzałki skrętów, przystanki po drodze, samo przelicza trasę,
+  omija autostrady i płatne drogi; cel wyślesz z Map przez „Udostępnij”
+- **GPX**: jazda po śladzie z pliku (z powrotem na ślad, gdy zjedziesz) i eksport własnych tras
 - **Muzyka**: okładka, postęp i ekran *Disco* z tekstem piosenki; sterowanie joystickiem
 - **Trasy**: nagrywają się same po połączeniu z motocyklem — GPS, przechył, bieg, obroty
   i piosenki; biblioteka z odtwarzaniem na mapie, eksport CSV, kopia w iCloud Drive

@@ -25,6 +25,20 @@ extension ContentView {
         if ProcessInfo.processInfo.environment["README_SHOTS"] != nil {
             FrameRenderer.debugWriteReadmeMedia()
         }
+        if let dest = ProcessInfo.processInfo.environment["NAV_GO"] {
+            // NAV_GO=50.035,19.84 — sets off there at once (drive with: simctl location … start).
+            setActiveScreen(DashboardScreen.navClassic.rawValue)
+            navManager.navigateToSharedLink("https://maps.apple.com/?ll=\(dest)", name: "Test", from: nil)
+        }
+        if ProcessInfo.processInfo.environment["PLAN_UI"] != nil {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                openPlanner([NavStop(name: "Zakopane", coord: .init(latitude: 49.2992, longitude: 19.9496)),
+                             NavStop(name: "Szczawnica", coord: .init(latitude: 49.4237, longitude: 20.4869))])
+            }
+        }
+        if ProcessInfo.processInfo.environment["NAV_SHOT"] != nil {
+            FrameRenderer.debugWriteNavShots()
+        }
         if ProcessInfo.processInfo.environment["FEATURE_TEST"] != nil {
             FeatureSelfTest.run()
         }
