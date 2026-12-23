@@ -34,16 +34,11 @@ extension ContentView {
     /// Wersja zostaje na widoku — po niej widać, która kompilacja jest na telefonie.
     var appHeader: some View {
         HStack(spacing: 12) {
-            Image(systemName: "motorcycle.fill")
-                .font(.system(size: 20, weight: .bold))
-                .foregroundStyle(.white)
+            TachoLogo()
+                .padding(9)
                 .frame(width: 48, height: 48)
-                .background(
-                    LinearGradient(colors: [Color(red: 1.0, green: 0.30, blue: 0.26), AppStyle.accent,
-                                            Color(red: 0.55, green: 0.03, blue: 0.10)],
-                                   startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .shadow(color: AppStyle.accent.opacity(0.35), radius: 8, y: 4)
+                .background(Tacho.bg, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(.white.opacity(0.14)))
 
             VStack(alignment: .leading, spacing: 1) {
                 Text("SpinMyCan")

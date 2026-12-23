@@ -106,7 +106,7 @@ sygnałów i lista kodów błędów.
 |:---:|:---:|:---:|:---:|
 | <img src="docs/media/app_stats.jpg" width="200"> | <img src="docs/media/app_roads.jpg" width="200"> | <img src="docs/media/app_season.jpg" width="200"> | <img src="docs/media/app_corners.jpg" width="200"> |
 
-<p align="center"><img src="docs/media/app_widget.jpg" width="480" alt="Widget: ostatnia trasa i przebieg"></p>
+<p align="center"><img src="docs/media/app_widget.jpg" width="404" alt="Widget: ostatnia trasa"></p>
 
 ### Plakat trasy
 

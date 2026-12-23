@@ -56,7 +56,7 @@ struct HomeWidgetView: View {
 
     private func mileage(_ d: WidgetData) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Image(systemName: "motorcycle.fill").font(.system(size: 20, weight: .bold)).foregroundStyle(Self.red).widgetAccentable()
+            TachoLogo().frame(width: 30, height: 30)
             Spacer(minLength: 4)
             big(d.odometerKm ?? d.seasonKm)
             Text(d.odometerKm != nil ? "przebieg, km" : "km w tym sezonie").font(.caption).foregroundStyle(.secondary)

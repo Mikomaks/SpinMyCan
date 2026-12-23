@@ -101,7 +101,7 @@ the stored fault code list on the right.
 |:---:|:---:|:---:|:---:|
 | <img src="docs/media/app_stats.jpg" width="200"> | <img src="docs/media/app_roads.jpg" width="200"> | <img src="docs/media/app_season.jpg" width="200"> | <img src="docs/media/app_corners.jpg" width="200"> |
 
-<p align="center"><img src="docs/media/app_widget.jpg" width="480" alt="Home-screen widget: last ride and mileage"></p>
+<p align="center"><img src="docs/media/app_widget.jpg" width="404" alt="Home-screen widget: the last ride"></p>
 
 ### Ride poster
 

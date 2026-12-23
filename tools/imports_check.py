@@ -22,7 +22,7 @@ RULES = {
 }
 
 # Files compiled into both the app and the widget.
-TWINS = ["RideActivityAttributes.swift", "WidgetData.swift"]
+TWINS = ["RideActivityAttributes.swift", "TachoLogo.swift", "WidgetData.swift"]
 
 
 def main():
