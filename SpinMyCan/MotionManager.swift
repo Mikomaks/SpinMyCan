@@ -157,7 +157,7 @@ final class MotionManager: NSObject, ObservableObject {
     /// 1. plan — stary i nowy strumień nakładały się na tym samym buforze.
     private let imuQueue: OperationQueue = {
         let q = OperationQueue()
-        q.name = "MySpin.IMU"
+        q.name = "SpinMyCan.IMU"
         q.qualityOfService = .userInitiated
         q.maxConcurrentOperationCount = 1
         return q

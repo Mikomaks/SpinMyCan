@@ -342,13 +342,13 @@
         }
       }
     },
-    "1. developer.spotify.com → utwórz app\n2. Redirect URI: wassup-myspin://spotify-callback\n3. Wklej Client ID poniżej": {
+    "1. developer.spotify.com → utwórz app\n2. Redirect URI: spinmycan://spotify-callback\n3. Wklej Client ID poniżej": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. developer.spotify.com → create an app\n2. Redirect URI: wassup-myspin://spotify-callback\n3. Paste the Client ID below"
+            "value": "1. developer.spotify.com → create an app\n2. Redirect URI: spinmycan://spotify-callback\n3. Paste the Client ID below"
           }
         }
       }

@@ -6,8 +6,8 @@ DerivedData/
 *.swp
 .claude/
 canlogs/
-MySpin/video_tt.mjpg
-MySpin/video_tt.mjpg.part
+SpinMyCan/video_tt.mjpg
+SpinMyCan/video_tt.mjpg.part
 video/
 # osobiste ustawienia (UDID telefonu, zespół podpisu)
 local.mk

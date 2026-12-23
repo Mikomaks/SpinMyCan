@@ -5,7 +5,7 @@
 //   1. Idź na https://developer.spotify.com/dashboard → utwórz nową aplikację (bezpłatnie)
 //   2. Skopiuj Client ID (32-znakowy hex)
 //   3. W ustawieniach apki Spotify Developer: dodaj Redirect URI:
-//         wassup-myspin://spotify-callback
+//         spinmycan://spotify-callback
 //   4. W aplikacji: wprowadź Client ID → przycisk "Połącz Spotify"
 //
 // Brak potrzeby client_secret (flow PKCE), brak SDK, tylko URLSession.
@@ -24,8 +24,8 @@ final class SpotifyWebManager: NSObject, ObservableObject {
     private static let kAccessToken  = "spotify_access_token"
     private static let kRefreshToken = "spotify_refresh_token"
     private static let kTokenExpiry  = "spotify_token_expiry"
-    private static let redirectScheme = "wassup-myspin"
-    private static let redirectURI    = "wassup-myspin://spotify-callback"
+    private static let redirectScheme = "spinmycan"
+    private static let redirectURI    = "spinmycan://spotify-callback"
     private static let scopes = "user-read-playback-state user-read-currently-playing user-modify-playback-state"
     private static let apiBase = "https://api.spotify.com/v1"
 

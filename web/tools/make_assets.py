@@ -15,7 +15,7 @@ import base64, glob, io, json, math, os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-A = os.path.join(ROOT, "MySpin/Assets.xcassets")
+A = os.path.join(ROOT, "SpinMyCan/Assets.xcassets")
 SIL_H = 420          # na ekranie sylwetka ma <300 px, 420 daje zapas na @3x
 ICON = 180
 

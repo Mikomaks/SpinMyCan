@@ -15,7 +15,7 @@ extension ContentView {
     /// (z MKMapItem / starego linku ?ll=…), albo surowy krótki link maps.apple/p/…,
     /// który NavManager rozwiązuje przez sieć. No-op gdy nic nie czeka.
     func checkPendingSharedDestination() {
-        guard let d = UserDefaults(suiteName: "group.com.mikomaks.myspin") else { return }
+        guard let d = UserDefaults(suiteName: "group.com.mikomaks.spinmycan") else { return }
         let lat  = d.object(forKey: "pendingDestLat") as? Double
         let lon  = d.object(forKey: "pendingDestLon") as? Double
         let link = d.string(forKey: "pendingDestLink")
@@ -158,7 +158,7 @@ extension ContentView {
 
     func startBackgroundTask() {
         guard bgTaskID == .invalid else { return }
-        bgTaskID = UIApplication.shared.beginBackgroundTask(withName: "MySpin.FrameSend") {
+        bgTaskID = UIApplication.shared.beginBackgroundTask(withName: "SpinMyCan.FrameSend") {
             // Expiry handler — iOS daje zazwyczaj ~30s, ale z location mode działa dłużej
             self.endBackgroundTask()
         }

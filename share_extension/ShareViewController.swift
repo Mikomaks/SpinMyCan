@@ -1,4 +1,4 @@
-// ShareViewController.swift  —  Share Extension „MySpin Nawiguj"
+// ShareViewController.swift  —  Share Extension „SpinMyCan Nawiguj"
 // Odbiera miejsce udostępnione z Apple Maps (share sheet) i zapisuje cel
 // do App Group. Główna apka czyta go przy starcie / powrocie na 1. plan
 // i startuje nawigację 1:1 (ten sam silnik MapKit = identyczna trasa).
@@ -17,7 +17,7 @@ import UniformTypeIdentifiers
 
 final class ShareViewController: UIViewController {
 
-    private let appGroup = "group.com.mikomaks.myspin"
+    private let appGroup = "group.com.mikomaks.spinmycan"
 
     override func viewDidLoad() {
         super.viewDidLoad()

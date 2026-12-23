@@ -1,11 +1,11 @@
 #!/bin/bash
-# Runs the app's self-tests (MySpin/FeatureSelfTest.swift) in an iOS Simulator and prints the result.
-#   tools/sim_selftest.sh path/to/MySpin.app [simulator name]      (default: iPhone 17)
+# Runs the app's self-tests (SpinMyCan/FeatureSelfTest.swift) in an iOS Simulator and prints the result.
+#   tools/sim_selftest.sh path/to/SpinMyCan.app [simulator name]      (default: iPhone 17)
 # The simulator is always picked by its exact name, never "whichever is booted" — another
 # project may have its own simulator running. Only CI falls back to any available iPhone.
 # Exit code: 0 = every check passed.
 set -u
-APP="${1:?usage: tools/sim_selftest.sh path/to/MySpin.app [simulator]}"
+APP="${1:?usage: tools/sim_selftest.sh path/to/SpinMyCan.app [simulator]}"
 BID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$APP/Info.plist") || exit 2
 NAME="${2:-${SIM_NAME:-iPhone 17}}"
 udid() { xcrun simctl list devices available | grep -E "^ *$1" | grep -Eo '[A-F0-9-]{36}' | head -1; }

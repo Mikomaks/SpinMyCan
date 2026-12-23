@@ -1,6 +1,6 @@
 // ContentView+Debug.swift
 // Environment switches for the simulator: screenshots, demo data, self-tests (DEBUG builds only).
-//   SIMCTL_CHILD_<NAME>=1 xcrun simctl launch booted wassup.MySpin
+//   SIMCTL_CHILD_<NAME>=1 xcrun simctl launch booted com.mikomaks.spinmycan
 
 #if DEBUG
 import SwiftUI

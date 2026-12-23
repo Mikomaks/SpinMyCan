@@ -618,7 +618,7 @@ final class MySpinSession: ObservableObject {
     ///   ⚠️ Uwaga / nieznany pakiet
     private func logTele(_ text: String) {
         // Print do konsoli — widoczne w `log stream`, zerowy koszt SwiftUI
-        print("[MySpin] \(text)")
+        print("[SpinMyCan] \(text)")
         onLog?(text)
     }
 }

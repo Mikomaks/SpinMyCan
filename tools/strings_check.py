@@ -13,7 +13,7 @@ import re
 import sys
 
 TARGETS = {
-    "MySpin/Localizable.xcstrings": ["MySpin/**/*.swift"],
+    "SpinMyCan/Localizable.xcstrings": ["SpinMyCan/**/*.swift"],
     "ride_widget/Localizable.xcstrings": ["ride_widget/**/*.swift"],
     "share_extension/Localizable.xcstrings": ["share_extension/**/*.swift"],
 }

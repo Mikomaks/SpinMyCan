@@ -44,18 +44,18 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		F06135722F83D1010099D47C /* MySpin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MySpin.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F06135722F83D1010099D47C /* SpinMyCan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpinMyCan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F0DD307F3000DEF300BE26A5 /* share_extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = share_extension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F0A1D0013000E00000000001 /* ride_widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ride_widget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		F080C28E2F84678D00594C55 /* Exceptions for "MySpin" folder in "MySpin" target */ = {
+		F080C28E2F84678D00594C55 /* Exceptions for "SpinMyCan" folder in "SpinMyCan" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = F06135712F83D1010099D47C /* MySpin */;
+			target = F06135712F83D1010099D47C /* SpinMyCan */;
 		};
 		F0DD308E3000DEF300BE26A5 /* Exceptions for "share_extension" folder in "share_extension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -74,12 +74,12 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		F06135742F83D1010099D47C /* MySpin */ = {
+		F06135742F83D1010099D47C /* SpinMyCan */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				F080C28E2F84678D00594C55 /* Exceptions for "MySpin" folder in "MySpin" target */,
+				F080C28E2F84678D00594C55 /* Exceptions for "SpinMyCan" folder in "SpinMyCan" target */,
 			);
-			path = MySpin;
+			path = SpinMyCan;
 			sourceTree = "<group>";
 		};
 		F0DD30803000DEF300BE26A5 /* share_extension */ = {
@@ -128,7 +128,7 @@
 		F06135692F83D1010099D47C = {
 			isa = PBXGroup;
 			children = (
-				F06135742F83D1010099D47C /* MySpin */,
+				F06135742F83D1010099D47C /* SpinMyCan */,
 				F0DD30803000DEF300BE26A5 /* share_extension */,
 				F0A1D0013000E00000000006 /* ride_widget */,
 				F06135732F83D1010099D47C /* Products */,
@@ -138,7 +138,7 @@
 		F06135732F83D1010099D47C /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F06135722F83D1010099D47C /* MySpin.app */,
+				F06135722F83D1010099D47C /* SpinMyCan.app */,
 				F0DD307F3000DEF300BE26A5 /* share_extension.appex */,
 				F0A1D0013000E00000000001 /* ride_widget.appex */,
 			);
@@ -148,9 +148,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		F06135712F83D1010099D47C /* MySpin */ = {
+		F06135712F83D1010099D47C /* SpinMyCan */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F061357D2F83D1030099D47C /* Build configuration list for PBXNativeTarget "MySpin" */;
+			buildConfigurationList = F061357D2F83D1030099D47C /* Build configuration list for PBXNativeTarget "SpinMyCan" */;
 			buildPhases = (
 				F061356E2F83D1010099D47C /* Sources */,
 				F061356F2F83D1010099D47C /* Frameworks */,
@@ -164,13 +164,13 @@
 				F0A1D0013000E00000000004 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				F06135742F83D1010099D47C /* MySpin */,
+				F06135742F83D1010099D47C /* SpinMyCan */,
 			);
-			name = MySpin;
+			name = SpinMyCan;
 			packageProductDependencies = (
 			);
-			productName = MySpin;
-			productReference = F06135722F83D1010099D47C /* MySpin.app */;
+			productName = SpinMyCan;
+			productReference = F06135722F83D1010099D47C /* SpinMyCan.app */;
 			productType = "com.apple.product-type.application";
 		};
 		F0DD307E3000DEF300BE26A5 /* share_extension */ = {
@@ -238,7 +238,7 @@
 					};
 				};
 			};
-			buildConfigurationList = F061356D2F83D1010099D47C /* Build configuration list for PBXProject "MySpin" */;
+			buildConfigurationList = F061356D2F83D1010099D47C /* Build configuration list for PBXProject "SpinMyCan" */;
 			developmentRegion = pl;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -253,7 +253,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				F06135712F83D1010099D47C /* MySpin */,
+				F06135712F83D1010099D47C /* SpinMyCan */,
 				F0DD307E3000DEF300BE26A5 /* share_extension */,
 				F0A1D0013000E0000000000A /* ride_widget */,
 			);
@@ -448,13 +448,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = MySpin/MySpin.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SpinMyCan/SpinMyCan.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MySpin/Info.plist;
+				INFOPLIST_FILE = SpinMyCan/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SpinMyCan;
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Prędkość GPS i kurs motocykla na wyświetlaczu GX";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Prędkość GPS i kurs motocykla na wyświetlaczu GX";
@@ -470,8 +470,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.34.0;
-				PRODUCT_BUNDLE_IDENTIFIER = wassup.MySpin;
+				MARKETING_VERSION = 1.35.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mikomaks.spinmycan;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -492,13 +492,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = MySpin/MySpin.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SpinMyCan/SpinMyCan.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = MySpin/Info.plist;
+				INFOPLIST_FILE = SpinMyCan/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SpinMyCan;
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Prędkość GPS i kurs motocykla na wyświetlaczu GX";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Prędkość GPS i kurs motocykla na wyświetlaczu GX";
@@ -514,8 +514,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.34.0;
-				PRODUCT_BUNDLE_IDENTIFIER = wassup.MySpin;
+				MARKETING_VERSION = 1.35.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mikomaks.spinmycan;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -548,8 +548,8 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.34.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "wassup.MySpin.share-extension";
+				MARKETING_VERSION = 1.35.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mikomaks.spinmycan.share-extension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -578,8 +578,8 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.34.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "wassup.MySpin.share-extension";
+				MARKETING_VERSION = 1.35.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mikomaks.spinmycan.share-extension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -608,8 +608,8 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.34.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "wassup.MySpin.ride-widget";
+				MARKETING_VERSION = 1.35.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mikomaks.spinmycan.ride-widget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -639,8 +639,8 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.34.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "wassup.MySpin.ride-widget";
+				MARKETING_VERSION = 1.35.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mikomaks.spinmycan.ride-widget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -656,7 +656,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F061356D2F83D1010099D47C /* Build configuration list for PBXProject "MySpin" */ = {
+		F061356D2F83D1010099D47C /* Build configuration list for PBXProject "SpinMyCan" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F061357B2F83D1030099D47C /* Debug */,
@@ -665,7 +665,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F061357D2F83D1030099D47C /* Build configuration list for PBXNativeTarget "MySpin" */ = {
+		F061357D2F83D1030099D47C /* Build configuration list for PBXNativeTarget "SpinMyCan" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F061357E2F83D1030099D47C /* Debug */,

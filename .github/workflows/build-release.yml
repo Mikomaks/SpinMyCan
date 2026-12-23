@@ -25,14 +25,14 @@ jobs:
     - name: Build (simulator)
       run: |
         xcodebuild build \
-          -project MySpin.xcodeproj \
-          -scheme MySpin \
+          -project SpinMyCan.xcodeproj \
+          -scheme SpinMyCan \
           -configuration Debug \
           -destination 'generic/platform=iOS Simulator' \
           -derivedDataPath build/ci \
           ONLY_ACTIVE_ARCH=YES ARCHS=arm64
     - name: Self-tests in the simulator
-      run: tools/sim_selftest.sh build/ci/Build/Products/Debug-iphonesimulator/MySpin.app
+      run: tools/sim_selftest.sh build/ci/Build/Products/Debug-iphonesimulator/SpinMyCan.app
 
   board:
     name: Board (tests + firmware build)
@@ -65,7 +65,7 @@ jobs:
     - name: Read app version from the Xcode project
       id: ver
       run: |
-        VERSION=$(grep -m1 'MARKETING_VERSION' MySpin.xcodeproj/project.pbxproj \
+        VERSION=$(grep -m1 'MARKETING_VERSION' SpinMyCan.xcodeproj/project.pbxproj \
                   | sed -E 's/.*= ([0-9.]+);/\1/')
         echo "Version: $VERSION"
         echo "version=$VERSION" >> "$GITHUB_OUTPUT"

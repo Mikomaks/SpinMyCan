@@ -600,7 +600,7 @@ final class CanLogWriter {
         guard FileManager.default.createFile(atPath: url.path, contents: nil),
               let h = try? FileHandle(forWritingTo: url) else { return nil }
         handle = h
-        line("# MySpin CAN log v1, start \(ISO8601DateFormatter().string(from: now))")
+        line("# SpinMyCan CAN log v1, start \(ISO8601DateFormatter().string(from: now))")
         line("# C,t,board_ms,id,n,data | P,t,kmh,phone_lean_deg,g,lat,lon,alt_m,heading,gps_acc_m,temp_c | L,t,lost | M,t,text | S,t,song")
     }
 

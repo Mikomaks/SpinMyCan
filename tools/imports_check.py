@@ -27,7 +27,7 @@ TWINS = ["RideActivityAttributes.swift", "TachoLogo.swift", "WidgetData.swift"]
 
 def main():
     fix, bad = "--fix" in sys.argv, 0
-    for path in sorted(glob.glob("MySpin/**/*.swift", recursive=True) + glob.glob("ride_widget/*.swift") + glob.glob("share_extension/*.swift")):
+    for path in sorted(glob.glob("SpinMyCan/**/*.swift", recursive=True) + glob.glob("ride_widget/*.swift") + glob.glob("share_extension/*.swift")):
         src = open(path, encoding="utf-8").read()
         code = re.sub(r"//[^\n]*", "", src)
         have = set(re.findall(r"^import (\w+)", src, re.M))
@@ -42,8 +42,8 @@ def main():
         if fix:
             open(path, "w", encoding="utf-8").write(src)
     for name in TWINS:
-        if open(f"MySpin/{name}").read() != open(f"ride_widget/{name}").read():
-            print(f"{name}: the copies in MySpin/ and ride_widget/ differ")
+        if open(f"SpinMyCan/{name}").read() != open(f"ride_widget/{name}").read():
+            print(f"{name}: the copies in SpinMyCan/ and ride_widget/ differ")
             return 1
     print(f"imports: {bad} missing" + (" (added)" if fix and bad else ""))
     return 1 if bad and not fix else 0

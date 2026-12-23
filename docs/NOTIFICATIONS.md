@@ -86,7 +86,7 @@ sequenceDiagram
 - The **board is a relay**: it passes raw ANCS bytes both ways and interprets nothing
   (`firmware/can-ble-bridge/src/phone_notif.h`).
 - The **app** parses them, asks for details, filters and draws
-  (`MySpin/PhoneNotifications.swift`, `MySpin/DashOverlayPaint.swift`).
+  (`SpinMyCan/PhoneNotifications.swift`, `SpinMyCan/DashOverlayPaint.swift`).
 - Skipped: notifications the phone itself delivers silently, the ones that were already there
   when the board connected, and — with "Calls and messages only" — everything except calls,
   missed calls and message apps.
@@ -124,4 +124,4 @@ Not there yet: app icons, replies.
 ## References
 
 - Apple Notification Center Service (ANCS) Specification — Apple Developer documentation
-- Tests: `MySpin/FeatureSelfTest.swift` (`testNotifications`, `testOverlay`)
+- Tests: `SpinMyCan/FeatureSelfTest.swift` (`testNotifications`, `testOverlay`)

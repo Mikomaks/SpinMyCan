@@ -183,8 +183,8 @@ i panel w przeglądarce `make can-panel` (ramki na żywo albo z logu, trasa GPS 
 
 Wymagania: macOS z Xcode 26, iPhone z iOS 26, Python 3; dla płytki PlatformIO.
 
-1. W Xcode ustaw własny zespół podpisu dla celów `MySpin`, `ride_widget`, `share_extension`
-   oraz własne identyfikatory (`wassup.MySpin…`, `group.com.mikomaks.myspin`).
+1. W Xcode ustaw własny zespół podpisu dla celów `SpinMyCan`, `ride_widget`, `share_extension`
+   oraz własne identyfikatory (`com.mikomaks.spinmycan…`, `group.com.mikomaks.spinmycan`).
 2. Symulator: `make sim-build`
 3. Telefon: `make install DEVICE_UDID=<UDID>` (UDID: `xcrun devicectl list devices`)
 4. Płytka (opcjonalnie): `make fw-key` (raz — twój klucz podpisu aktualizacji), potem
@@ -193,7 +193,7 @@ Wymagania: macOS z Xcode 26, iPhone z iOS 26, Python 3; dla płytki PlatformIO.
 Film wbudowany w ekran „Wideo” jest opcjonalny: `video/isle_of_man_tt.mp4` + `make video`
 (ffmpeg) — albo dodaj własne filmy w apce z Galerii / Plików.
 
-Grafiki do tego README robi sama apka: `README_SHOTS=1` w symulatorze (`MySpin/ReadmeMedia.swift`), a `tools/readme_media.sh` składa z nich animacje.
+Grafiki do tego README robi sama apka: `README_SHOTS=1` w symulatorze (`SpinMyCan/ReadmeMedia.swift`), a `tools/readme_media.sh` składa z nich animacje.
 </details>
 
 ## 📜 Współdziałanie i licencje

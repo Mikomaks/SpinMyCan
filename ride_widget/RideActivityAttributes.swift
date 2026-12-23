@@ -1,7 +1,7 @@
 // RideActivityAttributes.swift
 // Dane Live Activity (Dynamic Island i ekran blokady) — jazda na żywo.
 //
-// UWAGA: identyczna kopia jest w MySpin/RideActivityAttributes.swift (apka startuje
+// UWAGA: identyczna kopia jest w SpinMyCan/RideActivityAttributes.swift (apka startuje
 // i aktualizuje aktywność, rozszerzenie ride_widget ją rysuje). ActivityKit łączy obie
 // strony po nazwie typu i kształcie danych — zmiana tu = ta sama zmiana tam.
 

@@ -1,5 +1,5 @@
 // RouteCloudSync.swift
-// Kopia tras w folderze na iCloud Drive wskazanym raz przez użytkownika (np. iCloud Drive/MySpin/Trasy).
+// Kopia tras w folderze na iCloud Drive wskazanym raz przez użytkownika (np. iCloud Drive/SpinMyCan/Trasy).
 //
 // Bez uprawnienia iCloud w apce (to wymaga płatnego konta deweloperskiego): folder wybrany
 // w systemowym oknie plików daje apce trwały dostęp przez zakładkę (security-scoped bookmark),
