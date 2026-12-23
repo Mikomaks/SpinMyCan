@@ -661,6 +661,17 @@
         }
       }
     },
+    "Brak miejsca — usuń albo zmniejsz któryś kafelek.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No room — remove a tile or make one smaller."
+          }
+        }
+      }
+    },
     "Brak nagranych tras": {
       "extractionState": "manual",
       "localizations": {
@@ -679,6 +690,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "No recorded rides. Every recorded ride will appear here."
+          }
+        }
+      }
+    },
+    "Brak pozycji GPS": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No GPS position"
           }
         }
       }
@@ -804,6 +826,17 @@
         }
       }
     },
+    "Bursztynowy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amber"
+          }
+        }
+      }
+    },
     "Będę za 10 minut. Kupić coś po drodze? Mogę wziąć pieczywo i coś na kolację.": {
       "extractionState": "manual",
       "localizations": {
@@ -925,6 +958,17 @@
         }
       }
     },
+    "Ciśnienie w oponach": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyre pressure"
+          }
+        }
+      }
+    },
     "Client ID (32 znaki hex)": {
       "extractionState": "manual",
       "localizations": {
@@ -947,6 +991,17 @@
         }
       }
     },
+    "Czarno-biały": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black and white"
+          }
+        }
+      }
+    },
     "Czas": {
       "extractionState": "manual",
       "localizations": {
@@ -964,7 +1019,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riding time"
+            "value": "Ride time"
           }
         }
       }
@@ -1086,6 +1141,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for the board (turn ignition on)"
+          }
+        }
+      }
+    },
+    "Czerwony": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red"
+          }
+        }
+      }
+    },
+    "Czujniki Bluetooth na wentylach": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth valve sensors"
           }
         }
       }
@@ -1398,6 +1475,17 @@
         }
       }
     },
+    "Eksperymentalne, wymaga płytki CAN. Po wywrotce masz 30 sekund na „Nic mi nie jest” (także OK na kierownicy), potem telefon wyje i pokazuje miejsce. Sam nie zadzwoni — iOS na to nie pozwala.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental, needs the CAN board. After a fall you have 30 seconds for “I'm fine” (OK on the handlebar works too), then the phone sounds a siren and shows the place. It cannot call by itself — iOS does not allow that."
+          }
+        }
+      }
+    },
     "Eksperymentalne. Płytka paruje się z telefonem i przekazuje jego powiadomienia; na desce OK rozwija treść, ◀ zamyka.": {
       "extractionState": "manual",
       "localizations": {
@@ -1427,6 +1515,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export GPX"
+          }
+        }
+      }
+    },
+    "Fioletowy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Violet"
           }
         }
       }
@@ -1508,6 +1607,17 @@
         }
       }
     },
+    "Gdy padnie, zniknie deska i nawigacja. Podłącz ładowanie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When it dies, the dash and navigation go with it. Plug it in."
+          }
+        }
+      }
+    },
     "Gdzie zaczęła się piosenka": {
       "extractionState": "manual",
       "localizations": {
@@ -1515,6 +1625,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Where the song started"
+          }
+        }
+      }
+    },
+    "Gorący silnik, możliwe oblodzenie, nowy kod błędu, mało powietrza w oponie, słaba bateria telefonu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hot engine, possible ice, a new fault code, low tyre pressure, low phone battery."
           }
         }
       }
@@ -1871,6 +1992,28 @@
         }
       }
     },
+    "Kolor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colour"
+          }
+        }
+      }
+    },
+    "Kompas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compass"
+          }
+        }
+      }
+    },
     "Kontynuuj nagrywanie": {
       "extractionState": "manual",
       "localizations": {
@@ -2124,6 +2267,28 @@
         }
       }
     },
+    "Maks. przechył": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max lean"
+          }
+        }
+      }
+    },
+    "Maks. prędkość": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top speed"
+          }
+        }
+      }
+    },
     "Mapa": {
       "extractionState": "manual",
       "localizations": {
@@ -2179,6 +2344,17 @@
         }
       }
     },
+    "Mało powietrza, %@: %.1f bar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low pressure, %@: %.1f bar"
+          }
+        }
+      }
+    },
     "Meta": {
       "extractionState": "manual",
       "localizations": {
@@ -2186,6 +2362,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finish"
+          }
+        }
+      }
+    },
+    "Miałem wywrotkę na motocyklu. Jestem tutaj:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have come off my motorcycle. I am here:"
           }
         }
       }
@@ -2208,6 +2395,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mix: photos from this day in past years, favorites ❤️ and random ones from your library. Note: random ones include screenshots too."
+          }
+        }
+      }
+    },
+    "Moja deska": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My dash"
+          }
+        }
+      }
+    },
+    "Moja deska 🧩": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My dash 🧩"
           }
         }
       }
@@ -2274,6 +2483,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Theme"
+          }
+        }
+      }
+    },
+    "Możliwe oblodzenie: %lld°C": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possible ice: %lld°C"
           }
         }
       }
@@ -2630,6 +2850,17 @@
         }
       }
     },
+    "Nic mi nie jest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm fine"
+          }
+        }
+      }
+    },
     "Nic nie gra": {
       "extractionState": "manual",
       "localizations": {
@@ -2784,6 +3015,17 @@
         }
       }
     },
+    "Niebieski": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue"
+          }
+        }
+      }
+    },
     "Niedostępny": {
       "extractionState": "manual",
       "localizations": {
@@ -2828,6 +3070,28 @@
         }
       }
     },
+    "Nowy kod błędu: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New fault code: %@"
+          }
+        }
+      }
+    },
+    "Numer bliskiej osoby (do SMS-a z miejscem)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact's number (for a text with the place)"
+          }
+        }
+      }
+    },
     "OBR/MIN": {
       "extractionState": "manual",
       "localizations": {
@@ -2835,6 +3099,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "RPM"
+          }
+        }
+      }
+    },
+    "OK nic mi nie jest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK I'm fine"
           }
         }
       }
@@ -3114,6 +3389,17 @@
         }
       }
     },
+    "Opony": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyres"
+          }
+        }
+      }
+    },
     "Ostro w lewo": {
       "extractionState": "manual",
       "localizations": {
@@ -3132,6 +3418,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sharp right"
+          }
+        }
+      }
+    },
+    "Ostrzegaj poniżej %.1f bar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warn below %.1f bar"
+          }
+        }
+      }
+    },
+    "Ostrzeżenia i bezpieczeństwo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnings and safety"
+          }
+        }
+      }
+    },
+    "Ostrzeżenia na desce": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnings on the dash"
+          }
+        }
+      }
+    },
+    "Ostrzeżenie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning"
           }
         }
       }
@@ -3286,6 +3616,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pairing refused or failed. Turn the switch off and on; if that does not help, remove the board in Settings → Bluetooth and try again."
+          }
+        }
+      }
+    },
+    "Pasek stanu u góry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status bar at the top"
           }
         }
       }
@@ -3455,6 +3796,17 @@
         }
       }
     },
+    "Pokaż przykład na desce": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show an example on the dash"
+          }
+        }
+      }
+    },
     "Pokaż próbne powiadomienie": {
       "extractionState": "manual",
       "localizations": {
@@ -3554,6 +3906,17 @@
         }
       }
     },
+    "Popularne nakrętki BLE (ZEEPIN / TP630 albo SYTPMS). Nie trzeba ich parować. Jeszcze niesprawdzone z prawdziwym czujnikiem.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Common BLE valve caps (ZEEPIN / TP630 or SYTPMS). No pairing needed. Not tried with a real sensor yet."
+          }
+        }
+      }
+    },
     "Porównaj": {
       "extractionState": "manual",
       "localizations": {
@@ -3616,6 +3979,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phone notifications"
+          }
+        }
+      }
+    },
+    "Powietrze": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air"
           }
         }
       }
@@ -3741,6 +4115,17 @@
         }
       }
     },
+    "Przebieg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odometer"
+          }
+        }
+      }
+    },
     "Przechył": {
       "extractionState": "manual",
       "localizations": {
@@ -3803,6 +4188,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lean from motorcycle sensor"
+          }
+        }
+      }
+    },
+    "Przeciągnij kafelek, żeby go przestawić. Dotknij, żeby zmienić rozmiar albo usunąć.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag a tile to move it. Tap it to change its size or remove it."
+          }
+        }
+      }
+    },
+    "Przeciążenie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "G-force"
           }
         }
       }
@@ -3994,6 +4401,17 @@
         }
       }
     },
+    "Przód": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front"
+          }
+        }
+      }
+    },
     "Prędkość": {
       "extractionState": "manual",
       "localizations": {
@@ -4078,6 +4496,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "COOLANT"
+          }
+        }
+      }
+    },
+    "Płyn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coolant"
           }
         }
       }
@@ -4489,6 +4918,17 @@
         }
       }
     },
+    "Silnik się przegrzewa: %lld°C": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine overheating: %lld°C"
+          }
+        }
+      }
+    },
     "Skalibrowano": {
       "extractionState": "manual",
       "localizations": {
@@ -4808,6 +5248,28 @@
         }
       }
     },
+    "Szczegóły w apce: Mostek CAN → Kody błędów.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details in the app: CAN bridge → Fault codes."
+          }
+        }
+      }
+    },
+    "Szukam czujników… Nadają, gdy koło się kręci albo zmienia się ciśnienie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking for sensors… They transmit when the wheel turns or the pressure changes."
+          }
+        }
+      }
+    },
     "Szukam…": {
       "extractionState": "manual",
       "localizations": {
@@ -4951,6 +5413,17 @@
         }
       }
     },
+    "Tam się nie zmieści.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It does not fit there."
+          }
+        }
+      }
+    },
     "Tapnij na początku odcinka, przejedź go i tapnij „Zakończ”. Postój na starcie i mecie sam się przytnie.": {
       "extractionState": "manual",
       "localizations": {
@@ -4991,6 +5464,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The phone does not share notifications with the board. In Settings → Bluetooth → MySpin-CAN (i) turn on “Share System Notifications”."
+          }
+        }
+      }
+    },
+    "Telefon: %lld%% baterii": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone: %lld%% battery"
           }
         }
       }
@@ -5193,6 +5677,17 @@
         }
       }
     },
+    "Tryb jazdy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riding mode"
+          }
+        }
+      }
+    },
     "Trzymaj apkę na wierzchu do końca przeróbki.": {
       "extractionState": "manual",
       "localizations": {
@@ -5281,6 +5776,17 @@
         }
       }
     },
+    "Tył": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rear"
+          }
+        }
+      }
+    },
     "Uczę się tła…": {
       "extractionState": "manual",
       "localizations": {
@@ -5310,6 +5816,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share the poster"
+          }
+        }
+      }
+    },
+    "Układ początkowy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original layout"
           }
         }
       }
@@ -5475,6 +5992,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ride song (played longest)"
+          }
+        }
+      }
+    },
+    "Uważaj na mostach, w lesie i w cieniu — tam lód trzyma się najdłużej.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take care on bridges, in forests and in the shade — ice stays there longest."
+          }
+        }
+      }
+    },
+    "Ułóż swoją deskę w apce: Ekrany na desce → Moja deska": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put your dash together in the app: Screens on the dash → My dash"
+          }
+        }
+      }
+    },
+    "Ułóż własną deskę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put together your own dash"
           }
         }
       }
@@ -5787,6 +6337,17 @@
         }
       }
     },
+    "Wybierz czujnik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a sensor"
+          }
+        }
+      }
+    },
     "Wybierz folder": {
       "extractionState": "manual",
       "localizations": {
@@ -5897,6 +6458,28 @@
         }
       }
     },
+    "Wykryto wywrotkę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fall detected"
+          }
+        }
+      }
+    },
+    "Wykrywanie wywrotki": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fall detection"
+          }
+        }
+      }
+    },
     "Wymaga bezpłatnego Spotify Developer Account:": {
       "extractionState": "manual",
       "localizations": {
@@ -5941,6 +6524,39 @@
         }
       }
     },
+    "Wypadek motocyklisty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motorcyclist down"
+          }
+        }
+      }
+    },
+    "Wypróbuj alarm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try the alarm"
+          }
+        }
+      }
+    },
+    "Wysokość": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altitude"
+          }
+        }
+      }
+    },
     "Wysyłam program: %.0f%%": {
       "extractionState": "manual",
       "localizations": {
@@ -5959,6 +6575,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search for a place or tap the map to add a point."
+          }
+        }
+      }
+    },
+    "Wywrotka? Naciśnij OK, jeśli nic Ci nie jest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fall? Press OK if you are fine"
           }
         }
       }
@@ -6025,6 +6652,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send logs"
+          }
+        }
+      }
+    },
+    "Wyślij miejsce bliskiej osobie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text the place to my contact"
           }
         }
       }
@@ -6139,6 +6777,28 @@
         }
       }
     },
+    "Za 30 sekund włączy się alarm. Otwórz apkę, żeby go odwołać.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The alarm starts in 30 seconds. Open the app to call it off."
+          }
+        }
+      }
+    },
+    "Za chwilę włączy się głośny alarm i lokalizacja dla osoby, która przyjdzie z pomocą.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A loud alarm is about to start, with the location for whoever comes to help."
+          }
+        }
+      }
+    },
     "Za krótki odcinek — potrzeba co najmniej %lld m jazdy": {
       "extractionState": "manual",
       "localizations": {
@@ -6146,6 +6806,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Segment too short — at least %lld m of riding needed"
+          }
+        }
+      }
+    },
+    "Za mało miejsca na ten rozmiar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough room for this size."
           }
         }
       }
@@ -6168,6 +6839,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start from the closest place"
+          }
+        }
+      }
+    },
+    "Zadzwoń 112": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call 112"
+          }
+        }
+      }
+    },
+    "Zadzwoń pod 112 i podaj to miejsce:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call 112 and give them this place:"
           }
         }
       }
@@ -6458,6 +7151,17 @@
         }
       }
     },
+    "Zegar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clock"
+          }
+        }
+      }
+    },
     "Zero z garażu": {
       "extractionState": "manual",
       "localizations": {
@@ -6513,6 +7217,17 @@
         }
       }
     },
+    "Zjedź i daj mu ostygnąć. Nie odkręcaj korka chłodnicy, dopóki jest gorący.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull over and let it cool down. Do not open the radiator cap while it is hot."
+          }
+        }
+      }
+    },
     "Zmian biegów: %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -6546,6 +7261,17 @@
         }
       }
     },
+    "Zmień": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
+          }
+        }
+      }
+    },
     "Zmień folder": {
       "extractionState": "manual",
       "localizations": {
@@ -6575,6 +7301,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change the search text or the filters."
+          }
+        }
+      }
+    },
+    "Zmień układ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the layout"
           }
         }
       }
@@ -6630,6 +7367,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synced %@"
+          }
+        }
+      }
+    },
+    "Zwolnij i sprawdź oponę przy najbliższej okazji.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow down and check the tyre as soon as you can."
           }
         }
       }
@@ -7118,6 +7866,28 @@
         }
       }
     },
+    "przód": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "front"
+          }
+        }
+      }
+    },
+    "płytka CAN": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CAN board"
+          }
+        }
+      }
+    },
     "ramka: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -7301,6 +8071,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "rides"
+          }
+        }
+      }
+    },
+    "tył": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rear"
           }
         }
       }

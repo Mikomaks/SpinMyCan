@@ -1,66 +1,8 @@
 // SnakeGame.swift
-// Dashboard screens + the Snake game driven by the motorcycle joystick.
+// The Snake game driven by the motorcycle joystick.
 
 import Foundation
 import Combine
-
-// MARK: — Ekrany dashboardu
-
-enum DashboardScreen: Int, CaseIterable {
-    case classic     = 0
-    case lean        = 1
-    case snake       = 2
-    // 3 was Sudoku (removed in 1.23.0); raw values are saved on the phone, so the gap stays.
-    case navigation  = 4
-    case performance = 5
-    case video       = 6
-    case navClassic  = 7    // klasyk z mapą nawigacji na środku (zamiast prędkości)
-    case disco       = 8    // tryb disco: duża okładka, RGB paski, motyw z albumu, karaoke lyrics
-    case memories    = 9    // wspomnienia: slideshow zdjęć (tego dnia + ulubione + losowe) z przenikaniem
-    case hacker      = 10   // terminal: surowe ramki CAN na żywo w stylu „hakera” (HackerScreen.swift)
-
-    var title: String {
-        switch self {
-        case .classic:     return String(localized: "Klasyczny")
-        case .lean:        return String(localized: "Lean — przechył")
-        case .snake:       return String(localized: "Snake 🐍")
-        case .navigation:  return String(localized: "Nawigacja 🗺️")
-        case .performance: return String(localized: "Pomiary 🏁")
-        case .video:       return String(localized: "Wideo 🎬")
-        case .navClassic:  return String(localized: "Nawigacja + deska 🧭")
-        case .disco:       return String(localized: "Disco 🪩")
-        case .memories:    return String(localized: "Wspomnienia 📸")
-        case .hacker:      return String(localized: "Terminal CAN 💻")
-        }
-    }
-    var icon: String {
-        switch self {
-        case .classic:     return "gauge.with.dots.needle.bottom.50percent"
-        case .lean:        return "motorcycle"
-        case .snake:       return "gamecontroller"
-        case .navigation:  return "map.fill"
-        case .performance: return "stopwatch"
-        case .video:       return "play.rectangle.fill"
-        case .navClassic:  return "location.north.line.fill"
-        case .disco:       return "music.note"
-        case .memories:    return "photo.stack"
-        case .hacker:      return "terminal"
-        }
-    }
-}
-
-/// Font of the dashboard screens.
-enum DashFont: String, CaseIterable {
-    case pixel      // Monocraft — sharp pixel font, 1:1 with the display
-    case rounded    // SF Rounded — smooth, heavy digits
-
-    var title: String {
-        switch self {
-        case .pixel:   return String(localized: "Pikselowa")
-        case .rounded: return String(localized: "Zaokrąglona")
-        }
-    }
-}
 
 // MARK: — Game state snapshot (read by the renderer on another thread)
 

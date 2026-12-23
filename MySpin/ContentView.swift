@@ -25,6 +25,10 @@ struct ContentView: View {
     @StateObject var memories    = MemoriesManager()
     @StateObject var segments    = SegmentManager()
     @StateObject var bikeLink    = BikeLinkManager()
+    @StateObject var tyres       = TyreSensors()
+    @StateObject var fallAlarm   = FallAlarm()
+    @State var alerts            = DashAlerts()
+    @State var showLayoutEditor  = false
     @State var showSegments      = false
     @State var showBusViewer     = false
     @State var showSettings      = false
@@ -86,6 +90,9 @@ struct ContentView: View {
     // Motyw: true = ciemny (domyślny), false = jasny
     @AppStorage("dashboardDark") var isDark: Bool = true
     @AppStorage("dashFont") var dashFontRaw: String = DashFont.rounded.rawValue
+    @AppStorage("dashTheme") var dashThemeRaw: String = DashTheme.red.rawValue
+    @AppStorage("dashAlerts") var dashAlertsOn: Bool = true
+    @AppStorage("fallContact") var fallContact: String = ""
     /// Phone notifications on the dash (through the CAN board) — off unless switched on.
     @AppStorage("notifEnabled") var notifEnabled: Bool = false
     @AppStorage("notifMessagesOnly") var notifMessagesOnly: Bool = true
@@ -191,6 +198,7 @@ struct ContentView: View {
                         if activeScreen == DashboardScreen.navigation.rawValue
                             || activeScreen == DashboardScreen.navClassic.rawValue { navCard }
                         if activeScreen == DashboardScreen.memories.rawValue { memoriesCard }
+                        if activeScreen == DashboardScreen.custom.rawValue { customCard }
                         if activeScreen == DashboardScreen.video.rawValue {
                             VideoPlaylistCard(video: videoProvider)
                         }
@@ -262,6 +270,11 @@ struct ContentView: View {
                         showPlayer = true
                     }
                 }
+            }
+            .fullScreenCover(isPresented: Binding(get: { fallAlarm.countdown != nil }, set: { _ in })) { FallAlarmView(alarm: fallAlarm) }
+            .fullScreenCover(isPresented: $showLayoutEditor) {
+                LayoutEditorView(theme: DashTheme(rawValue: dashThemeRaw) ?? .red, dark: isDark, font: DashFont(rawValue: dashFontRaw) ?? .rounded)
+                    .onDisappear { setActiveScreen(activeScreen) }        // a map tile may have come or gone
             }
             .sheet(item: $routePlanner) { p in
                 RoutePlannerView(planner: p, near: motion.lastLocationCoord) { startPlanned($0) }

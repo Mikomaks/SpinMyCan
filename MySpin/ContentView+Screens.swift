@@ -35,6 +35,18 @@ extension ContentView {
             .tint(AppStyle.accent)
 
             HStack {
+                Text("Kolor").font(.subheadline)
+                Spacer()
+                ThemePicker(theme: Binding(get: { DashTheme(rawValue: dashThemeRaw) ?? .red },
+                                           set: { dashThemeRaw = $0.rawValue; renderDashboardPreview() }))
+            }
+
+            Button { showLayoutEditor = true } label: {
+                LinkRow(title: String(localized: "Ułóż własną deskę"), icon: "square.grid.3x3.topleft.filled", tint: AppStyle.accent)
+            }
+            .buttonStyle(.plain)
+
+            HStack {
                 Text("Czcionka deski").font(.subheadline)
                 Spacer()
                 Picker("Czcionka deski", selection: Binding(
@@ -88,6 +100,18 @@ extension ContentView {
             .frame(height: CGFloat(screens.count) * 54 + 6)
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .tint(AppStyle.accent)
+        }
+        .card()
+    }
+
+    /// On the home screen while "My dash" is shown.
+    var customCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            CardHeader(String(localized: "Moja deska"), icon: "square.grid.3x3.topleft.filled")
+            Button { showLayoutEditor = true } label: {
+                LinkRow(title: String(localized: "Zmień układ"), icon: "hand.draw", tint: AppStyle.accent)
+            }
+            .buttonStyle(.plain)
         }
         .card()
     }

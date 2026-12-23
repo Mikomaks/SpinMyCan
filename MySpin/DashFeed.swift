@@ -23,16 +23,18 @@ final class DashFeed {
     private weak var perf: PerfMeter?
     private weak var video: VideoFrameProvider?
     private var overlay: DashOverlay?
+    private weak var tyres: TyreSensors?
+    private var layoutData: Data?, layout = CustomLayout.standard
 
     func connect(motion: MotionManager, bike: BikeLinkManager, nav: NavManager, map: MapSnapshotManager,
                  weather: WeatherManager, segments: SegmentManager, recorder: SessionRecorder,
                  nowPlaying: NowPlayingManager, spotify: SpotifyWebManager, lyrics: LyricsManager,
                  memories: MemoriesManager, snake: SnakeGame, perf: PerfMeter,
-                 video: VideoFrameProvider, overlay: DashOverlay) {
+                 video: VideoFrameProvider, overlay: DashOverlay, tyres: TyreSensors) {
         self.motion = motion; self.bike = bike; self.nav = nav; self.map = map; self.weather = weather
         self.segments = segments; self.recorder = recorder; self.nowPlaying = nowPlaying
         self.spotify = spotify; self.lyrics = lyrics; self.memories = memories; self.snake = snake
-        self.perf = perf; self.video = video; self.overlay = overlay
+        self.perf = perf; self.video = video; self.overlay = overlay; self.tyres = tyres
     }
 
     /// The JPEG for the display. Video frames go out as they are, unless a banner or menu covers them.
@@ -52,6 +54,12 @@ final class DashFeed {
         let screen = DashboardScreen(rawValue: raw) ?? .classic
         r.activeScreen = raw
         r.ambientEnabled = d.object(forKey: "ambientBG") as? Bool ?? true
+        r.theme = DashTheme(rawValue: d.string(forKey: "dashTheme") ?? "") ?? .red
+        if screen == .custom {
+            let data = d.data(forKey: CustomLayout.key)             // decoded only when it changes
+            if data != layoutData { layoutData = data; layout = CustomLayout.load(d) }
+            r.customLayout = layout
+        }
 
         // Banner / quick menu on top of whatever the screen shows.
         let over = overlay?.snapshot(at: ProcessInfo.processInfo.systemUptime) ?? DashOverlay.Snapshot()
@@ -85,6 +93,8 @@ final class DashFeed {
                                                headingDeg: m.headingDeg)
         r.bike         = bike?.snapshot()
         r.suspTravel   = bike?.suspensionTravel()
+        r.tyres        = tyres?.snapshot()
+        r.ghost        = segments?.ghostSnapshot()
         r.leanSource   = ContentView.leanSource(enabled: d.object(forKey: "bikeLink") as? Bool ?? true,
                                                 fromBike: m.leanFromBike, simulated: r.bike?.simulated == true)
         fillMusic(r)

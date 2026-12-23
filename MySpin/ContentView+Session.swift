@@ -49,6 +49,9 @@ extension ContentView {
             let f: DashFont = (DashFont(rawValue: dashFontRaw) ?? .rounded) == .rounded ? .pixel : .rounded
             dashFontRaw = f.rawValue
             renderer.dashFont = f
+        case .palette:
+            let all = DashTheme.allCases, i = all.firstIndex(of: DashTheme(rawValue: dashThemeRaw) ?? .red) ?? 0
+            dashThemeRaw = all[(i + 1) % all.count].rawValue
         case .mute:      notifMuted.toggle()
         case .ambient:   ambientBG.toggle()
         case .calibrate: motion.startCalibration()
@@ -57,6 +60,27 @@ extension ContentView {
         case .endNavigation: navManager.stop()
         }
         renderDashboardPreview()
+    }
+
+    /// Once a second: is there anything the rider should know about?
+    func checkAlerts() {
+        let b = bikeLink.snapshot().flatMap { $0.simulated ? nil : $0 }
+        let device = UIDevice.current
+        if !device.isBatteryMonitoringEnabled { device.isBatteryMonitoringEnabled = true }
+        let input = DashAlerts.Input(coolantC: b?.coolantC, airC: b?.airC ?? weather.temperatureC, speedKmh: motion.speedKmh,
+                                     engineRunning: (b?.rpm ?? 0) > 0, codes: bikeLink.passiveCodes(), tyres: tyres.snapshot(),
+                                     phoneBattery: device.batteryLevel >= 0 ? Double(device.batteryLevel) : nil,
+                                     phoneCharging: device.batteryState == .charging || device.batteryState == .full)
+        for n in alerts.update(input) { overlay.post(n, at: ProcessInfo.processInfo.systemUptime, force: true) }
+    }
+
+    /// Whether the screen shows the live map (it costs battery and data, so it runs only then).
+    static func usesMap(_ screen: Int) -> Bool {
+        switch DashboardScreen(rawValue: screen) {
+        case .navigation, .navClassic: return true
+        case .custom: return CustomLayout.load().tiles.contains { $0.kind == .map }
+        default: return false
+        }
     }
 
     func setDashTheme(dark: Bool) {
@@ -108,9 +132,9 @@ extension ContentView {
     func setActiveScreen(_ idx: Int) {
         activeScreen = idx
         if idx == DashboardScreen.snake.rawValue { snakeGame.start() } else { snakeGame.stop() }
-        // Mapa aktywna na ekranie „Nawigacja" ORAZ „Nawigacja + deska"
-        if idx == DashboardScreen.navigation.rawValue || idx == DashboardScreen.navClassic.rawValue {
-            lastNavScreen = idx   // udostępniony cel wróci na ten ekran
+        // The map runs on the navigation screens and on "My dash" when it has a map tile.
+        if Self.usesMap(idx) {
+            if idx != DashboardScreen.custom.rawValue { lastNavScreen = idx }   // a shared destination comes back to this one
             mapSnap.dark = isDark
             mapSnap.start()
         } else {
@@ -182,7 +206,7 @@ extension ContentView {
         feed.connect(motion: motion, bike: bikeLink, nav: navManager, map: mapSnap, weather: weather,
                      segments: segments, recorder: recorder, nowPlaying: nowPlaying, spotify: spotify,
                      lyrics: lyrics, memories: memories, snake: snakeGame, perf: perfMeter,
-                     video: videoProvider, overlay: overlay)
+                     video: videoProvider, overlay: overlay, tyres: tyres)
         // Ustaw motyw na starcie
         renderer.isDarkMode = isDark
         renderer.dashFont = DashFont(rawValue: dashFontRaw) ?? .rounded
@@ -320,7 +344,15 @@ extension ContentView {
         joyState.quickAction = { id in
             DispatchQueue.main.async { self.runQuickAction(id) }
         }
+        let fall = fallAlarm
+        fall.overlay = overlay
+        fall.lean = { [weak bikeLink] in bikeLink?.leanDeg() }
+        fall.speedKmh = { [weak motion] in motion?.speedKmh ?? 0 }
+        fall.location = { [weak motion] in motion?.lastLocationCoord }
+        fall.start()
+        tyres.start()
         joyState.callAction = { [weak bikeLink] uid, accept in
+            if uid == FallAlarm.bannerID { DispatchQueue.main.async { fall.cancel() }; return }
             if !DashNotification.isDemo(uid) { bikeLink?.callAction(uid: uid, accept: accept) }
         }
         bikeLink.onNotificationPost = { [overlay] n in overlay.post(n, at: ProcessInfo.processInfo.systemUptime) }
@@ -337,8 +369,7 @@ extension ContentView {
         if DashboardScreen(rawValue: activeScreen) == nil { activeScreen = DashboardScreen.classic.rawValue }
         // Uruchom odpowiedni ekran od razu po starcie
         if activeScreen == DashboardScreen.snake.rawValue { snakeGame.start() }
-        if activeScreen == DashboardScreen.navigation.rawValue
-            || activeScreen == DashboardScreen.navClassic.rawValue { mapSnap.dark = isDark; mapSnap.start() }
+        if Self.usesMap(activeScreen) { mapSnap.dark = isDark; mapSnap.start() }
         if activeScreen == DashboardScreen.video.rawValue { videoProvider.start() }
         if activeScreen == DashboardScreen.memories.rawValue { memories.start() }
         if activeScreen == DashboardScreen.hacker.rawValue { bikeLink.setHackerActive(true) }
@@ -445,6 +476,7 @@ extension ContentView {
             } else {
                 rec.latestEngine = nil
             }
+            if dashAlertsOn { checkAlerts() }
             // Dynamic Island / ekran blokady: nasze logo i jazda na żywo (co najwyżej co 2 s)
             updateLiveActivity()
             // Render podglądu w UI — tylko gdy ktoś może go zobaczyć (ustawienia go zasłaniają)

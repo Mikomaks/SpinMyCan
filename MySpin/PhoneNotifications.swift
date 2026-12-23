@@ -24,7 +24,12 @@ struct DashNotification: Equatable {
     var canAccept = false       // the phone offers a positive action (answer the call)
     var canDecline = false      // … and a negative one (reject the call)
 
-    var isCall: Bool { category == 1 }
+    /// Fall alarm (FallAlarm.swift): stays up and is answered with OK, like a call.
+    static let fallCategory: UInt8 = 205
+
+    var isCall: Bool { category == 1 || category == Self.fallCategory }
+    /// Our own warning, not something from the phone.
+    var isOwn: Bool { category >= 200 }
 
     static let demoAppId = "demo"
     /// Test notifications have ids the phone never uses — nothing about them is sent to the phone.
@@ -306,8 +311,9 @@ final class DashOverlay {
 
     // Notifications
 
-    func post(_ n: DashNotification, at t: TimeInterval) {
-        guard !isMuted() else { return }
+    /// `force` = shown even when notifications are muted (warnings).
+    func post(_ n: DashNotification, at t: TimeInterval, force: Bool = false) {
+        guard force || !isMuted() else { return }
         lock.lock(); defer { lock.unlock() }
         expire(t)
         if let i = queue.firstIndex(where: { $0.uid == n.uid }) {
@@ -317,6 +323,8 @@ final class DashOverlay {
         let fresh = queue.isEmpty || hidingAt != nil
         if hidingAt != nil { queue = [] }
         let sameSender = queue.last.map { $0.appId == n.appId && $0.title == n.title } ?? false
+        // Nothing covers the fall alarm: OK must keep meaning "I'm fine".
+        if let top = queue.last, top.category == DashNotification.fallCategory { queue.insert(n, at: queue.count - 1); return }
         queue.append(n)
         if queue.count > 8 { queue.removeFirst(queue.count - 8) }
         touchedAt = t
@@ -443,6 +451,7 @@ struct QuickContext: Equatable {
     var notifications = false       // the notifications feature is switched on in the app
     var muted = false
     var navigating = false
+    var theme: DashTheme = .red
 
     /// The current state, straight from the settings (safe from any thread).
     static func current(screen: Int, navigating: Bool, defaults d: UserDefaults = .standard) -> QuickContext {
@@ -452,12 +461,13 @@ struct QuickContext: Equatable {
                      ambient: d.object(forKey: "ambientBG") as? Bool ?? true,
                      notifications: d.bool(forKey: "notifEnabled"),
                      muted: d.bool(forKey: "notifMuted"),
-                     navigating: navigating)
+                     navigating: navigating,
+                     theme: DashTheme(rawValue: d.string(forKey: "dashTheme") ?? "") ?? .red)
     }
 }
 
 struct QuickItem: Equatable {
-    enum ID: Equatable { case nextVideo, exitGame, theme, font, mute, ambient, calibrate, endNavigation }
+    enum ID: Equatable { case nextVideo, exitGame, theme, palette, font, mute, ambient, calibrate, endNavigation }
     var id: ID
     var label: String
     var value: String       // current setting; empty for an action
@@ -475,6 +485,7 @@ enum QuickMenu {
         if c.navigating { out.append(QuickItem(id: .endNavigation, label: String(localized: "Zakończ nawigację"), value: "")) }
         out.append(QuickItem(id: .theme, label: String(localized: "Motyw"),
                              value: c.dark ? String(localized: "Ciemny") : String(localized: "Jasny")))
+        out.append(QuickItem(id: .palette, label: String(localized: "Kolor"), value: c.theme.title))
         out.append(QuickItem(id: .font, label: String(localized: "Czcionka"), value: c.font.title))
         if c.notifications {
             out.append(QuickItem(id: .mute, label: String(localized: "Powiadomienia"),
