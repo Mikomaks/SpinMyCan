@@ -6,6 +6,7 @@
 
 import Foundation
 import Combine
+import CoreLocation
 
 // MARK: — Lekki rekord do listy
 
@@ -66,10 +67,10 @@ final class SessionStorage: ObservableObject {
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
-    private init() {
-        // Documents/sessions/
+    /// `folder` only for tests and demo data; the app always uses Documents/sessions.
+    init(folder: URL? = nil) {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        dir = docs.appendingPathComponent("sessions", isDirectory: true)
+        dir = folder ?? docs.appendingPathComponent("sessions", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         encoder.dateEncodingStrategy = .iso8601
         decoder.dateDecodingStrategy = .iso8601
@@ -237,7 +238,7 @@ final class SessionStorage: ObservableObject {
                 id:           UUID(),
                 startTime:    segPts.first!.timestamp,
                 endTime:      segPts.last!.timestamp,
-                totalDistKm:  0,   // nie da się odtworzyć dokładnie bez GPS kolejnych punktów
+                totalDistKm:  Self.distanceKm(segPts),
                 maxSpeedKmh:  segPts.map(\.speedKmh).max() ?? 0,
                 avgSpeedKmh:  avgV,
                 maxLeanLeft:  segPts.filter { $0.leanDeg < 0 }.map { -$0.leanDeg }.max() ?? 0,
@@ -251,6 +252,12 @@ final class SessionStorage: ObservableObject {
         // Usuń scaloną sesję
         delete(id: summary.id)
         return results.isEmpty ? nil : results
+    }
+
+    /// Length of the GPS line — a ride cut out of a joined one has no recorded distance of its own.
+    static func distanceKm(_ pts: [SessionPoint]) -> Double {
+        let c = pts.filter { $0.latitude != 0 || $0.longitude != 0 }.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) }
+        return zip(c, c.dropFirst()).reduce(0) { $0 + RoutePlan.metres($1.0, $1.1) } / 1000
     }
 
     /// Utwory segmentu: grający na jego starcie (z czasem startu segmentu) + rozpoczęte w trakcie.

@@ -78,6 +78,17 @@
         }
       }
     },
+    "%.0f m · %.0f s": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.0f m · %.0f s"
+          }
+        }
+      }
+    },
     "%.1f impulsów/s": {
       "extractionState": "manual",
       "localizations": {
@@ -151,6 +162,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ – %@"
+          }
+        }
+      }
+    },
+    "%@: szybciej o %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: faster by %@"
           }
         }
       }
@@ -327,6 +349,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "1. developer.spotify.com → create an app\n2. Redirect URI: wassup-myspin://spotify-callback\n3. Paste the Client ID below"
+          }
+        }
+      }
+    },
+    "10 i więcej": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 or more"
           }
         }
       }
@@ -947,6 +980,17 @@
         }
       }
     },
+    "Czas w ruchu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving time"
+          }
+        }
+      }
+    },
     "Czcionka": {
       "extractionState": "manual",
       "localizations": {
@@ -1064,6 +1108,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading the code list from the bus…"
+          }
+        }
+      }
+    },
+    "Czytam trasy — zostało %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading rides — %lld left"
           }
         }
       }
@@ -1299,6 +1354,17 @@
         }
       }
     },
+    "Długość": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Length"
+          }
+        }
+      }
+    },
     "Ekipa na niedzielę": {
       "extractionState": "manual",
       "localizations": {
@@ -1339,6 +1405,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Experimental. The board pairs with the phone and passes its notifications on; on the dash OK opens the text, ◀ closes."
+          }
+        }
+      }
+    },
+    "Eksport CSV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export CSV"
+          }
+        }
+      }
+    },
+    "Eksport GPX": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export GPX"
           }
         }
       }
@@ -1530,6 +1618,28 @@
         }
       }
     },
+    "Jedź tą trasą": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ride this route"
+          }
+        }
+      }
+    },
+    "Jedź tą trasą jeszcze raz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ride this route again"
+          }
+        }
+      }
+    },
     "Jest nowszy program płytki (v%lld). Ta wersja płytki nie umie jeszcze aktualizacji przez Bluetooth — raz trzeba wgrać kablem: make fw-flash": {
       "extractionState": "manual",
       "localizations": {
@@ -1651,6 +1761,17 @@
         }
       }
     },
+    "Każda długość": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any length"
+          }
+        }
+      }
+    },
     "Każda trasa trafia do folderu zaraz po zapisaniu. Trasy starsze niż %lld dni znikają z telefonu, gdy iCloud potwierdzi kopię — dalej są w bibliotece, otwarcie ściąga je z chmury.": {
       "extractionState": "manual",
       "localizations": {
@@ -1669,6 +1790,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keybinds: %@"
+          }
+        }
+      }
+    },
+    "Kilometry w miesiącach": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilometres by month"
           }
         }
       }
@@ -1790,6 +1922,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slight right"
+          }
+        }
+      }
+    },
+    "Lewe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left"
           }
         }
       }
@@ -1981,6 +2124,17 @@
         }
       }
     },
+    "Mapa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map"
+          }
+        }
+      }
+    },
     "Mapa + deska": {
       "extractionState": "manual",
       "localizations": {
@@ -2032,6 +2186,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finish"
+          }
+        }
+      }
+    },
+    "Miejsce, data, piosenka…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place, date, song…"
           }
         }
       }
@@ -2120,6 +2285,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Music"
+          }
+        }
+      }
+    },
+    "MÓJ SEZON": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MY SEASON"
           }
         }
       }
@@ -2234,17 +2410,6 @@
         }
       }
     },
-    "Nagraj sesję jazdy z karty 'Sesja jazdy'. Po zatrzymaniu trasa zostanie zapisana automatycznie i pojawi się tutaj.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Record a ride from the 'Ride session' card. When you stop, the route is saved automatically and appears here."
-          }
-        }
-      }
-    },
     "Nagraj trasę": {
       "extractionState": "manual",
       "localizations": {
@@ -2289,6 +2454,39 @@
         }
       }
     },
+    "Najdłuższa trasa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longest ride"
+          }
+        }
+      }
+    },
+    "Najdłuższe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longest"
+          }
+        }
+      }
+    },
+    "Najnowsze": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest"
+          }
+        }
+      }
+    },
     "Najpierw: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2296,6 +2494,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "First: %@"
+          }
+        }
+      }
+    },
+    "Najszybciej": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastest"
+          }
+        }
+      }
+    },
+    "Najszybsze": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastest"
+          }
+        }
+      }
+    },
+    "Najwięcej czasu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most time"
+          }
+        }
+      }
+    },
+    "Największy przechył": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepest lean"
           }
         }
       }
@@ -2377,6 +2619,17 @@
         }
       }
     },
+    "Nazwa trasy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ride name"
+          }
+        }
+      }
+    },
     "Nic nie gra": {
       "extractionState": "manual",
       "localizations": {
@@ -2384,6 +2637,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing playing"
+          }
+        }
+      }
+    },
+    "Nic nie pasuje": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing matches"
           }
         }
       }
@@ -2450,6 +2714,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't calculate the route"
+          }
+        }
+      }
+    },
+    "Nie udało się wczytać trasy. Jeśli jest w iCloud, sprawdź internet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the ride. If it is in iCloud, check your connection."
           }
         }
       }
@@ -2648,6 +2923,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "RPM and gear shifts"
+          }
+        }
+      }
+    },
+    "Od 100 km": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From 100 km"
+          }
+        }
+      }
+    },
+    "Od 200 km": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From 200 km"
+          }
+        }
+      }
+    },
+    "Od 50 km": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From 50 km"
           }
         }
       }
@@ -3004,6 +3312,17 @@
         }
       }
     },
+    "Piosenka sezonu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Song of the season"
+          }
+        }
+      }
+    },
     "Piosenki": {
       "extractionState": "manual",
       "localizations": {
@@ -3022,6 +3341,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Songs from the player during the route: %lld."
+          }
+        }
+      }
+    },
+    "Plakat sezonu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season poster"
           }
         }
       }
@@ -3224,6 +3554,28 @@
         }
       }
     },
+    "Porównaj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare"
+          }
+        }
+      }
+    },
+    "Porównanie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparison"
+          }
+        }
+      }
+    },
     "Post 4:5": {
       "extractionState": "manual",
       "localizations": {
@@ -3356,6 +3708,17 @@
         }
       }
     },
+    "Prawe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right"
+          }
+        }
+      }
+    },
     "Prawo": {
       "extractionState": "manual",
       "localizations": {
@@ -3389,6 +3752,17 @@
         }
       }
     },
+    "Przechył L": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lean L"
+          }
+        }
+      }
+    },
     "Przechył L / P": {
       "extractionState": "manual",
       "localizations": {
@@ -3396,6 +3770,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lean L / R"
+          }
+        }
+      }
+    },
+    "Przechył P": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lean R"
           }
         }
       }
@@ -3620,6 +4005,17 @@
         }
       }
     },
+    "Prędkość maksymalna": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top speed"
+          }
+        }
+      }
+    },
     "Prędkość z przedniego koła": {
       "extractionState": "manual",
       "localizations": {
@@ -3649,6 +4045,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Point on the map"
+          }
+        }
+      }
+    },
+    "Pusta nazwa przywraca automatyczną.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An empty name brings back the automatic one."
           }
         }
       }
@@ -3950,6 +4357,17 @@
         }
       }
     },
+    "Rekordy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records"
+          }
+        }
+      }
+    },
     "Relacja 9:16": {
       "extractionState": "manual",
       "localizations": {
@@ -3990,6 +4408,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset measurement"
+          }
+        }
+      }
+    },
+    "Rok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
           }
         }
       }
@@ -4122,6 +4551,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snake — loading..."
+          }
+        }
+      }
+    },
+    "Sortuj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort"
           }
         }
       }
@@ -4269,6 +4709,17 @@
         }
       }
     },
+    "Statystyki": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics"
+          }
+        }
+      }
+    },
     "Sterownik odmówił kasowania: %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -4309,6 +4760,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The control unit confirmed clearing. The code list could not be checked."
+          }
+        }
+      }
+    },
+    "Strona": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Side"
           }
         }
       }
@@ -4654,6 +5116,17 @@
         }
       }
     },
+    "Trasa nagrywa się sama po połączeniu z motocyklem albo przyciskiem „Nagraj trasę”.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ride records itself once the motorcycle connects, or with the “Record ride” button."
+          }
+        }
+      }
+    },
     "Trasa usunięta ✓": {
       "extractionState": "manual",
       "localizations": {
@@ -4672,6 +5145,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The ride will start recording by itself once connected to the motorcycle."
+          }
+        }
+      }
+    },
+    "Trasy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rides"
           }
         }
       }
@@ -4786,6 +5270,17 @@
         }
       }
     },
+    "Tylko z danymi silnika": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only with engine data"
+          }
+        }
+      }
+    },
     "Uczę się tła…": {
       "extractionState": "manual",
       "localizations": {
@@ -4804,6 +5299,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share"
+          }
+        }
+      }
+    },
+    "Udostępnij plakat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share the poster"
           }
         }
       }
@@ -5006,6 +5512,17 @@
         }
       }
     },
+    "WSZYSTKIE SEZONY": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ALL SEASONS"
+          }
+        }
+      }
+    },
     "WYGRANA!": {
       "extractionState": "manual",
       "localizations": {
@@ -5105,6 +5622,17 @@
         }
       }
     },
+    "Widok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        }
+      }
+    },
     "Wróć": {
       "extractionState": "manual",
       "localizations": {
@@ -5171,6 +5699,17 @@
         }
       }
     },
+    "Wspólny odcinek: %.1f km": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared stretch: %.1f km"
+          }
+        }
+      }
+    },
     "Wszystkie": {
       "extractionState": "manual",
       "localizations": {
@@ -5189,6 +5728,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "All (this day + favorites + random)"
+          }
+        }
+      }
+    },
+    "Wszystkie lata": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All years"
           }
         }
       }
@@ -5226,13 +5776,13 @@
         }
       }
     },
-    "Wybierz": {
+    "Wszystko": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select"
+            "value": "All"
           }
         }
       }
@@ -5244,6 +5794,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose folder"
+          }
+        }
+      }
+    },
+    "Wybierz kilka…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select several…"
           }
         }
       }
@@ -5666,6 +6227,28 @@
         }
       }
     },
+    "Zakręty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corners"
+          }
+        }
+      }
+    },
+    "Zakręty: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corners: %lld"
+          }
+        }
+      }
+    },
     "Zaktualizuj płytkę do v%lld": {
       "extractionState": "manual",
       "localizations": {
@@ -5673,6 +6256,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Update board to v%lld"
+          }
+        }
+      }
+    },
+    "Zamknij": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }
@@ -5853,13 +6447,13 @@
         }
       }
     },
-    "Zaznacz 2+ trasy do połączenia": {
+    "Zaznacz trasy": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select 2+ routes to merge"
+            "value": "Select rides"
           }
         }
       }
@@ -5970,6 +6564,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rename"
+          }
+        }
+      }
+    },
+    "Zmień szukany tekst albo filtry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the search text or the filters."
           }
         }
       }
@@ -6183,6 +6788,17 @@
         }
       }
     },
+    "dni w siodle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days riding"
+          }
+        }
+      }
+    },
     "film za długi (limit 3 h)": {
       "extractionState": "manual",
       "localizations": {
@@ -6190,6 +6806,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "video too long (limit 3 h)"
+          }
+        }
+      }
+    },
+    "godzin jazdy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hours riding"
           }
         }
       }
@@ -6238,6 +6865,39 @@
         }
       }
     },
+    "kilometrów": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kilometres"
+          }
+        }
+      }
+    },
+    "km / trasę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km per ride"
+          }
+        }
+      }
+    },
+    "km/h maks.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km/h top"
+          }
+        }
+      }
+    },
     "kody skasowane": {
       "extractionState": "manual",
       "localizations": {
@@ -6245,6 +6905,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "codes cleared"
+          }
+        }
+      }
+    },
+    "lewych %lld, prawych %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld left, %lld right"
           }
         }
       }
@@ -6267,6 +6938,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "arriving about %@"
+          }
+        }
+      }
+    },
+    "najdłuższa trasa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "longest ride"
           }
         }
       }
@@ -6381,6 +7063,17 @@
         }
       }
     },
+    "przechył L / P": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lean L / R"
+          }
+        }
+      }
+    },
     "przejazd": {
       "extractionState": "manual",
       "localizations": {
@@ -6432,6 +7125,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "frame: %@"
+          }
+        }
+      }
+    },
+    "raz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "once"
           }
         }
       }
@@ -6590,6 +7294,17 @@
         }
       }
     },
+    "tras": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rides"
+          }
+        }
+      }
+    },
     "ulewa": {
       "extractionState": "manual",
       "localizations": {
@@ -6597,6 +7312,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "downpour"
+          }
+        }
+      }
+    },
+    "ulubiony bieg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "favourite gear"
           }
         }
       }
@@ -6652,6 +7378,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "right"
+          }
+        }
+      }
+    },
+    "w ruchu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moving"
           }
         }
       }
@@ -6861,6 +7598,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "AVERAGE"
+          }
+        }
+      }
+    },
+    "Ścieżka dźwiękowa sezonu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soundtrack of the season"
           }
         }
       }

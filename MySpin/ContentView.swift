@@ -37,6 +37,7 @@ struct ContentView: View {
     @State var showGPXImport = false
     @StateObject var videoProvider = VideoFrameProvider()
     @ObservedObject var storage  = SessionStorage.shared
+    @ObservedObject var rideDigests = RideDigestStore.shared
 
     // Podsumowanie sesji — gdy non-nil wyświetlamy RideSheet (ten sam widok co trasa z biblioteki)
     @State var sessionSummary:      SessionSummary? = nil
@@ -253,7 +254,7 @@ struct ContentView: View {
                 Text("Motocykl wyłączony od godziny, a trasa wciąż jest nagrywana. Zostanie automatycznie zapisana po 4 godzinach.")
             }
             .fullScreenCover(isPresented: $showLibrary) {
-                SessionLibraryView(storage: storage) { summary in
+                RideLibraryView(storage: storage) { summary in
                     replay.load(summary)
                     replay.play()
                     // Pokaż odtwarzacz po krótkim opóźnieniu (sheet musi zniknąć najpierw)
@@ -269,6 +270,12 @@ struct ContentView: View {
                 if case .success(let url) = result { openGPX(url) }
             }
             .onOpenURL { if $0.isFileURL { openGPX($0) } }
+            .onReceive(NotificationCenter.default.publisher(for: RideAgain.name)) { n in
+                guard let s = n.userInfo?["ride"] as? SessionSummary else { return }
+                showPlayer = false; showLibrary = false; sessionSummary = nil
+                routePlanner = RoutePlanner(line: RideDigest.stretches(s).flatMap { $0 }, name: n.userInfo?["title"] as? String ?? "",
+                                            origin: motion.lastLocationCoord)
+            }
             .fullScreenCover(isPresented: $showSegments) {
                 SegmentsView(manager: segments) { if !motion.isActive { motion.start() } }
             }
@@ -277,6 +284,9 @@ struct ContentView: View {
             }
         }
         .onAppear { setup() }
+        // Digests for the library and statistics; the first pass waits until the app has settled.
+        .onChange(of: storage.library) { rideDigests.refresh(storage.library) }
+        .task { try? await Task.sleep(for: .seconds(4)); rideDigests.refresh(storage.library) }
         // Połączenie z motocyklem = BT aktywne LUB deska (TCP) połączona.
         // BT (iAP2) to w mySPIN głównie kanał handshake — po aktywacji deska jedzie
         // po WiFi/TCP, a BT bywa „nieaktywne" mimo normalnej jazdy. Dlatego stanem

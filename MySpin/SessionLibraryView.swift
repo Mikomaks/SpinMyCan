@@ -11,213 +11,6 @@ import MapKit
 import Charts
 import UIKit
 
-// MARK: — Lista sesji
-
-struct SessionLibraryView: View {
-    @ObservedObject var storage: SessionStorage
-    /// Callback do startu replay'a — ContentView przekazuje SessionSummary do ReplayManager.
-    let onPlay: (SessionSummary) -> Void
-    @Environment(\.dismiss) var dismiss
-
-    /// Tryb wielokrotnego wyboru do scalania tras
-    @State private var selectMode: Bool = false
-    @State private var selectedIDs: Set<UUID> = []
-    @State private var concatBusy: Bool = false
-    @State private var concatStatus: String? = nil
-
-    private static let dateFmt: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "dd.MM.yyyy  HH:mm"
-        return f
-    }()
-
-    private func fmtDur(_ s: Int) -> String {
-        let h = s / 3600, m = (s % 3600) / 60, ss = s % 60
-        return h > 0 ? String(format: "%d:%02d:%02d", h, m, ss)
-                     : String(format: "%02d:%02d", m, ss)
-    }
-
-    var body: some View {
-        NavigationView {
-            Group {
-                if storage.library.isEmpty {
-                    emptyState
-                } else {
-                    List {
-                        ForEach(storage.library) { meta in
-                            sessionRowView(meta)
-                        }
-                    }
-                    .listStyle(.insetGrouped)
-                }
-            }
-            .navigationTitle(selectMode ? String(localized: "Wybierz trasy") : String(localized: "Biblioteka tras"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    if storage.library.count >= 2 {
-                        Button(selectMode ? String(localized: "Anuluj") : String(localized: "Wybierz")) {
-                            selectMode.toggle()
-                            if !selectMode { selectedIDs.removeAll() }
-                        }
-                    }
-                }
-                ToolbarItem(placement: .topBarLeading) {
-                    BackButton { dismiss() }
-                }
-            }
-            .safeAreaInset(edge: .bottom) {
-                if selectMode {
-                    concatBar
-                } else if let status = concatStatus {
-                    Text(status)
-                        .font(.caption)
-                        .padding(8)
-                        .frame(maxWidth: .infinity)
-                        .background(Color.green.opacity(0.15))
-                }
-            }
-        }
-    }
-
-    // ── Pasek "Połącz X tras" gdy multi-select ──
-    private var concatBar: some View {
-        HStack {
-            Text(selectedIDs.isEmpty
-                 ? String(localized: "Zaznacz 2+ trasy do połączenia")
-                 : String(localized: "Wybrano: \(selectedIDs.count)"))
-                .font(.subheadline)
-                .foregroundColor(.secondary)
-            Spacer()
-            Button {
-                concatenateSelected()
-            } label: {
-                if concatBusy {
-                    ProgressView().controlSize(.small)
-                } else {
-                    Label(String(localized: "session.merge", defaultValue: "Połącz", comment: "Łączenie kilku tras w jedną"), systemImage: "rectangle.stack.badge.plus")
-                }
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(.purple)
-            .disabled(selectedIDs.count < 2 || concatBusy)
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(.ultraThinMaterial)
-    }
-
-    // ── Pojedynczy wiersz: zachowuje się różnie w trybie wyboru ──
-    @ViewBuilder
-    private func sessionRowView(_ meta: SessionMeta) -> some View {
-        if selectMode {
-            Button {
-                if selectedIDs.contains(meta.id) { selectedIDs.remove(meta.id) }
-                else                              { selectedIDs.insert(meta.id) }
-            } label: {
-                HStack {
-                    Image(systemName: selectedIDs.contains(meta.id)
-                          ? "checkmark.circle.fill" : "circle")
-                        .foregroundColor(selectedIDs.contains(meta.id) ? .purple : .secondary)
-                        .font(.title3)
-                    row(meta)
-                }
-            }
-            .buttonStyle(.plain)
-        } else {
-            Button {
-                if let s = storage.load(id: meta.id) {
-                    onPlay(s)
-                    dismiss()
-                }
-            } label: { row(meta) }
-            .buttonStyle(.plain)
-            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                Button(role: .destructive) { storage.delete(id: meta.id) }
-                    label: { Label("Usuń", systemImage: "trash") }
-                Button {
-                    if let s = storage.load(id: meta.id) { SessionShareHelper.exportCSV(s) }
-                } label: { Label("CSV", systemImage: "doc.text") }.tint(.blue)
-                Button {
-                    if let s = storage.load(id: meta.id) { SessionShareHelper.shareScreenshot(s) }
-                } label: { Label("Udostępnij", systemImage: "square.and.arrow.up") }.tint(.purple)
-                if meta.isMerged {
-                    Button {
-                        if let s = storage.load(id: meta.id) {
-                            storage.split(s)
-                        }
-                    } label: { Label("Rozdziel", systemImage: "rectangle.split.2x1") }.tint(.indigo)
-                }
-            }
-        }
-    }
-
-    private func concatenateSelected() {
-        concatBusy = true
-        let ids = Array(selectedIDs)
-        DispatchQueue.global(qos: .userInitiated).async {
-            let summaries = ids.compactMap { storage.load(id: $0) }
-            let merged = storage.concatenate(summaries)
-            DispatchQueue.main.async {
-                concatBusy = false
-                if let m = merged {
-                    concatStatus = String(localized: "✅ Połączono \(summaries.count) tras → \(String(format: "%.1f km", m.totalDistKm))")
-                    selectMode = false
-                    selectedIDs.removeAll()
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
-                        concatStatus = nil
-                    }
-                } else {
-                    concatStatus = String(localized: "❌ Błąd łączenia")
-                }
-            }
-        }
-    }
-
-    private var emptyState: some View {
-        VStack(spacing: 14) {
-            Image(systemName: "tray")
-                .font(.system(size: 44))
-                .foregroundColor(.secondary)
-            Text("Brak nagranych tras")
-                .font(.headline)
-            Text("Nagraj sesję jazdy z karty 'Sesja jazdy'. Po zatrzymaniu trasa zostanie zapisana automatycznie i pojawi się tutaj.")
-                .font(.caption)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 40)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    @ViewBuilder
-    private func row(_ m: SessionMeta) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text(Self.dateFmt.string(from: m.startTime))
-                    .font(.subheadline.bold())
-                Spacer()
-                Text(fmtDur(m.durationSec))
-                    .font(.system(.caption, design: .monospaced))
-                    .foregroundColor(.secondary)
-            }
-            HStack(spacing: 14) {
-                Label(String(format: "%.1f km", m.totalDistKm),
-                      systemImage: "arrow.right.circle")
-                    .foregroundColor(.green)
-                Label("\(Int(m.maxSpeedKmh)) km/h",
-                      systemImage: "speedometer")
-                    .foregroundColor(.cyan)
-                Label(String(format: "%.0f°/%.0f°", m.maxLeanLeft, m.maxLeanRight),
-                      systemImage: "scope")
-                    .foregroundColor(.orange)
-            }
-            .font(.system(size: 11, design: .monospaced))
-        }
-        .padding(.vertical, 4)
-    }
-}
-
 // MARK: — Odtwarzacz: mapa + charts
 
 struct SessionPlayerView: View {
@@ -321,6 +114,15 @@ struct SessionPlayerView: View {
                         .frame(height: 130)
                         .padding(.horizontal)
 
+                        CornersCard(ride: s).padding(.horizontal)
+
+                        Button { dismiss(); RideAgain.request(s, name: RideDigestStore.shared.title(SessionMeta(from: s))) } label: {
+                            Label("Jedź tą trasą jeszcze raz", systemImage: "location.north.line.fill")
+                                .frame(maxWidth: .infinity).padding(.vertical, 8)
+                        }
+                        .buttonStyle(.bordered)
+                        .padding(.horizontal)
+
                         // ── Eksport / Share ──
                         HStack(spacing: 10) {
                             Button {
@@ -393,9 +195,7 @@ struct SessionPlayerView: View {
     // ── Tytuł nawigacji ──
     private var playerTitle: String {
         guard let s = replay.summary else { return String(localized: "Odtwarzanie") }
-        let f = DateFormatter()
-        f.dateFormat = "dd.MM HH:mm"
-        return f.string(from: s.startTime)
+        return RideDigestStore.shared.title(SessionMeta(from: s))
     }
 
     // ── Stats bar ──

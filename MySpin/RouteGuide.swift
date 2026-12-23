@@ -340,6 +340,9 @@ struct RouteGuide {
         }
     }
 
+    /// How far a place is from the line.
+    func distance(to here: CLLocationCoordinate2D) -> Double { nearest(here, from: 0, to: plan.lengthM).lateral }
+
     /// Metres along the line to the place closest to `here`.
     func closest(to here: CLLocationCoordinate2D) -> Double { nearest(here, from: 0, to: plan.lengthM).dist }
 

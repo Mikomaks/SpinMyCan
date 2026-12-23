@@ -51,7 +51,10 @@ temperatures, suspension, odometer and the exact lean angle from the bike's own 
 - **GPX**: follow a track from a file (and get guided back when you leave it), export your rides
 - **Music**: cover art, progress and a *Disco* screen with lyrics; joystick controls
 - **Rides** record automatically once connected to the bike — GPS, lean, gear, RPM and songs;
-  a ride library with map playback, CSV export, backup to iCloud Drive
+  a ride library with search, map playback, CSV / GPX export, backup to iCloud Drive
+- **Season statistics**: kilometres by month, records, a map where the roads you ride most glow
+  brightest, and a poster of the year; every corner of a ride with its lean and speed; two rides
+  compared side by side
 - **Ride poster** for an Instagram story / post — configurable, with gears and the "ride's song"
 - **Video**: your own videos on the dash (they keep playing with the phone locked)
 - **CAN Terminal** — raw bus frames with live decoding
@@ -87,6 +90,10 @@ the stored fault code list on the right.
 | Home | Ride | Poster | Settings |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/media/app_main.jpg" width="200"> | <img src="docs/media/app_ride.jpg" width="200"> | <img src="docs/media/app_poster.jpg" width="200"> | <img src="docs/media/app_settings.jpg" width="200"> |
+
+| Season | Your roads | Season poster | Corners |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/media/app_stats.jpg" width="200"> | <img src="docs/media/app_roads.jpg" width="200"> | <img src="docs/media/app_season.jpg" width="200"> | <img src="docs/media/app_corners.jpg" width="200"> |
 
 ### Ride poster
 

@@ -44,6 +44,8 @@ enum FeatureSelfTest {
         testNotifications()
         testOverlay()
         testRouteGuide()
+        testRideDigests(tmp: dir)
+        testCornersAndCompare()
         testGPX()
 
         lines.append("")
@@ -727,6 +729,167 @@ enum FeatureSelfTest {
         return SessionSummary(id: UUID(), startTime: start, endTime: start.addingTimeInterval(1200),
                               totalDistKm: 23.4, maxSpeedKmh: 115, avgSpeedKmh: 70, maxLeanLeft: 38,
                               maxLeanRight: 37, maxGforce: 0.52, points: pts, tracks: tr)
+    }
+
+    /// A made-up ride along a list of places (metres from Kraków) with bends, gears and songs.
+    static func madeUpRide(_ start: Date, via: [(Double, Double)], speed: Double = 75, engine: Bool = true,
+                           songs: [(String, String)] = [], wiggle: Double = 1) -> SessionSummary {
+        // The road between two places is the same line in both directions.
+        func road(_ p: (Double, Double), _ q: (Double, Double)) -> [(x: Double, y: Double)] {
+            let back = p.1 < q.1 || (p.1 == q.1 && p.0 < q.0), a = back ? q : p, b = back ? p : q
+            let d = hypot(b.0 - a.0, b.1 - a.1), n = max(2, Int(d / 10))
+            let l = (0...n).map { i -> (x: Double, y: Double) in
+                let f = Double(i) / Double(n), m = f * d, ends = min(1, sin(f * .pi) * 6) * wiggle
+                let side = ends * (170 * sin(m / 700) + 55 * pow(max(0, sin(m / 1500)), 2) * sin(m / 68))
+                return (a.0 + (b.0 - a.0) * f - (b.1 - a.1) / d * side, a.1 + (b.1 - a.1) * f + (b.0 - a.0) / d * side)
+            }
+            return back ? l.reversed() : l
+        }
+        let line = zip(via, via.dropFirst()).flatMap { road($0, $1) }
+        var pts: [SessionPoint] = [], i = 3, over = 0.0, t = 0.0, km = 0.0
+        while i < line.count - 4 {
+            // Bend over 60 m around here → lean needed at this speed.
+            let a = line[i - 3], b = line[i], c = line[i + 3]
+            var turn = atan2(c.x - b.x, c.y - b.y) - atan2(b.x - a.x, b.y - a.y)
+            while turn > .pi { turn -= 2 * .pi }; while turn < -.pi { turn += 2 * .pi }
+            let curve = abs(turn) > 1.5 ? 0 : turn / 30                    // radians per metre; a U-turn is not a corner
+            let v = max(32, speed + 18 * sin(t / 47) - min(35, abs(curve) * 1800))
+            let lean = max(-46, min(46, atan(v / 3.6 * v / 3.6 * curve / 9.81) * 180 / .pi)), g = v < 45 ? 3 : (v < 65 ? 4 : (v < 85 ? 5 : 6))
+            let k = at(b.x, b.y)
+            pts.append(SessionPoint(id: pts.count, timestamp: start.addingTimeInterval(t), speedKmh: v, leanDeg: lean, gForce: 0.2 + abs(lean) / 80,
+                                    latitude: k.latitude + 0.06, longitude: k.longitude - 0.06, altitudeM: 230 + b.y * -0.004, headingDeg: 0, isMoving: true,
+                                    rpm: engine ? Int(v * 70) : nil, gear: engine ? g : nil, throttle: engine ? 200 : nil))
+            // One second along the line, by its real length.
+            var left = v / 3.6 + over
+            while i < line.count - 4 {
+                let step = hypot(line[i + 1].x - line[i].x, line[i + 1].y - line[i].y)
+                if step > left { break }
+                left -= step; i += 1; km += step / 1000
+            }
+            over = left; t += 1
+        }
+        let end = start.addingTimeInterval(t)
+        let tracks = songs.enumerated().map { SessionTrack(time: start.addingTimeInterval(t * Double($0.offset) / Double(max(1, songs.count))), title: $0.element.0, artist: $0.element.1) }
+        return SessionSummary(id: UUID(), startTime: start, endTime: end, totalDistKm: km, maxSpeedKmh: pts.map(\.speedKmh).max() ?? 0,
+                              avgSpeedKmh: pts.map(\.speedKmh).reduce(0, +) / Double(max(1, pts.count)),
+                              maxLeanLeft: -(pts.map(\.leanDeg).min() ?? 0), maxLeanRight: pts.map(\.leanDeg).max() ?? 0, maxGforce: 0.8,
+                              points: pts, tracks: tracks.isEmpty ? nil : tracks)
+    }
+
+    /// A season of made-up rides for screenshots: the same roads out of town, different ends.
+    static func demoSeason() -> [SessionSummary] {
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = .current
+        func day(_ m: Int, _ d: Int, _ h: Int = 10, year: Int = 2026) -> Date { cal.date(from: DateComponents(year: year, month: m, day: d, hour: h, minute: 12))! }
+        let home = (0.0, 0.0), south = (2000.0, -16000.0), hills = (5000.0, -34000.0), lake = (26000.0, -30000.0)
+        let mountains = (1000.0, -78000.0), east = (32000.0, -6000.0), west = (-30000.0, -9000.0)
+        let songs = [("Midnight City", "M83"), ("Thunderstruck", "AC/DC"), ("Neon Highway", "Demo Artist"), ("Paranoid", "Black Sabbath"), ("Go", "The Chemical Brothers")]
+        let plans: [(Date, [(Double, Double)], Double)] = [
+            (day(3, 28), [home, south, home], 62), (day(4, 11), [home, west, home], 70), (day(4, 25), [home, south, hills, south, home], 72),
+            (day(5, 9), [home, south, hills, mountains], 84), (day(5, 10), [mountains, hills, south, home], 80), (day(5, 23, 17), [home, south, home], 66),
+            (day(6, 6), [home, south, hills, lake, east, home], 78), (day(6, 14), [home, east, home], 74), (day(6, 27), [home, south, hills, south, home], 76),
+            (day(7, 4), [home, west, home], 72), (day(7, 18), [home, south, hills, mountains, hills, south, home], 82), (day(7, 25, 18), [home, south, home], 64),
+            (day(8, 8), [home, south, hills, lake, hills, south, home], 79), (day(8, 22), [home, east, lake, hills, south, home], 77),
+            (day(9, 12), [home, south, hills, south, home], 80), (day(10, 13), [home, south, home], 68), (day(8, 16, 11, year: 2025), [home, west, home], 70),
+        ]
+        return plans.enumerated().map { i, p in madeUpRide(p.0, via: p.1, speed: p.2, engine: i > 5, songs: [songs[i % 5], songs[(i + 1) % 5], songs[1]]) }
+    }
+
+    private static func testRideDigests(tmp: URL) {
+        lines.append("── BIBLIOTEKA I STATYSTYKI ──")
+        let start = Date(timeIntervalSince1970: 1_780_000_000)
+        let ride = madeUpRide(start, via: [(0, 0), (0, -12_000)], songs: [("A", "X"), ("B", "Y"), ("A", "X")])
+        let d = RideDigest(ride)
+        let n = ride.points.count, kept = d.lines.first?.count ?? 0
+        check("skrót trasy: linia uproszczona, ale wierna", d.lines.count == 1 && kept > 10 && kept < n / 3, "\(n) → \(kept)")
+        let guide = RoutePlan.fromTrack(d.lines[0], destination: "")
+        let off = ride.points.map { RouteGuide(guide).distance(to: .init(latitude: $0.latitude, longitude: $0.longitude)) }.max() ?? 99
+        check("skrót trasy: odchyłka do 15 m", off < 17, String(format: "%.1f m", off))
+        check("skrót trasy: ta sama piosenka zliczona razem", d.songs.count == 2 && d.songs.first { $0.title == "A" }!.sec > d.songs.first { $0.title == "B" }!.sec * 1.8)
+        check("skrót trasy: czas na biegach", d.gearSec.count == 7 && abs(d.gearSec.reduce(0, +) - Double(ride.movingSec)) < 5, "\(d.gearSec)")
+        let copy = (try? JSONEncoder().encode(d)).flatMap { try? JSONDecoder().decode(RideDigest.self, from: $0) }
+        check("skrót trasy: zapis i odczyt", copy == d)
+
+        var x = RideDigest(); x.places = ["Kraków", "Zakopane", "Kraków"]
+        var y = x; y.places = ["Kraków", "Kraków", "Kraków"]; var z = x; z.places = ["Kraków", "Rabka", "Zakopane"]
+        check("nazwy: pętla, krótka, w jedną stronę", x.placeTitle == "Kraków ↺ Zakopane" && y.placeTitle == "Kraków" && z.placeTitle == "Kraków → Zakopane" && RideDigest().placeTitle == nil)
+
+        // Library: search, filters, own names
+        let folder = tmp.appendingPathComponent("lib"); try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let season = demoSeason(), metas = season.map { SessionMeta(from: $0) }.sorted { $0.startTime > $1.startTime }
+        let store = RideDigestStore(folder: folder)
+        let done = Dictionary(uniqueKeysWithValues: season.map { ($0.id, RideDigest($0)) })
+        store.debugSet(done)
+        var f = RideDigestStore.Filter()
+        check("biblioteka: bez filtrów wszystko, najnowsze na górze", store.apply(f, to: metas) == metas)
+        f.sort = .distance
+        check("biblioteka: sortowanie po dystansie", store.apply(f, to: metas).map(\.totalDistKm) == metas.map(\.totalDistKm).sorted(by: >))
+        f = .init(); f.year = 2025
+        check("biblioteka: filtr roku", store.apply(f, to: metas).count == 1)
+        f = .init(); f.minKm = 100
+        check("biblioteka: filtr długości", store.apply(f, to: metas).allSatisfy { $0.totalDistKm >= 100 } && !store.apply(f, to: metas).isEmpty)
+        f = .init(); f.withEngine = true
+        check("biblioteka: tylko z silnikiem", store.apply(f, to: metas).count == season.count - 6)
+        f = .init(); f.text = "thunderstruck"
+        check("biblioteka: szukanie po piosence", store.apply(f, to: metas).count == season.count)
+        store.rename(metas[0].id, to: "  Zlot w Rabce ")
+        f.text = "rabce zlot"
+        check("biblioteka: własna nazwa i szukanie po niej", store.title(metas[0]) == "Zlot w Rabce" && store.apply(f, to: metas).map(\.id) == [metas[0].id])
+        check("biblioteka: nazwa przeżywa ponowne otwarcie", RideDigestStore(folder: folder).names[metas[0].id] == "Zlot w Rabce")
+        store.rename(metas[0].id, to: "")
+        check("biblioteka: pusta nazwa przywraca automatyczną", store.names[metas[0].id] == nil)
+
+        // Statistics
+        let s = SeasonStats.compute(metas, digests: done, year: 2026)
+        check("statystyki: tylko wybrany rok", s.rides == season.count - 1 && SeasonStats.years(metas) == [2026, 2025])
+        check("statystyki: suma miesięcy = całość", abs(s.kmPerMonth.reduce(0, +) - s.km) < 0.01 && s.kmPerMonth[0] == 0 && s.kmPerMonth[4] > 0)
+        check("statystyki: rekordy", s.longest?.totalDistKm == metas.filter { $0.id != metas.last!.id }.map(\.totalDistKm).max() && s.leanLeft > 20)
+        check("statystyki: biegi sumują się do 1", abs(s.gearShare.reduce(0, +) - 1) < 1e-9 && (1...6).contains(s.favouriteGear ?? 0))
+        check("statystyki: najczęściej grana piosenka", s.songs.first?.title == "Thunderstruck" && s.topArtist == "AC/DC", "\(s.songs.map(\.title))")
+        check("statystyki: pusta biblioteka", SeasonStats.compute([], digests: [:], year: 2026).favouriteGear == nil)
+
+        // Heat map
+        let road = [at(0, 0), at(0, 5000)], branch = [at(0, 5000), at(4000, 5000)]
+        let runs = RoadHeat.compute([[road], [[at(30, 0), at(12, 5000)]], [road + branch]])
+        func lvl(_ x: Double, _ y: Double) -> Int? { runs.first { r in r.line.count > 1 && RouteGuide(.fromTrack(r.line, destination: "")).distance(to: at(x, y)) < 20 }?.level }
+        check("mapa dróg: wspólna droga jaśniejsza niż boczna", lvl(4, 2500) == RoadHeat.level(3) && lvl(2500, 5000) == RoadHeat.level(1), "\(runs.map { ($0.level, $0.line.count) })")
+        check("mapa dróg: jedna droga, jeden kolor", runs.filter { $0.level == RoadHeat.level(3) }.count <= 3 && runs.count <= 5, "\(runs.count)")
+        check("mapa dróg: tam i z powrotem to nadal jeden przejazd", RoadHeat.compute([[[at(0, 0), at(0, 3000), at(0, 0)]]]).allSatisfy { $0.level == 0 })
+        check("mapa dróg: progi", [1, 2, 3, 4, 5, 9, 10, 50].map(RoadHeat.level) == [0, 1, 2, 2, 3, 3, 4, 4] && RoadHeat.levels == 5)
+        let t0 = Date(); _ = RoadHeat.compute(done.values.map(\.lines))
+        check("mapa dróg: cały sezon w ułamku sekundy", Date().timeIntervalSince(t0) < 2, String(format: "%.2f s", Date().timeIntervalSince(t0)))
+
+        // Splitting a joined ride keeps the distances
+        let disk = SessionStorage(folder: folder.appendingPathComponent("rides"))
+        if let joined = disk.concatenate([ride, madeUpRide(start.addingTimeInterval(9000), via: [(0, 0), (9000, 0)])]), let parts = disk.split(joined) {
+            check("rozdzielanie: części mają dystans", parts.count == 2 && abs(parts[0].totalDistKm - ride.totalDistKm) < 0.3 && parts[1].totalDistKm > 8, "\(parts.map(\.totalDistKm)) z \(ride.totalDistKm)")
+        } else { check("rozdzielanie: działa", false) }
+    }
+
+    private static func testCornersAndCompare() {
+        let start = Date(timeIntervalSince1970: 1_780_000_000)
+        func pts(_ lean: [Double], speed: Double = 60) -> [SessionPoint] {
+            lean.enumerated().map { i, l in
+                let c = at(0, Double(i) * speed / 3.6)
+                return SessionPoint(id: i, timestamp: start.addingTimeInterval(Double(i)), speedKmh: speed - abs(l) / 4, leanDeg: l, gForce: 0, latitude: c.latitude, longitude: c.longitude, altitudeM: 0, headingDeg: 0, isMoving: true)
+            }
+        }
+        let c = Corner.find(pts([0, 2, -16, -30, -38, -25, -16, 0, 0, 18, 40, 9, 35, 20, 3, 0, 17, 0, 0]))
+        check("zakręty: lewy i prawy", c.count == 2 && c[0].isLeft && !c[1].isLeft, "\(c.map(\.lean))")
+        check("zakręty: szczyt przechyłu i prędkości", c.first?.lean == -38 && c.first?.peak == 4 && abs((c.first?.minSpeed ?? 0) - 50.5) < 0.01 && c.first?.seconds == 4)
+        check("zakręty: jedna słabsza próbka nie dzieli, krótkie bujnięcie pominięte", c.count == 2 && c[1].from == 9 && c[1].to == 13)
+        check("zakręty: na postoju brak", Corner.find(pts([30, 30, 30, 30], speed: 12)).isEmpty && Corner.find([]).isEmpty)
+
+        let a = madeUpRide(start, via: [(0, 0), (0, -15_000)], speed: 70), b = madeUpRide(start.addingTimeInterval(86_400), via: [(0, 0), (0, -15_000)], speed: 84)
+        let pa = RideProfile(a, target: .max), pb = RideProfile(b, target: .max)
+        check("porównanie: profil trzyma dystans", abs(pa.km - a.totalDistKm) < a.totalDistKm * 0.03 && RideProfile(a).samples.count <= 810, "\(pa.km) / \(a.totalDistKm)")
+        let same = RideProfile.common(pa, pb)
+        check("porównanie: ta sama droga — cały odcinek, szybszy ma krótszy czas", (same?.km ?? 0) > pa.km * 0.95 && (same?.timeA ?? 0) > (same?.timeB ?? 0) + 60, "\(String(describing: same))")
+        // Out and back along the same road: the whole way counts, and the faster one is faster
+        let oa = madeUpRide(start, via: [(0, 0), (0, -9000), (0, 0)], speed: 66), ob = madeUpRide(start, via: [(0, 0), (0, -9000), (0, 0)], speed: 82)
+        let loop = RideProfile.common(RideProfile(oa, target: .max), RideProfile(ob, target: .max))
+        check("porównanie: tam i z powrotem", (loop?.km ?? 0) > oa.totalDistKm * 0.93 && (loop?.timeA ?? 0) > (loop?.timeB ?? .infinity) + 60, "\(String(describing: loop)) z \(oa.totalDistKm) km")
+        check("porównanie: różne drogi — brak wspólnego", RideProfile.common(pa, RideProfile(madeUpRide(start, via: [(5000, 0), (20_000, 0)]))) == nil)
+        check("porównanie: wartość w danym miejscu", abs((pa.at(3)?.km ?? 0) - 3) < 0.1 && pa.at(999)?.km == pa.km)
     }
 
     /// Trasy w folderze iCloud Drive: kopia, odczyt, usuwanie; folder spoza iCloud nigdy

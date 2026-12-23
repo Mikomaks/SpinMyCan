@@ -54,7 +54,11 @@ z czujnika motocykla.
 - **GPX**: jazda po śladzie z pliku (z powrotem na ślad, gdy zjedziesz) i eksport własnych tras
 - **Muzyka**: okładka, postęp i ekran *Disco* z tekstem piosenki; sterowanie joystickiem
 - **Trasy**: nagrywają się same po połączeniu z motocyklem — GPS, przechył, bieg, obroty
-  i piosenki; biblioteka z odtwarzaniem na mapie, eksport CSV, kopia w iCloud Drive
+  i piosenki; biblioteka z wyszukiwarką, odtwarzaniem na mapie, eksportem CSV / GPX i kopią
+  w iCloud Drive
+- **Statystyki sezonu**: kilometry w miesiącach, rekordy, mapa, na której najjaśniej świecą
+  najczęściej jeżdżone drogi, i plakat roku; każdy zakręt trasy z przechyłem i prędkością;
+  dwa przejazdy porównane obok siebie
 - **Plakat trasy** do relacji / posta na Instagram — konfigurowalny, z biegami i „utworem trasy”
 - **Wideo**: własne filmy na desce (grają też przy zablokowanym telefonie)
 - **Terminal CAN** — surowe ramki szyny z dekodowaniem na żywo
@@ -90,6 +94,10 @@ sygnałów i lista kodów błędów.
 | Ekran główny | Trasa | Plakat | Ustawienia |
 |:---:|:---:|:---:|:---:|
 | <img src="docs/media/app_main.jpg" width="200"> | <img src="docs/media/app_ride.jpg" width="200"> | <img src="docs/media/app_poster.jpg" width="200"> | <img src="docs/media/app_settings.jpg" width="200"> |
+
+| Sezon | Twoje drogi | Plakat sezonu | Zakręty |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/media/app_stats.jpg" width="200"> | <img src="docs/media/app_roads.jpg" width="200"> | <img src="docs/media/app_season.jpg" width="200"> | <img src="docs/media/app_corners.jpg" width="200"> |
 
 ### Plakat trasy
 
