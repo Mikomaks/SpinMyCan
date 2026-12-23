@@ -11,6 +11,7 @@
 
 import Foundation
 import Combine
+import CoreLocation
 
 final class ReplayManager: ObservableObject {
 

@@ -4,6 +4,7 @@
 
 #if DEBUG
 import SwiftUI
+import CoreLocation
 
 struct DebugLibraryRoot: View {
     let mode: String

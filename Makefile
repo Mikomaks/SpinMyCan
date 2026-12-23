@@ -342,6 +342,7 @@ sim-test:
 
 strings:
 	@python3 tools/strings_check.py
+	@python3 tools/imports_check.py
 
 fw-build:
 	@cd $(FW_DIR) && pio run -e waveshare-s3-can
