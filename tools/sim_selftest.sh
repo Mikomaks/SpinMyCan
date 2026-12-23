@@ -17,11 +17,12 @@ xcrun simctl bootstatus "$SIM" -b >/dev/null 2>&1
 xcrun simctl install "$SIM" "$APP" || exit 2
 RESULT="$(xcrun simctl get_app_container "$SIM" "$BID" data)/Documents/featuretest/result.txt"
 
+# The checks compare Polish texts (the source language), whatever language the simulator uses.
 # The very first launch after an install sometimes comes up without the environment — try again.
 for attempt in 1 2 3; do
   rm -f "$RESULT"
   xcrun simctl terminate "$SIM" "$BID" >/dev/null 2>&1
-  SIMCTL_CHILD_FEATURE_TEST=1 xcrun simctl launch "$SIM" "$BID" >/dev/null || continue
+  SIMCTL_CHILD_FEATURE_TEST=1 xcrun simctl launch "$SIM" "$BID" -AppleLanguages "(pl)" -AppleLocale pl_PL >/dev/null || continue
   for _ in $(seq 1 100); do
     # The summary line is written last.
     grep -q "^WYNIK" "$RESULT" 2>/dev/null && break 2

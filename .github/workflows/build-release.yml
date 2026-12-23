@@ -45,7 +45,7 @@ jobs:
         key: platformio-${{ hashFiles('firmware/can-ble-bridge/platformio.ini') }}
     - name: Install tools
       run: |
-        /usr/bin/python3 -m pip install --user --quiet numpy
+        /usr/bin/python3 -m pip install --user --quiet numpy matplotlib
         pipx install platformio
     - name: Decoder and protocol tests
       run: make can-test
