@@ -46,7 +46,9 @@ temperatures, suspension, odometer and the exact lean angle from the bike's own 
 
 - **10 dashboard screens** switched with the handlebar joystick (you set the order in the app)
 - **Lean angle** live with left / right records, g-force, heading, altitude, weather
-- **Navigation** with Apple Maps on the dash — send a destination from Maps via "Share"
+- **Navigation** on Apple Maps data: turn arrows, stops on the way, automatic rerouting, avoiding
+  motorways and tolls; send a destination from Maps with "Share"
+- **GPX**: follow a track from a file (and get guided back when you leave it), export your rides
 - **Music**: cover art, progress and a *Disco* screen with lyrics; joystick controls
 - **Rides** record automatically once connected to the bike — GPS, lean, gear, RPM and songs;
   a ride library with map playback, CSV export, backup to iCloud Drive

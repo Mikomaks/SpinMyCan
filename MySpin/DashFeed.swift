@@ -81,7 +81,7 @@ final class DashFeed {
         r.temperatureC = weather?.temperatureC
         r.recordingActive = recorder?.isRecording ?? false
         r.infoChips    = ContentView.dashChips(segments: segments, weather: weather,
-                                               navRemaining: nav?.remainingDistance ?? 0,
+                                               navRemaining: nav?.snapshot()?.remainingM ?? 0,
                                                headingDeg: m.headingDeg)
         r.bike         = bike?.snapshot()
         r.suspTravel   = bike?.suspensionTravel()
@@ -112,12 +112,8 @@ final class DashFeed {
     }
 
     private func fillNavigation(_ r: FrameRenderer) {
-        r.mapImage             = map?.mapImage
-        r.navActive            = nav?.isActive ?? false
-        r.navInstruction       = nav?.nextInstruction ?? ""
-        r.navDistanceToNext    = nav?.distanceToNext ?? 0
-        r.navRemainingDistance = nav?.remainingDistance ?? 0
-        r.navRemainingTime     = nav?.remainingTime ?? 0
+        r.mapImage = map?.mapImage
+        r.nav = nav?.snapshot()
     }
 
     /// The system player first; Spotify Web API when the system one says nothing.

@@ -178,13 +178,11 @@ extension FrameRenderer {
             _ = snapper
             DispatchQueue.main.async {
                 let nav = base(.navClassic); music(nav)
-                nav.navActive = true; nav.navInstruction = "Skręć w prawo"
-                nav.navDistanceToNext = 420; nav.navRemainingDistance = 38_400; nav.navRemainingTime = 2520
+                nav.nav = NavSnapshot(maneuver: .right, text: "Skręć w prawo", toNextM: 420, then: nil, remainingM: 38_400, remainingTime: 2520)
                 nav.mapImage = snap?.image
                 save(nav, "still_nav")
                 let full = base(.navigation)
-                full.navActive = true; full.navInstruction = "Skręć w prawo"
-                full.navDistanceToNext = 420; full.navRemainingDistance = 38_400; full.navRemainingTime = 2520
+                full.nav = NavSnapshot(maneuver: .right, text: "Skręć w prawo", toNextM: 420, then: nil, remainingM: 38_400, remainingTime: 2520)
                 full.mapImage = snap?.image
                 save(full, "still_nav_full")
                 try? "ok".write(to: dir.appendingPathComponent("done.txt"), atomically: true, encoding: .utf8)

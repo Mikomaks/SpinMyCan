@@ -114,11 +114,9 @@ final class FrameRenderer: ObservableObject {
     var perfSnapshot:   PerfSnapshot?   = nil
 
     // Turn-by-turn nawigacja (ustawiane gdy trasa aktywna)
-    var navActive:            Bool   = false
-    var navInstruction:       String = ""
-    var navDistanceToNext:    Double = 0
-    var navRemainingDistance: Double = 0
-    var navRemainingTime:     Double = 0
+    /// Navigation state for this frame; nil = no route.
+    var nav: NavSnapshot? = nil
+    var navActive: Bool { nav != nil }
 
     // Stan animacji ekranu Lean (renderer to klasa → przeżywa między klatkami)
     var leanEased:  Double  = 0    // wygładzony kąt (płynny ruch motocykla)
@@ -956,25 +954,9 @@ final class FrameRenderer: ObservableObject {
             writeCtr(String(localized: "Czekam na GPS / mapę…"), x: mapX + mapW/2, y: H/2, size: 16, color: GRAY)
         }
 
-        // ── Banner turn-by-turn ──
-        if navActive {
-            // Górny pasek: dystans do manewru + instrukcja
-            let bw = mapW - 12
-            let bx = CGRect(x: mapX + 6, y: 6, width: bw, height: 56)
-            BG.withAlphaComponent(0.9).setFill()
-            UIBezierPath(roundedRect: bx, cornerRadius: 10).fill()
-            BLUE.withAlphaComponent(0.6).setStroke()
-            let bp = UIBezierPath(roundedRect: bx, cornerRadius: 10); bp.lineWidth = 1.5; bp.stroke()
-            writeGlow(fmtDist(navDistanceToNext), x: mapX + 60, y: 34, size: 26, color: WHITE, glow: BLUE.withAlphaComponent(0.5))
-            writeClipped(navInstruction, x: mapX + 116, y: 34, width: bw - 120, size: 15, color: WHITE, bold: true)
-
-            // Dolny pasek: pozostały dystans + ETA
-            let ey = H - 22
-            BG.withAlphaComponent(0.85).setFill()
-            UIBezierPath(roundedRect: CGRect(x: mapX + 6, y: ey - 16, width: bw, height: 30), cornerRadius: 8).fill()
-            write(fmtDist(navRemainingDistance), x: mapX + 16, y: ey, size: 15, color: GREEN, bold: true)
-            let mins = Int(navRemainingTime / 60)
-            writeR("≈ \(mins) min", x: mapX + mapW - 16, y: ey, size: 15, color: WHITE, bold: true)
+        if let nav {
+            drawNavBanner(nav, on: mapRect)
+            drawNavFooter(nav, on: mapRect, speed: false)      // the big speed is on the left
         }
 
         // Separatory paneli
@@ -1439,14 +1421,12 @@ extension FrameRenderer {
         scenes.append(("classic_sparse", lean3))
         scenes.append(("navclassic_idle", base(dark: true, screen: .navClassic)))
         let nv = base(dark: true, screen: .navClassic); music(nv)
-        nv.navActive = true; nv.navInstruction = "Skręć w prawo w ulicę Długą"
-        nv.navDistanceToNext = 420; nv.navRemainingDistance = 38_400; nv.navRemainingTime = 2520
+        nv.nav = NavSnapshot(maneuver: .right, text: "Skręć w prawo w ulicę Długą", toNextM: 420, then: nil, remainingM: 38_400, remainingTime: 2520)
         nv.mapImage = gradient(UIColor(white: 0.20, alpha: 1), UIColor(red: 0.10, green: 0.25, blue: 0.20, alpha: 1),
                                CGSize(width: 600, height: 400))
         scenes.append(("navclassic_nav", nv))
         let nl = base(dark: false, screen: .navClassic)
-        nl.navActive = true; nl.navInstruction = "Na rondzie drugi zjazd"
-        nl.navDistanceToNext = 1250; nl.navRemainingDistance = 9_300; nl.navRemainingTime = 840
+        nl.nav = NavSnapshot(maneuver: .roundabout(exit: 2), text: "Na rondzie drugi zjazd", toNextM: 1250, then: nil, remainingM: 9_300, remainingTime: 840)
         scenes.append(("navclassic_light", nl))
 
         // ── Sceny z paskiem informacyjnym (pogoda na trasie, wiatr, odcinek) ──
@@ -1462,8 +1442,7 @@ extension FrameRenderer {
                         DashChip(text: "☔ pada · sucho za 12 km", tone: .rain)]
         scenes.append(("chips_segment_light", c3))
         let c4 = base(dark: true, screen: .navClassic); music(c4)
-        c4.navActive = true; c4.navInstruction = "Skręć w prawo w ulicę Długą"
-        c4.navDistanceToNext = 420; c4.navRemainingDistance = 38_400; c4.navRemainingTime = 2520
+        c4.nav = NavSnapshot(maneuver: .right, text: "Skręć w prawo w ulicę Długą", toNextM: 420, then: nil, remainingM: 38_400, remainingTime: 2520)
         c4.mapImage = nv.mapImage
         c4.infoChips = [DashChip(text: "☔ ulewa za 8.4 km · 7 min", tone: .rain)]
         scenes.append(("chips_nav", c4))

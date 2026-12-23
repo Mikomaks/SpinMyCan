@@ -2,6 +2,7 @@
 // Główny ekran — BT handshake → WiFi → TCP → dane z motocykla
 
 import SwiftUI
+import UniformTypeIdentifiers
 import Combine
 import UIKit
 
@@ -32,6 +33,8 @@ struct ContentView: View {
     /// Do którego miejsca przewinąć ustawienia po otwarciu (np. po tapnięciu pigułki CAN).
     @State var settingsAnchor: String? = nil
     @State var navSearchText     = ""
+    @State var routePlanner: RoutePlanner? = nil
+    @State var showGPXImport = false
     @StateObject var videoProvider = VideoFrameProvider()
     @ObservedObject var storage  = SessionStorage.shared
 
@@ -259,6 +262,13 @@ struct ContentView: View {
                     }
                 }
             }
+            .sheet(item: $routePlanner) { p in
+                RoutePlannerView(planner: p, near: motion.lastLocationCoord) { startPlanned($0) }
+            }
+            .fileImporter(isPresented: $showGPXImport, allowedContentTypes: [UTType(importedAs: "com.topografix.gpx"), .xml]) { result in
+                if case .success(let url) = result { openGPX(url) }
+            }
+            .onOpenURL { if $0.isFileURL { openGPX($0) } }
             .fullScreenCover(isPresented: $showSegments) {
                 SegmentsView(manager: segments) { if !motion.isActive { motion.start() } }
             }

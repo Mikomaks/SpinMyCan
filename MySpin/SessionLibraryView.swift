@@ -324,6 +324,15 @@ struct SessionPlayerView: View {
                         // ── Eksport / Share ──
                         HStack(spacing: 10) {
                             Button {
+                                SessionShareHelper.exportGPX(s)
+                            } label: {
+                                Label("GPX", systemImage: "point.topleft.down.to.point.bottomright.curvepath")
+                                    .frame(maxWidth: .infinity).padding(.vertical, 8)
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(.green)
+
+                            Button {
                                 SessionShareHelper.exportCSV(s)
                             } label: {
                                 Label("CSV", systemImage: "doc.text")
@@ -965,17 +974,18 @@ struct TimelineChartView: View {
 
 enum SessionShareHelper {
 
-    /// CSV: zapisuje do tmp + wywołuje share sheet.
-    static func exportCSV(_ s: SessionSummary) {
-        let csv = s.csvString()
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("myspin_\(Int(s.startTime.timeIntervalSince1970)).csv")
-        do {
-            try csv.write(to: url, atomically: true, encoding: .utf8)
-        } catch {
-            print("[CSV export] write error: \(error)")
-            return
-        }
+    static func exportCSV(_ s: SessionSummary) { export(s.csvString(), ext: "csv", of: s) }
+
+    /// GPX opens in other map apps (and in ours: "Wczytaj GPX").
+    static func exportGPX(_ s: SessionSummary) {
+        let name = "SpinMyCan " + s.startTime.formatted(date: .numeric, time: .shortened)
+        export(GPXFile.export(s, name: name), ext: "gpx", of: s)
+    }
+
+    private static func export(_ text: String, ext: String, of s: SessionSummary) {
+        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd_HH-mm"
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("SpinMyCan_\(f.string(from: s.startTime)).\(ext)")
+        guard (try? text.write(to: url, atomically: true, encoding: .utf8)) != nil else { return }
         present(items: [url])
     }
 

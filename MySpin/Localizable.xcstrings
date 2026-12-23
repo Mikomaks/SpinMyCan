@@ -89,6 +89,17 @@
         }
       }
     },
+    "%.1f km": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.1f km"
+          }
+        }
+      }
+    },
     "%.1f° %@ · różnica %.1f°": {
       "extractionState": "manual",
       "localizations": {
@@ -173,6 +184,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld days"
+          }
+        }
+      }
+    },
+    "%lld km": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km"
+          }
+        }
+      }
+    },
+    "%lld m": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld m"
           }
         }
       }
@@ -672,6 +705,17 @@
         }
       }
     },
+    "Brak zasięgu — próbuję dalej": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No signal — still trying"
+          }
+        }
+      }
+    },
     "Brak załadowanej sesji": {
       "extractionState": "manual",
       "localizations": {
@@ -958,6 +1002,17 @@
         }
       }
     },
+    "Czekam na GPS…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for GPS…"
+          }
+        }
+      }
+    },
     "Czekam na WiFi od motocykla...": {
       "extractionState": "manual",
       "localizations": {
@@ -1112,6 +1167,17 @@
         }
       }
     },
+    "Dodaj przystanek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a stop"
+          }
+        }
+      }
+    },
     "Dodano „%@” (%@)": {
       "extractionState": "manual",
       "localizations": {
@@ -1145,6 +1211,17 @@
         }
       }
     },
+    "Dojeżdżasz do celu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are arriving"
+          }
+        }
+      }
+    },
     "Dokąd jedziemy?": {
       "extractionState": "manual",
       "localizations": {
@@ -1152,6 +1229,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Where to?"
+          }
+        }
+      }
+    },
+    "Dotknij mapy, żeby dodać punkt. Przeciągnij, żeby zmienić kolejność.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the map to add a point. Drag to change the order."
           }
         }
       }
@@ -1420,6 +1508,17 @@
         }
       }
     },
+    "Jedź": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ride"
+          }
+        }
+      }
+    },
     "Jedź prosto": {
       "extractionState": "manual",
       "localizations": {
@@ -1651,17 +1750,6 @@
         }
       }
     },
-    "Kontynuuj prosto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continue straight"
-          }
-        }
-      }
-    },
     "LEWO": {
       "extractionState": "manual",
       "localizations": {
@@ -1680,6 +1768,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lean angle"
+          }
+        }
+      }
+    },
+    "Lekko w lewo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slight left"
+          }
+        }
+      }
+    },
+    "Lekko w prawo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slight right"
           }
         }
       }
@@ -1746,6 +1856,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Link has no coordinates — use Share → SpinMyCan Navigate"
+          }
+        }
+      }
+    },
+    "Link z Map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maps link"
           }
         }
       }
@@ -1871,13 +1992,13 @@
         }
       }
     },
-    "Mapa działa przez LTE (kafelki + trasa). Głos zapowiada manewry przez słuchawki/interkom.": {
+    "Mapa i trasa idą przez LTE. Głos zapowiada manewry przez słuchawki lub interkom.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The map works over LTE (tiles + route). Voice announces maneuvers through headphones/intercom."
+            "value": "Map and route use mobile data. Turns are announced through your headphones or intercom."
           }
         }
       }
@@ -1900,6 +2021,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Max, average, G-force"
+          }
+        }
+      }
+    },
+    "Meta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish"
           }
         }
       }
@@ -2047,6 +2179,28 @@
         }
       }
     },
+    "Na rondzie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At the roundabout"
+          }
+        }
+      }
+    },
+    "Na rondzie zjazd %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At the roundabout, exit %lld"
+          }
+        }
+      }
+    },
     "Na wyświetlaczu motocykla · %lld klatek": {
       "extractionState": "manual",
       "localizations": {
@@ -2135,6 +2289,17 @@
         }
       }
     },
+    "Najpierw: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First: %@"
+          }
+        }
+      }
+    },
     "Następny film": {
       "extractionState": "manual",
       "localizations": {
@@ -2164,6 +2329,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Navigation + dash 🧭"
+          }
+        }
+      }
+    },
+    "Nawigacja prowadzi dokładnie po śladzie. Gdy z niego zjedziesz, pokaże drogę powrotną.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation follows the track exactly. If you leave it, it shows the way back."
           }
         }
       }
@@ -2432,6 +2608,17 @@
         }
       }
     },
+    "OSTATNIE CELE": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RECENT PLACES"
+          }
+        }
+      }
+    },
     "Obraz leci": {
       "extractionState": "manual",
       "localizations": {
@@ -2553,6 +2740,17 @@
         }
       }
     },
+    "Odwróć kierunek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reverse direction"
+          }
+        }
+      }
+    },
     "Odzyskaj i zapisz": {
       "extractionState": "manual",
       "localizations": {
@@ -2582,6 +2780,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disconnect folder?"
+          }
+        }
+      }
+    },
+    "Omijaj autostrady i ekspresówki": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avoid motorways"
+          }
+        }
+      }
+    },
+    "Omijaj drogi płatne": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avoid toll roads"
+          }
+        }
+      }
+    },
+    "Ostro w lewo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharp left"
+          }
+        }
+      }
+    },
+    "Ostro w prawo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharp right"
           }
         }
       }
@@ -2960,6 +3202,17 @@
         }
       }
     },
+    "Pomiń przystanek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip this stop"
+          }
+        }
+      }
+    },
     "Poprzednia trasa została przerwana (awaria albo zamknięcie apki). Zapisać ją do biblioteki?": {
       "extractionState": "manual",
       "localizations": {
@@ -3224,6 +3477,28 @@
         }
       }
     },
+    "Przeliczam trasę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalculating"
+          }
+        }
+      }
+    },
+    "Przeliczam trasę…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalculating…"
+          }
+        }
+      }
+    },
     "Przelicznik potwierdzony GPS-em (%.2f%% względem założenia). Reaguje od razu, działa w tunelu.": {
       "extractionState": "manual",
       "localizations": {
@@ -3301,6 +3576,28 @@
         }
       }
     },
+    "Przystanek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "Przystanek: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop: %@"
+          }
+        }
+      }
+    },
     "Przytrzymaj, aby usunąć trasę": {
       "extractionState": "manual",
       "localizations": {
@@ -3330,6 +3627,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speed from the front wheel"
+          }
+        }
+      }
+    },
+    "Punkt %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point %lld"
+          }
+        }
+      }
+    },
+    "Punkt na mapie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point on the map"
           }
         }
       }
@@ -3770,6 +4089,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear codes"
+          }
+        }
+      }
+    },
+    "Skręć w lewo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn left"
+          }
+        }
+      }
+    },
+    "Skręć w prawo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn right"
           }
         }
       }
@@ -4258,6 +4599,17 @@
         }
       }
     },
+    "To nie jest plik GPX z trasą.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is not a GPX file with a route."
+          }
+        }
+      }
+    },
     "To urządzenie nie obsługuje Bluetooth LE": {
       "extractionState": "manual",
       "localizations": {
@@ -4364,6 +4716,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keep the app in the foreground until conversion finishes."
+          }
+        }
+      }
+    },
+    "Trzymaj się lewej": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep left"
+          }
+        }
+      }
+    },
+    "Trzymaj się prawej": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep right"
           }
         }
       }
@@ -4577,6 +4951,17 @@
         }
       }
     },
+    "Usuń z listy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from list"
+          }
+        }
+      }
+    },
     "Utwór trasy (grał najdłużej)": {
       "extractionState": "manual",
       "localizations": {
@@ -4643,6 +5028,17 @@
         }
       }
     },
+    "Wczytaj GPX": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open GPX"
+          }
+        }
+      }
+    },
     "WiFi motocykla": {
       "extractionState": "manual",
       "localizations": {
@@ -4705,17 +5101,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video 🎬"
-          }
-        }
-      }
-    },
-    "Wklej link z Apple Maps": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste Apple Maps link"
           }
         }
       }
@@ -5006,6 +5391,17 @@
         }
       }
     },
+    "Wyszukaj miejsce albo dotknij mapy, żeby dodać punkt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for a place or tap the map to add a point."
+          }
+        }
+      }
+    },
     "Wyzeruj przechył": {
       "extractionState": "manual",
       "localizations": {
@@ -5171,6 +5567,17 @@
         }
       }
     },
+    "Za %@: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@: %@"
+          }
+        }
+      }
+    },
     "Za krótki odcinek — potrzeba co najmniej %lld m jazdy": {
       "extractionState": "manual",
       "localizations": {
@@ -5189,6 +5596,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accept the pairing request on the phone…"
+          }
+        }
+      }
+    },
+    "Zacznij od najbliższego miejsca": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from the closest place"
           }
         }
       }
@@ -5336,6 +5754,17 @@
         }
       }
     },
+    "Zaplanuj trasę": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan a route"
+          }
+        }
+      }
+    },
     "Zapomnij płytkę": {
       "extractionState": "manual",
       "localizations": {
@@ -5409,6 +5838,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop and go — the run starts automatically. Phone GPS + accelerometer, no dependence on the motorcycle."
+          }
+        }
+      }
+    },
+    "Zawróć": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a U-turn"
           }
         }
       }
@@ -5721,6 +6161,17 @@
         }
       }
     },
+    "cel: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "destination: %@"
+          }
+        }
+      }
+    },
     "deszcz": {
       "extractionState": "manual",
       "localizations": {
@@ -5809,6 +6260,17 @@
         }
       }
     },
+    "na miejscu ok. %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "arriving about %@"
+          }
+        }
+      }
+    },
     "nie da się odczytać filmu (%@)": {
       "extractionState": "manual",
       "localizations": {
@@ -5893,6 +6355,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "signed %@"
+          }
+        }
+      }
+    },
+    "potem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "then"
           }
         }
       }
