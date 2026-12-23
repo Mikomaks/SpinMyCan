@@ -775,6 +775,8 @@ final class BikeLinkManager: NSObject, ObservableObject {
     private var diagCollector: StoredCodeCollector? // non-nil = listening for frame 0x441
     private var diagListenDone: ((StoredCodes?) -> Void)?
     private var diagListenID = 0
+    private var passive = StoredCodeCollector()     // the same list, overheard while frames are being recorded
+    private var passiveList: StoredCodes?           // pod `lock`
     private var sender: FirmwareSender?
     private var otaTimer: DispatchSourceTimer?
     private var otaWaitingRestart = false       // płytka przyjęła program, czekamy na powrót
@@ -1307,6 +1309,10 @@ final class BikeLinkManager: NSObject, ObservableObject {
     private func handleRaw(_ d: Data) {
         guard let p = CanRawPacket.parse(d) else { return }
         if diagCollector != nil { diagIngest(p) }
+        for r in p.records where r.id == StoredCodeCollector.frameID && r.count > 0 {
+            passive.ingest(r.data)
+            if let list = passive.result { lock.lock(); passiveList = list; lock.unlock() }
+        }
         bus.ingest(p, at: CACurrentMediaTime())
         publishBus()
         if hackerActive { feedHacker(p) }
@@ -1678,6 +1684,9 @@ extension BikeLinkManager: CBCentralManagerDelegate, CBPeripheralDelegate {
             DispatchQueue.main.async { self.diagState = .idle }
         }
     }
+
+    /// Stored codes overheard on the bus without asking (only while raw frames flow); any thread.
+    func passiveCodes() -> StoredCodes? { lock.lock(); defer { lock.unlock() }; return passiveList }
 
     private func diagBegin(_ step: DiagStep) -> Bool {
         guard !diagRunning else { return false }

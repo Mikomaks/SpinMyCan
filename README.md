@@ -44,7 +44,7 @@ temperatures, suspension, odometer and the exact lean angle from the bike's own 
 
 ## ✨ Features
 
-- **10 dashboard screens** switched with the handlebar joystick (you set the order in the app)
+- **11 dashboard screens** switched with the handlebar joystick (you set the order in the app)
 - **Lean angle** live with left / right records, g-force, heading, altitude, weather
 - **Navigation** on Apple Maps data: turn arrows, stops on the way, automatic rerouting, avoiding
   motorways and tolls; send a destination from Maps with "Share"
@@ -61,6 +61,9 @@ temperatures, suspension, odometer and the exact lean angle from the bike's own 
 - **Phone notifications** on the dash (experimental, needs the board): calls and messages in a
   glass banner, OK opens the text ([how it works](docs/NOTIFICATIONS.md))
 - **Quick menu**: press OK twice — theme, font, mute and more without touching the phone
+- **Your own dash** from tiles on a grid, and five colour themes
+- **Warnings** on the dash: hot engine, ice, a new fault code, low tyre pressure, phone battery;
+  experimental fall detection and Bluetooth tyre sensors ([details](docs/DASHBOARD.md))
 - **Trouble codes**: read the stored codes and clear them (FI light) — the app checks the
   result itself ([how it works](docs/DIAGNOSTICS.md))
 - **Game**: snake 🐍 with a high score (when parked, please)
@@ -77,6 +80,8 @@ temperatures, suspension, odometer and the exact lean angle from the bike's own 
 | <img src="docs/media/still_classic_can_light.png" width="420"><br>**Light theme** for full sun | <img src="docs/media/still_perf.png" width="420"><br>**Performance** 0–100, ¼ mile |
 | <img src="docs/media/still_snake.png" width="420"><br>**Snake** | <img src="docs/media/still_quick_menu.png" width="420"><br>**Quick menu** (OK twice) |
 | <img src="docs/media/still_notification.png" width="420"><br>**Notification** | <img src="docs/media/still_notification_open.png" width="420"><br>**Notification opened** with OK |
+| <img src="docs/media/still_custom.png" width="420"><br>**My dash** — put together by you | <img src="docs/media/still_themes.png" width="420"><br>**Colour themes** |
+| <img src="docs/media/still_ghost.png" width="420"><br>**Ghost** of your best run on a segment | |
 
 ### 🟩 CAN Terminal
 

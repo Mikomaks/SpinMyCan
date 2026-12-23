@@ -108,6 +108,12 @@ extension FrameRenderer {
         case 2:  return ("phone.arrow.down.left", UIColor(red: 1.00, green: 0.27, blue: 0.23, alpha: 1))
         case 4:  return ("message.fill", UIColor(red: 0.04, green: 0.52, blue: 1.00, alpha: 1))
         case 6:  return ("envelope.fill", UIColor(red: 0.35, green: 0.34, blue: 0.84, alpha: 1))
+        case 200: return ("thermometer.high", UIColor(red: 1.00, green: 0.23, blue: 0.19, alpha: 1))
+        case 201: return ("snowflake", UIColor(red: 0.20, green: 0.68, blue: 0.95, alpha: 1))
+        case 202: return ("exclamationmark.triangle.fill", UIColor(red: 1.00, green: 0.62, blue: 0.04, alpha: 1))
+        case 203: return ("exclamationmark.tirepressure", UIColor(red: 1.00, green: 0.62, blue: 0.04, alpha: 1))
+        case 204: return ("battery.25percent", UIColor(red: 1.00, green: 0.62, blue: 0.04, alpha: 1))
+        case 205: return ("figure.fall", UIColor(red: 1.00, green: 0.23, blue: 0.19, alpha: 1))
         case 5:  return ("calendar", UIColor(red: 1.00, green: 0.58, blue: 0.00, alpha: 1))
         default: return ("bell.fill", UIColor(red: 1.00, green: 0.62, blue: 0.04, alpha: 1))
         }
@@ -149,7 +155,7 @@ extension FrameRenderer {
         if n.isCall {
             // Incoming call: what the two keys do, in the colours of the phone's own buttons.
             let keys: [(String, UIColor, Bool)] = [
-                (String(localized: "OK odbierz"), UIColor(red: 0.20, green: 0.78, blue: 0.35, alpha: 1), n.canAccept),
+                (n.category == DashNotification.fallCategory ? String(localized: "OK nic mi nie jest") : String(localized: "OK odbierz"), UIColor(red: 0.20, green: 0.78, blue: 0.35, alpha: 1), n.canAccept),
                 (String(localized: "◀ odrzuć"), UIColor(red: 1.00, green: 0.27, blue: 0.23, alpha: 1), n.canDecline),
             ]
             for (label, color, shown) in keys where shown {
@@ -218,7 +224,7 @@ extension FrameRenderer {
         let cur = items[i]
         let cw = min(360, max(190, textWidth(title(cur), size: big, bold: true) + 44))
         let capsule = CGRect(x: rect.midX - cw / 2, y: rect.minY + 6, width: cw, height: h - 12)
-        RED.setFill()
+        (theme == .mono ? UIColor(white: 0.35, alpha: 1) : ACCENT).setFill()
         UIBezierPath(roundedRect: capsule, cornerRadius: capsule.height / 2).fill()
         line(title(cur), in: capsule.insetBy(dx: 14, dy: 0), size: big, color: .white, bold: true, align: .center)
 

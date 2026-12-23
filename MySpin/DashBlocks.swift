@@ -89,7 +89,7 @@ extension FrameRenderer {
 
     func paintSlots(_ slots: [DashSlot]) {
         for s in slots { draw(s.block, in: s.rect) }
-        RED_LINE.setFill()
+        ACCENT_LINE.setFill()
         for s in slots {
             if s.separators.contains(.left) {
                 UIRectFill(CGRect(x: s.rect.minX, y: s.rect.minY, width: 1, height: s.rect.height))
@@ -112,11 +112,39 @@ extension FrameRenderer {
         }
     }
 
+    // MARK: — Ghost (segments)
+
+    /// On a segment: the time difference in large digits, and a track with me and the best run on it.
+    func drawGhostBand(_ g: GhostSnapshot, in r: CGRect) {
+        let ahead = g.delta <= 0, col = ahead ? GREEN : RED
+        BG.withAlphaComponent(0.93).setFill()
+        let box = UIBezierPath(roundedRect: r, cornerRadius: 12); box.fill()
+        col.withAlphaComponent(0.8).setStroke(); box.lineWidth = 1.5; box.stroke()
+
+        let delta = String(format: "%@%.1f", ahead ? "−" : "+", abs(g.delta))
+        let dw = (delta as NSString).size(withAttributes: [.font: mono(32, bold: true)]).width
+        writeR(delta, x: r.maxX - 12, y: r.midY, size: 32, color: col, bold: true)
+
+        let x0 = r.minX + 16, x1 = r.maxX - max(104, dw + 32), y = r.maxY - 16
+        writeClipped(g.name, x: x0 - 4, y: r.minY + 14, width: x1 - x0 - 62, size: 13, color: GRAY, bold: true)
+        writeR(SegmentManager.fmt(max(0, g.predicted)), x: x1 + 4, y: r.minY + 14, size: 13, color: WHITE, bold: true)
+        TRACK.withAlphaComponent(0.5).setFill()
+        UIBezierPath(roundedRect: CGRect(x: x0, y: y - 2.5, width: x1 - x0, height: 5), cornerRadius: 2.5).fill()
+        let me = x0 + (x1 - x0) * CGFloat(g.progress), gh = x0 + (x1 - x0) * CGFloat(g.ghost)
+        col.setFill()
+        UIBezierPath(roundedRect: CGRect(x: min(me, gh), y: y - 2.5, width: max(2, abs(me - gh)), height: 5), cornerRadius: 2.5).fill()
+        // The ghost hollow, me solid.
+        let dot = UIBezierPath(ovalIn: CGRect(x: gh - 6, y: y - 6, width: 12, height: 12))
+        BG.setFill(); dot.fill(); GRAY.setStroke(); dot.lineWidth = 2; dot.stroke()
+        WHITE.setFill(); UIBezierPath(ovalIn: CGRect(x: me - 7, y: y - 7, width: 14, height: 14)).fill()
+    }
+
     // MARK: — Pasek informacyjny (pigułki)
 
     /// Rząd pigułek wyśrodkowany w `r`. Gdy się nie mieszczą, odpadają te z końca
     /// listy — kolejność w `infoChips` jest więc kolejnością ważności.
     func drawInfoStripBlock(in r: CGRect) {
+        if let ghost { drawGhostBand(ghost, in: CGRect(x: r.minX + 10, y: r.minY - 1, width: r.width - 20, height: 52)); return }
         guard !infoChips.isEmpty else { return }
         let size: CGFloat = 13, padX: CGFloat = 10, gap: CGFloat = 8
         let font = mono(size, bold: true)
@@ -192,7 +220,7 @@ extension FrameRenderer {
     func drawHeaderBlock(in r: CGRect) {
         BG_HDR.setFill()
         UIRectFill(r)
-        RED.withAlphaComponent(0.55).setFill()
+        ACCENT.withAlphaComponent(0.55).setFill()
         UIRectFill(CGRect(x: r.minX, y: r.maxY - 1, width: r.width, height: 1))
 
         let cy = r.midY
@@ -351,7 +379,7 @@ extension FrameRenderer {
         let tw = (text as NSString).size(withAttributes: [.font: mono(size, bold: true)]).width
         let arrowW: CGFloat = 20
         let startX = cx - (arrowW + tw) / 2
-        drawCompassArrow(x: startX + 10, y: cy, headingDeg: headingDeg, size: 9, color: RED)
+        drawCompassArrow(x: startX + 10, y: cy, headingDeg: headingDeg, size: 9, color: ACCENT)
         write(text, x: startX + arrowW, y: cy, size: size, color: WHITE, bold: true)
     }
 
@@ -383,7 +411,7 @@ extension FrameRenderer {
 
         writeCtr("LEAN", x: cx, y: py + 13, size: 18, color: DIMMER, bold: true)
 
-        RED_LINE.setStroke()
+        ACCENT_LINE.setStroke()
         let sep = UIBezierPath()
         sep.move(to: CGPoint(x: px + 18, y: py + 24))
         sep.addLine(to: CGPoint(x: px + pw - 18, y: py + 24))
@@ -502,7 +530,7 @@ extension FrameRenderer {
         // ── Kotwice pionowe (stabilne, niezależne od liczby cyfr) ──
         // Panel: py..py+ph (32..290).  Dolny separator pod cyfrą + 38px na MAX/G-FORCE.
         let sepY        = py + ph - 52              // separator pod blokiem prędkości
-        let digitY      = py + (ph - 52) / 2 - 8    // środek cyfry — w środku obszaru NAD separatorem
+        let digitY      = py + (ph - 52) / 2 - 8 + (ghost == nil ? 0 : 22)    // środek cyfry NAD separatorem; pasek ducha zabiera miejsce u góry
         let kmhY        = sepY - 18                 // "km/h" — fixed 18px nad separatorem (nie zależy od fsize)
         let bottomLblY  = py + ph - 40
         let bottomValY  = py + ph - 23
@@ -511,8 +539,8 @@ extension FrameRenderer {
         if let ctx = UIGraphicsGetCurrentContext() {
             let gc = CGPoint(x: cx, y: digitY)
             let cs = CGColorSpaceCreateDeviceRGB()
-            let colors = [RED_GLOW.cgColor,
-                          RED_GLOW.withAlphaComponent(0).cgColor] as CFArray
+            let colors = [ACCENT_GLOW.cgColor,
+                          ACCENT_GLOW.withAlphaComponent(0).cgColor] as CFArray
             if let grad = CGGradient(colorsSpace: cs, colors: colors, locations: [0, 1.0]) {
                 ctx.saveGState()
                 ctx.clip(to: CGRect(x: px, y: py, width: pw, height: ph))
@@ -527,12 +555,12 @@ extension FrameRenderer {
         // Cyfra prędkości — biel w dark, deep RED w light (zamiast czarnej)
         let spd    = max(0, speedKmh)
         let digits = Int(spd) >= 100 ? 3 : (Int(spd) >= 10 ? 2 : 1)
-        let fsize: CGFloat = digits >= 3 ? 118 : 148
+        let fsize: CGFloat = (digits >= 3 ? 118 : 148) * (ghost == nil ? 1 : 0.78)
 
         writeGlow("\(Int(spd))",
                   x: cx, y: digitY,
                   size: fsize, color: SPEED_DIGIT,
-                  glow: RED.withAlphaComponent(isDarkMode ? 0.55 : 0.45))
+                  glow: ACCENT.withAlphaComponent(theme == .mono ? 0 : (isDarkMode ? 0.55 : 0.45)))
 
         writeCtr("km/h", x: cx, y: kmhY, size: 18, color: GRAY)
 
@@ -547,7 +575,7 @@ extension FrameRenderer {
         let wmX    = cx - wmSz.width / 2
         let wmY    = sepY - wmSz.height / 2
 
-        RED_LINE.setStroke()
+        ACCENT_LINE.setStroke()
         // lewa część separatora
         let slL = UIBezierPath()
         slL.move(to: CGPoint(x: px + 22, y: sepY))
@@ -571,7 +599,7 @@ extension FrameRenderer {
         writeCtr("MAX",                         x: qX, y: bottomLblY, size: 9,  color: DIMMER, bold: true)
         // MAX value: w light mode lekki red akcent (spójność z cyfrą), w dark szary
         writeCtr("\(Int(maxSpeedKmh)) km/h",    x: qX, y: bottomValY, size: 18,
-                 color: isDarkMode ? GRAY : RED_DIM, bold: true)
+                 color: isDarkMode ? GRAY : ACCENT, bold: true)
 
         let g2X  = px + pw * (odo != nil ? 5.0 / 6 : 2.0 / 3)
         let gCol = gForce > 1.0 ? ORANGE : (gForce > 0.5 ? WHITE : DIM)
@@ -686,7 +714,7 @@ extension FrameRenderer {
             writeCtr("♪", x: cx, y: artY + artSize / 2, size: 44, color: DIM)
         }
         // Obramowanie
-        RED_LINE.setStroke()
+        ACCENT_LINE.setStroke()
         artPath.lineWidth = 1.0
         artPath.stroke()
 
@@ -731,11 +759,11 @@ extension FrameRenderer {
             let progress = CGFloat(min(max(npElapsed / npDuration, 0), 1))
             let fillW = barW * progress
             if fillW > 1 {
-                RED.setFill()
+                ACCENT.setFill()
                 UIBezierPath(roundedRect: CGRect(x: barX, y: barY, width: fillW, height: barH),
                              cornerRadius: 2.5).fill()
                 // Kursor
-                RED.withAlphaComponent(0.9).setFill()
+                ACCENT.withAlphaComponent(0.9).setFill()
                 let knobX = barX + fillW - 3
                 UIBezierPath(ovalIn: CGRect(x: knobX, y: barY - 1.5, width: 7, height: 8)).fill()
             }

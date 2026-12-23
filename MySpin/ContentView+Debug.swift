@@ -36,6 +36,9 @@ extension ContentView {
                              NavStop(name: "Szczawnica", coord: .init(latitude: 49.4237, longitude: 20.4869))])
             }
         }
+        if ProcessInfo.processInfo.environment["DASH_SHOT"] != nil { FrameRenderer.debugWriteDashShots() }
+        if ProcessInfo.processInfo.environment["EDITOR_UI"] != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { showLayoutEditor = true } }
+        if ProcessInfo.processInfo.environment["FALL_UI"] != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { fallAlarm.begin() } }
         if ProcessInfo.processInfo.environment["NAV_SHOT"] != nil {
             FrameRenderer.debugWriteNavShots()
         }

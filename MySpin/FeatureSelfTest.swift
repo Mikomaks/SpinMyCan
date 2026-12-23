@@ -10,6 +10,7 @@
 
 #if DEBUG
 import Foundation
+import AVFoundation
 import CoreLocation
 import Combine
 import SwiftUI
@@ -46,6 +47,9 @@ enum FeatureSelfTest {
         testRouteGuide()
         testRideDigests(tmp: dir)
         testCornersAndCompare()
+        testDashExtras()
+        testFall()
+        testTyres()
         testGPX()
 
         lines.append("")
@@ -267,6 +271,137 @@ enum FeatureSelfTest {
     // MARK: — Mostek CAN: pakiety w formacie firmware + plik logu
 
     /// Dekodowanie kodów błędów (te same bajty co w logu z 2026-10-25, ramka 0x441).
+    // MARK: — Dash: layout, ghost, warnings
+
+    private static func testDashExtras() {
+        lines.append("── DESKA: UKŁAD, DUCH, OSTRZEŻENIA ──")
+        // Own layout
+        var l = CustomLayout.standard
+        check("układ: początkowy bez nakładania", l.tiles.allSatisfy { l.fits($0) } && Set(l.tiles.flatMap { Array($0.cells) }).count == l.tiles.reduce(0) { $0 + $1.cells.count })
+        check("układ: każdy kafelek mieści się w każdym swoim rozmiarze", DashTile.Kind.allCases.allSatisfy { k in k.sizes.allSatisfy { CustomLayout.inside(DashTile(k, 0, 0, $0)) } })
+        check("układ: pełny ekran — brak miejsca", l.place(for: .clock) == nil)
+        let gear = l.tiles.first { $0.kind == .gear }!, cool = l.tiles.first { $0.kind == .coolant }!, lean = l.tiles.first { $0.kind == .lean }!, music = l.tiles.first { $0.kind == .music }!
+        check("układ: dwa małe zamieniają się miejscami", l.move(gear.id, toX: 2, y: 2) && l.tiles.first { $0.id == gear.id }?.x == 2 && l.tiles.first { $0.id == cool.id }?.x == 1)
+        check("układ: dwa wysokie też", l.move(lean.id, toX: 3, y: 0) && l.tiles.first { $0.id == music.id }?.x == 0)
+        let before = l
+        check("układ: na kafelek większy od siebie się nie wciśnie", !l.move(gear.id, toX: 1, y: 0) && l == before)
+        l.tiles.removeAll { $0.kind == .gear || $0.kind == .coolant }
+        check("układ: wolne miejsce znalezione", l.place(for: .clock).map { $0.y == 2 && (1...2).contains($0.x) } == true)
+        let speed = l.tiles.first { $0.kind == .speed }!
+        check("układ: powiększenie w wolne miejsce", l.resize(speed.id, to: .init(2, 3)) && l.tiles.allSatisfy { l.fits($0) })
+        check("układ: powiększenie bez miejsca odrzucone", { var c = CustomLayout.standard; return !c.resize(c.tiles[1].id, to: .init(2, 3)) }())
+        let d = UserDefaults(suiteName: "layouttest")!; d.removePersistentDomain(forName: "layouttest")
+        check("układ: bez zapisu — początkowy", CustomLayout.load(d).tiles.map(\.kind) == CustomLayout.standard.tiles.map(\.kind))
+        l.save(d); check("układ: zapis i odczyt", CustomLayout.load(d) == l); d.removePersistentDomain(forName: "layouttest")
+        let full = CustomLayout.standard.rect(DashTile(.speed, 2, 1), in: CGSize(width: 864, height: 320))
+        check("układ: prostokąt kafelka", full == CGRect(x: 432, y: 128, width: 432, height: 192))
+
+        // Themes: readable text on the background in every one
+        func lum(_ c: UIColor) -> Double {
+            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0; c.getRed(&r, green: &g, blue: &b, alpha: nil)
+            func f(_ v: CGFloat) -> Double { v <= 0.03928 ? Double(v) / 12.92 : pow((Double(v) + 0.055) / 1.055, 2.4) }
+            return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+        }
+        var worst = 99.0, worstName = ""
+        for t in DashTheme.allCases { for dark in [true, false] {
+            let r = FrameRenderer(width: 10, height: 10); r.theme = t; r.isDarkMode = dark; r.refreshTheme()
+            for (name, c) in [("tekst", r.WHITE), ("szary", r.GRAY), ("cyfra", r.SPEED_DIGIT)] {
+                let a = lum(c), b = lum(r.BG_DARK), k = (max(a, b) + 0.05) / (min(a, b) + 0.05)
+                if k < worst { worst = k; worstName = "\(t) \(dark) \(name)" }
+            }
+        } }
+        check("motywy: kontrast tekstu co najmniej 4,5", worst >= 4.5, String(format: "%.1f %@", worst, worstName))
+
+        // Ghost
+        let pts = (0...10).map { SegPoint(lat: 50, lon: 20, d: Double($0) * 100, t: Double($0) * 5, kmh: 72, lean: 0) }
+        check("duch: miejsce po czasie", SegmentManager.distance(in: pts, at: 12.5) == 250 && SegmentManager.distance(in: pts, at: 0) == 0 && SegmentManager.distance(in: pts, at: 99) == 1000)
+        let m = SegmentManager(storeURL: FileManager.default.temporaryDirectory.appendingPathComponent("ghosttest.json"))
+        for x in m.segments { m.delete(x.id) }
+        var t = Date(timeIntervalSince1970: 1_760_000_000)
+        m.startRecording()
+        t = ride(m, from: 20, to: 2000, speed: 20, start: t); _ = m.finishRecording(name: "Duch")
+        check("duch: poza odcinkiem brak", m.ghostSnapshot() == nil)
+        t = ride(m, from: -100, to: 2100, speed: 20, start: t.addingTimeInterval(3600))             // the first full run
+        t = ride(m, from: -100, to: 1000, speed: 16, start: t.addingTimeInterval(3600))             // slower: the ghost runs away
+        if let g = m.ghostSnapshot() {
+            check("duch: wolniej = za duchem", g.delta > 8 && g.ghost > g.progress && g.gapM > 150 && abs(g.predicted - g.best - g.delta) < 0.01, "\(g)")
+        } else { check("duch: jest na odcinku", false) }
+
+        // Warnings
+        var a = DashAlerts()
+        func kinds(_ n: [DashNotification]) -> [UInt8] { n.map(\.category) }
+        check("ostrzeżenia: normalna jazda — cisza", a.update(.init(coolantC: 106, airC: 18, speedKmh: 60)).isEmpty)
+        check("ostrzeżenia: gorący silnik raz", kinds(a.update(.init(coolantC: 116))) == [200] && a.update(.init(coolantC: 118)).isEmpty && a.update(.init(coolantC: 112)).isEmpty && a.update(.init(coolantC: 116)).isEmpty)
+        check("ostrzeżenia: po ostygnięciu znowu", a.update(.init(coolantC: 100)).isEmpty && kinds(a.update(.init(coolantC: 116))) == [200])
+        a = DashAlerts()
+        check("ostrzeżenia: lód tylko w ruchu", a.update(.init(airC: 2, speedKmh: 0)).isEmpty && kinds(a.update(.init(airC: 2, speedKmh: 40))) == [201] && a.update(.init(airC: 4, speedKmh: 40)).isEmpty)
+        a = DashAlerts()
+        let one = StoredCodes(total: 1, codes: ["U0155"]), two = StoredCodes(total: 2, codes: ["U0155", "P1640"])
+        check("ostrzeżenia: stare kody to nie nowość", a.update(.init(codes: one)).isEmpty)
+        let fresh = a.update(.init(codes: two))
+        check("ostrzeżenia: nowy kod zgłoszony raz", kinds(fresh) == [202] && fresh[0].title.contains("P1640") && a.update(.init(codes: two)).isEmpty)
+        check("ostrzeżenia: niepełna lista kodów czeka", a.update(.init(codes: StoredCodes(total: 3, codes: ["U0155"]))).isEmpty && a.update(.init(codes: two)).isEmpty)
+        let low = TyreSnapshot(front: .init(bar: 1.8, tempC: 20, isLow: true, isStale: false), rear: .init(bar: 1.0, tempC: 20, isLow: true, isStale: true))
+        check("ostrzeżenia: opona — tylko świeży odczyt", kinds(a.update(.init(tyres: low))) == [203])
+        check("ostrzeżenia: bateria, nie podczas ładowania", a.update(.init(phoneBattery: 0.1, phoneCharging: true)).isEmpty && kinds(a.update(.init(phoneBattery: 0.14))) == [204])
+
+        // Warnings on the dash: shown when muted, and nothing covers the fall alarm
+        let o = DashOverlay(); o.isMuted = { true }
+        o.post(DashNotification(uid: 1, category: 4, title: "Kasia"), at: 0)
+        check("deska: wyciszenie nie dotyczy ostrzeżeń", o.snapshot(at: 0.5).banner == nil && { o.post(fresh[0], at: 1, force: true); return o.snapshot(at: 1.5).banner?.notification.category == 202 }())
+        let f = DashOverlay(); f.isMuted = { false }
+        f.post(DashNotification(uid: FallAlarm.bannerID, category: DashNotification.fallCategory, title: "?", canAccept: true), at: 0, force: true)
+        f.post(DashNotification(uid: 5, category: 4, title: "Kasia", message: "Hej"), at: 1)
+        check("deska: wiadomość nie zasłania alarmu, OK = nic mi nie jest", f.snapshot(at: 2).banner?.notification.uid == FallAlarm.bannerID
+              && f.key(DashOverlay.keyOK, itemCount: 5, at: 3) == .call(FallAlarm.bannerID, accept: true))
+    }
+
+    private static func testFall() {
+        /// Feeds (seconds, lean, speed) stretches at 4 Hz; returns when the alarm went off.
+        func run(_ parts: [(Double, Double, Double)]) -> [Double] {
+            var d = FallDetector(), t = 0.0, out: [Double] = []
+            for (sec, lean, v) in parts { for _ in 0..<Int(sec * 4) { if d.feed(lean: lean, speedKmh: v, at: t) { out.append(t) }; t += 0.25 } }
+            return out
+        }
+        check("wywrotka: jazda, potem leży", run([(10, 20, 60), (5, 82, 5)]).count == 1)
+        check("wywrotka: poślizg z prędkością, potem stop", run([(10, 35, 70), (1, 80, 60), (6, 85, 0)]).count == 1)
+        check("wywrotka: najgłębsze zakręty to nie wywrotka", run([(5, 48, 80), (5, -52, 90), (5, 55, 60)]).isEmpty)
+        check("wywrotka: przewrócony na parkingu po dłuższym postoju — cisza", run([(5, 0, 40), (20, 0, 0), (10, 85, 0)]).isEmpty)
+        check("wywrotka: chwilowy błąd czujnika — cisza", run([(10, 10, 50), (1, 90, 10), (10, 5, 50)]).isEmpty)
+        check("wywrotka: jeden alarm na jedno zdarzenie", run([(10, 20, 60), (30, 82, 0)]).count == 1 && run([(10, 20, 60), (5, 82, 0), (10, 5, 50), (5, 82, 0)]).count == 2)
+        var c = FallCountdown(startedAt: 100)
+        check("wywrotka: odliczanie i alarm", c.phase(at: 100) == .counting(30) && c.phase(at: 129.5) == .counting(1) && c.phase(at: 130) == .alarm)
+        for i in 0..<20 { c.feed(speedKmh: 45, lean: 10, at: 105 + Double(i) * 0.25) }
+        check("wywrotka: jazda dalej odwołuje", c.phase(at: 111) == .cancelled)
+        c = FallCountdown(startedAt: 0); c.cancel()
+        check("wywrotka: odwołane ręcznie", c.phase(at: 50) == .cancelled)
+        let wav = FallAlarm.wav(seconds: 0.5) { _ in 1000 }
+        check("wywrotka: dźwięk to poprawny plik", (try? AVAudioPlayer(data: wav)).map { abs($0.duration - 0.5) < 0.02 } == true)
+    }
+
+    private static func testTyres() {
+        func hex(_ s: String) -> Data { Data(hexString: s) }
+        // The example published with the format: 28.131 kPa, 27.9 °C, battery 91%
+        let a = TyreReading.parse(hex("000180EACA108A78E36D0000E60A00005B00"), name: "TPMS1_108A78")
+        check("opony: typ A z opisu formatu", a.map { abs($0.bar - 0.28131) < 1e-6 && abs($0.tempC - 27.9) < 0.01 && $0.battery == 0.91 } == true, "\(String(describing: a))")
+        // 2.5 bar on the gauge = 50.96 psi absolute → 0x01FE; 21 °C; 2.9 V
+        let b = TyreReading.parse(Data([0x20, 29, 21, 0x01, 0xFE, 0, 0]), name: "BR")
+        check("opony: typ B, ciśnienie bez atmosferycznego", b.map { abs($0.bar - 2.5) < 0.02 && $0.tempC == 21 && $0.battery > 0.8 } == true, "\(String(describing: b))")
+        check("opony: obce urządzenia odrzucone", TyreReading.parse(hex("4C000215AABBCC"), name: "iBeacon") == nil && TyreReading.parse(Data(), name: nil) == nil
+              && TyreReading.parse(Data([0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0]), name: "BR") == nil)
+        let d = UserDefaults(suiteName: "tyretest")!; d.removePersistentDomain(forName: "tyretest")
+        let t = TyreSensors(defaults: d), f = UUID(), r = UUID()
+        check("opony: nic nieprzypisane — nic na desce", t.snapshot() == nil)
+        t.heard(f, name: "F", TyreReading(bar: 2.5, tempC: 20, battery: 1)); t.heard(r, name: "R", TyreReading(bar: 2.0, tempC: 20, battery: 1))
+        t.assign(f, to: .front); t.assign(r, to: .rear)
+        check("opony: próg ostrzeżenia", t.snapshot()?.front?.isLow == false && t.snapshot()?.rear?.isLow == true)
+        t.heard(f, name: "F", TyreReading(bar: 2.5, tempC: 20, battery: 1), at: Date().addingTimeInterval(-3600))
+        check("opony: stary odczyt oznaczony", t.snapshot()?.front?.isStale == true)
+        t.assign(f, to: .rear)
+        check("opony: jeden czujnik nie może być na dwóch kołach", t.assigned[.front] == nil && t.assigned[.rear] == f && TyreSensors(defaults: d).assigned == [.rear: f])
+        d.removePersistentDomain(forName: "tyretest")
+    }
+
     // MARK: — Navigation
 
     /// A point `x` metres east and `y` metres north of a place near Kraków.
@@ -552,8 +687,8 @@ enum FeatureSelfTest {
               && o.key(left, itemCount: 5, at: 33) == .consumed && o.snapshot(at: 33.5).banner == nil && o.snapshot(at: 33.5).menu?.index == 1)
 
         func ids(_ c: QuickContext) -> [QuickItem.ID] { QuickMenu.items(c).map(\.id) }
-        check("menu: zwykły ekran", ids(QuickContext()) == [.theme, .font, .ambient, .calibrate])
-        check("menu: wyciszanie tylko przy włączonych powiadomieniach", ids(QuickContext(notifications: true)) == [.theme, .font, .mute, .ambient, .calibrate])
+        check("menu: zwykły ekran", ids(QuickContext()) == [.theme, .palette, .font, .ambient, .calibrate])
+        check("menu: wyciszanie tylko przy włączonych powiadomieniach", ids(QuickContext(notifications: true)) == [.theme, .palette, .font, .mute, .ambient, .calibrate])
         check("menu: wideo, gra i nawigacja mają swoje pozycje na początku", ids(QuickContext(screen: .video)).first == .nextVideo
               && ids(QuickContext(screen: .snake)).first == .exitGame && ids(QuickContext(navigating: true)).first == .endNavigation)
         let items = QuickMenu.items(QuickContext(dark: false, font: .pixel, notifications: true, muted: true))

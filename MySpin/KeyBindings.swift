@@ -65,6 +65,13 @@ extension DashboardScreen {
             .init(id: "disco.screenPrev", label: String(localized: "▲ Poprzedni ekran"), defaultKey: 0x1E),
             .init(id: "disco.screenNext", label: String(localized: "▼ Następny ekran"),  defaultKey: 0x1F),
         ]
+        case .custom: return [
+            .init(id: "custom.prev",       label: String(localized: "⏮ Poprzedni utwór"), defaultKey: 0x20),
+            .init(id: "custom.next",       label: String(localized: "⏭ Następny utwór"),  defaultKey: 0x21),
+            .init(id: "custom.playpause",  label: String(localized: "⏯ Play / Pause (OK)"), defaultKey: 0x0C),
+            .init(id: "custom.screenPrev", label: String(localized: "▲ Poprzedni ekran"), defaultKey: 0x1E),
+            .init(id: "custom.screenNext", label: String(localized: "▼ Następny ekran"),  defaultKey: 0x1F),
+        ]
         case .hacker: return [
             .init(id: "hack.screenPrev", label: String(localized: "▲ Poprzedni ekran"), defaultKey: 0x1E),
             .init(id: "hack.screenNext", label: String(localized: "▼ Następny ekran"),  defaultKey: 0x1F),

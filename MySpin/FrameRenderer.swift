@@ -33,6 +33,20 @@ final class FrameRenderer: ObservableObject {
     var isDarkMode: Bool = true
     /// Font of the dashboard, chosen in the app. The CAN terminal screen always stays pixel.
     var dashFont: DashFont = .pixel
+    /// Colour theme; the palette is worked out once per change, not on every use.
+    var theme: DashTheme = .red
+    private(set) var themeColors = DashTheme.red.colors(dark: true)
+    private var themeColorsFor: (DashTheme, Bool) = (.red, true)
+
+    /// At the start of every frame, on the thread that draws it — dark / light may be switched
+    /// from another one.
+    func refreshTheme() {
+        let now = (theme, isDarkMode)
+        if now != themeColorsFor { themeColors = now.0.colors(dark: now.1); themeColorsFor = now }
+    }
+    var customLayout = CustomLayout.standard
+    var tyres: TyreSnapshot? = nil
+    var ghost: GhostSnapshot? = nil
     /// What lies on top of the dashboard this frame: notification banner, quick menu (DashOverlayPaint.swift).
     var overlay: DashOverlay.Snapshot? = nil
     var quickItems: [QuickItem] = []
@@ -163,6 +177,7 @@ final class FrameRenderer: ObservableObject {
             fmt.scale = streamScale
             return UIGraphicsImageRenderer(size: sz, format: fmt).image { [self] _ in
                 img.draw(in: CGRect(origin: .zero, size: sz))
+                refreshTheme()
                 paintOverlay(Layout(W: sz.width, H: sz.height))
             }.jpegData(compressionQuality: jpegQuality)
         }
@@ -199,9 +214,6 @@ final class FrameRenderer: ObservableObject {
     // Ciemna (domyślna): czarne tło, czerwony akcent
     struct DarkPalette {
         static let RED      = UIColor(red: 1.00, green: 0.08, blue: 0.02, alpha: 1)
-        static let RED_DIM  = UIColor(red: 0.55, green: 0.04, blue: 0.01, alpha: 1)
-        static let RED_LINE = UIColor(red: 0.70, green: 0.05, blue: 0.01, alpha: 0.50)
-        static let RED_GLOW = UIColor(red: 1.00, green: 0.08, blue: 0.02, alpha: 0.22)
         static let BLUE     = UIColor(red: 0.05, green: 0.52, blue: 1.00, alpha: 1)
         static let ORANGE   = UIColor(red: 1.00, green: 0.48, blue: 0.00, alpha: 1)
         static let GREEN    = UIColor(red: 0.20, green: 0.85, blue: 0.20, alpha: 1)
@@ -225,9 +237,6 @@ final class FrameRenderer: ObservableObject {
     // koloru tekstu. Reszta paneli czarno/szara dla maksymalnej czytelności.
     struct LightPalette {
         static let RED      = UIColor(red: 0.78, green: 0.08, blue: 0.02, alpha: 1)   // deep red (akcent + cyfra prędkości)
-        static let RED_DIM  = UIColor(red: 0.55, green: 0.06, blue: 0.02, alpha: 1)
-        static let RED_LINE = UIColor(red: 0.65, green: 0.10, blue: 0.05, alpha: 0.40)
-        static let RED_GLOW = UIColor(red: 1.00, green: 0.20, blue: 0.05, alpha: 0.18) // subtelny glow
         static let BLUE     = UIColor(red: 0.05, green: 0.35, blue: 0.85, alpha: 1)
         static let ORANGE   = UIColor(red: 0.90, green: 0.45, blue: 0.00, alpha: 1)
         static let GREEN    = UIColor(red: 0.05, green: 0.55, blue: 0.10, alpha: 1)
@@ -245,25 +254,26 @@ final class FrameRenderer: ObservableObject {
 
     // Aliasy — przełączają się dynamicznie na podstawie isDarkMode
     var RED:      UIColor { isDarkMode ? DarkPalette.RED      : LightPalette.RED      }
-    var RED_DIM:  UIColor { isDarkMode ? DarkPalette.RED_DIM  : LightPalette.RED_DIM  }
-    var RED_LINE: UIColor { isDarkMode ? DarkPalette.RED_LINE : LightPalette.RED_LINE }
-    var RED_GLOW: UIColor { isDarkMode ? DarkPalette.RED_GLOW : LightPalette.RED_GLOW }
+    /// The colour of the theme: lines, glows, progress bars, the light-mode speed.
+    var ACCENT:      UIColor { themeColors.accent }
+    var ACCENT_LINE: UIColor { themeColors.accent.withAlphaComponent(isDarkMode ? 0.42 : 0.40) }
+    var ACCENT_GLOW: UIColor { themeColors.accent.withAlphaComponent(theme == .mono ? 0 : 0.20) }
     var BLUE:     UIColor { isDarkMode ? DarkPalette.BLUE     : LightPalette.BLUE     }
     var ORANGE:   UIColor { isDarkMode ? DarkPalette.ORANGE   : LightPalette.ORANGE   }
     var GREEN:    UIColor { isDarkMode ? DarkPalette.GREEN    : LightPalette.GREEN    }
-    var BG:       UIColor { isDarkMode ? DarkPalette.BG       : LightPalette.BG       }
-    var BG_DARK:  UIColor { isDarkMode ? DarkPalette.BG_DARK  : LightPalette.BG_DARK  }
-    var BG_HDR:   UIColor { isDarkMode ? DarkPalette.BG_HDR   : LightPalette.BG_HDR   }
+    var BG:       UIColor { themeColors.background?.panel ?? (isDarkMode ? DarkPalette.BG       : LightPalette.BG) }
+    var BG_DARK:  UIColor { themeColors.background?.center ?? (isDarkMode ? DarkPalette.BG_DARK  : LightPalette.BG_DARK) }
+    var BG_HDR:   UIColor { themeColors.background?.header ?? (isDarkMode ? DarkPalette.BG_HDR   : LightPalette.BG_HDR) }
     var BG_FTR:   UIColor { isDarkMode ? DarkPalette.BG_FTR   : LightPalette.BG_FTR   }
-    var WHITE:    UIColor { isDarkMode ? DarkPalette.FG       : LightPalette.FG       }
-    var GRAY:     UIColor { isDarkMode ? DarkPalette.GRAY     : LightPalette.GRAY     }
-    var DIM:      UIColor { isDarkMode ? DarkPalette.DIM      : LightPalette.DIM      }
-    var DIMMER:   UIColor { isDarkMode ? DarkPalette.DIMMER   : LightPalette.DIMMER   }
+    var WHITE:    UIColor { themeColors.text?.main ?? (isDarkMode ? DarkPalette.FG       : LightPalette.FG) }
+    var GRAY:     UIColor { themeColors.text?.gray ?? (isDarkMode ? DarkPalette.GRAY     : LightPalette.GRAY) }
+    var DIM:      UIColor { themeColors.text?.dim ?? (isDarkMode ? DarkPalette.DIM      : LightPalette.DIM) }
+    var DIMMER:   UIColor { themeColors.text?.dimmer ?? (isDarkMode ? DarkPalette.DIMMER   : LightPalette.DIMMER) }
     var TRACK:    UIColor { isDarkMode ? DarkPalette.TRACK    : LightPalette.TRACK    }
 
     // Kolor głównej cyfry prędkości — biel w dark, deep crimson w light.
     // Daje "analogowy zegar" vibe zamiast płaskiego czarnego tekstu.
-    var SPEED_DIGIT: UIColor { isDarkMode ? .white : RED }
+    var SPEED_DIGIT: UIColor { isDarkMode ? WHITE : ACCENT }
 
     // MARK: — Żywe tło
 
@@ -281,11 +291,11 @@ final class FrameRenderer: ObservableObject {
         fmt.scale = 1; fmt.opaque = false
         // (kolor, krycie w środku, promień jako ułamek szerokości, okres X, okres Y, faza)
         let k: CGFloat = isDarkMode ? 1.0 : 0.55      // na jasnym tle delikatniej
-        let blobs: [(UIColor, CGFloat, CGFloat, Double, Double, Double)] = [
-            (UIColor(red: 1.00, green: 0.10, blue: 0.05, alpha: 1), 0.17 * k, 0.55, 173, 131, 0.0),
-            (UIColor(red: 0.35, green: 0.15, blue: 0.95, alpha: 1), 0.15 * k, 0.60, 211, 157, 1.3),
-            (UIColor(red: 0.95, green: 0.25, blue: 0.55, alpha: 1), 0.10 * k, 0.45, 149, 193, 2.6),
+        let shape: [(CGFloat, CGFloat, Double, Double, Double)] = [
+            (0.17 * k, 0.55, 173, 131, 0.0), (0.15 * k, 0.60, 211, 157, 1.3), (0.10 * k, 0.45, 149, 193, 2.6),
         ]
+        guard !themeColors.blobs.isEmpty else { ambientImage = nil; return }
+        let blobs = zip(themeColors.blobs, shape).map { ($0, $1.0, $1.1, $1.2, $1.3, $1.4) }
         ambientImage = UIGraphicsImageRenderer(size: small, format: fmt).image { ctx in
             let cg = ctx.cgContext
             let cs = CGColorSpaceCreateDeviceRGB()
@@ -320,6 +330,7 @@ final class FrameRenderer: ObservableObject {
     // MARK: — Główna funkcja rysowania
 
     func paint(_ size: CGSize) {
+        refreshTheme()
         let l = Layout(W: size.width, H: size.height)
         BG.setFill()
         UIRectFill(CGRect(origin: .zero, size: size))
@@ -347,11 +358,18 @@ final class FrameRenderer: ObservableObject {
         case .disco: paintDisco(l)
         case .memories: paintMemories(l)
         case .hacker: paintHackerScreen(l)
+        case .custom: paintCustomScreen(l)
         case .video:
             // Klatki wideo idą wprost z VideoFrameProvider (bypass renderera).
             // Ten placeholder pokazuje się tylko zanim pierwsza klatka będzie gotowa.
             BG_DARK.setFill(); UIRectFill(CGRect(origin: .zero, size: CGSize(width: l.W, height: l.H)))
             writeCtr(String(localized: "Isle of Man TT — ładowanie…"), x: l.W/2, y: l.H/2, size: 20, color: GRAY)
+        }
+
+        // Screens without the info strip get the ghost as a band of its own.
+        if let ghost, [.lean, .custom, .navigation, .disco].contains(screen) {
+            let y: CGFloat = screen == .lean ? l.H - 60 : (screen == .navigation && navActive ? 70 : (screen == .custom && !customLayout.header ? 8 : 38))
+            drawGhostBand(ghost, in: CGRect(x: l.W / 2 - 212, y: y, width: 424, height: 52))
         }
 
         // Overlay kalibracji (ręczna) — odliczanie 5..1, pomiar 0, "Skalibrowano" -2
@@ -969,10 +987,10 @@ final class FrameRenderer: ObservableObject {
         // ── Lewy panel: prędkość + lean (cyfry, bez wskaźnika) ──
         let lcx = leftW / 2
         writeGlow("\(Int(max(0, speedKmh)))", x: lcx, y: 58, size: 64, color: SPEED_DIGIT,
-                  glow: RED.withAlphaComponent(0.5))
+                  glow: ACCENT.withAlphaComponent(0.5))
         writeCtr("km/h", x: lcx, y: 102, size: 16, color: GRAY)
 
-        RED_LINE.setStroke()
+        ACCENT_LINE.setStroke()
         let sep = UIBezierPath(); sep.move(to: CGPoint(x: 14, y: 122)); sep.addLine(to: CGPoint(x: leftW - 14, y: 122))
         sep.lineWidth = 0.5; sep.stroke()
 
@@ -1007,14 +1025,14 @@ final class FrameRenderer: ObservableObject {
         let stateCol = p.running ? RED : (p.armed ? GREEN : GRAY)
         writeR(p.stateLabel, x: W - 14, y: 16, size: 14, color: stateCol, bold: true)
         // separator
-        RED_LINE.setStroke()
+        ACCENT_LINE.setStroke()
         let sep = UIBezierPath(); sep.move(to: CGPoint(x: 12, y: 32)); sep.addLine(to: CGPoint(x: W-12, y: 32))
         sep.lineWidth = 0.5; sep.stroke()
 
         // ── Lewa kolumna: prędkość + czas/dystans przejazdu ──
         let lcx = W * 0.26
         writeGlow("\(Int(max(0, p.speed)))", x: lcx, y: 120, size: 92, color: SPEED_DIGIT,
-                  glow: RED.withAlphaComponent(0.5))
+                  glow: ACCENT.withAlphaComponent(0.5))
         writeCtr("km/h", x: lcx, y: 178, size: 18, color: GRAY)
 
         if p.running {
@@ -1104,7 +1122,7 @@ final class FrameRenderer: ObservableObject {
             TRACK.withAlphaComponent(0.25).setFill(); artPath.fill()
             writeCtr("♪", x: cx, y: artY + artSize/2, size: 40, color: DIM)
         }
-        RED_LINE.setStroke(); artPath.lineWidth = 1.0; artPath.stroke()
+        ACCENT_LINE.setStroke(); artPath.lineWidth = 1.0; artPath.stroke()
 
         guard !npTitle.isEmpty else {
             writeCtr(String(localized: "Nic nie gra"), x: cx, y: artY + artSize + 24, size: 13, color: DIM)
@@ -1131,7 +1149,7 @@ final class FrameRenderer: ObservableObject {
         if npDuration > 0 {
             let fillW = barW * CGFloat(min(max(npElapsed/npDuration, 0), 1))
             if fillW > 1 {
-                RED.setFill()
+                ACCENT.setFill()
                 UIBezierPath(roundedRect: CGRect(x: barX, y: barY, width: fillW, height: barH), cornerRadius: 2.5).fill()
             }
         }

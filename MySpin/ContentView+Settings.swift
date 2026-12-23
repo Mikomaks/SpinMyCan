@@ -392,6 +392,14 @@ extension ContentView {
 
                         SectionTitle(String(localized: "Dane z motocykla"))
                         bikeLinkCard.id("can")
+                        SafetyCard(fall: fallAlarm, alertsOn: $dashAlertsOn, contact: $fallContact) {
+                            overlay.post(DashNotification(uid: 0xEEEE_0001, category: DashAlerts.category(.coolant), appId: "alert.coolant",
+                                                          appName: String(localized: "Ostrzeżenie"), title: String(localized: "Silnik się przegrzewa: \(118)°C"),
+                                                          message: String(localized: "Zjedź i daj mu ostygnąć. Nie odkręcaj korka chłodnicy, dopóki jest gorący.")),
+                                         at: ProcessInfo.processInfo.systemUptime, force: true)
+                        }
+                        .id("safety")
+                        TyreCard(tyres: tyres).id("tyres")
 
                         SectionTitle(String(localized: "Muzyka"))
                         spotifyCard.id("spotify")

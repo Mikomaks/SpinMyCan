@@ -47,7 +47,7 @@ z czujnika motocykla.
 
 ## ✨ Co potrafi
 
-- **10 ekranów deski** przełączanych joystickiem z kierownicy (kolejność ustawiasz w apce)
+- **11 ekranów deski** przełączanych joystickiem z kierownicy (kolejność ustawiasz w apce)
 - **Przechył** na żywo z rekordami lewo / prawo, przeciążenie, kurs, wysokość, pogoda
 - **Nawigacja** na danych Apple Maps: strzałki skrętów, przystanki po drodze, samo przelicza trasę,
   omija autostrady i płatne drogi; cel wyślesz z Map przez „Udostępnij”
@@ -65,6 +65,10 @@ z czujnika motocykla.
 - **Powiadomienia z telefonu** na desce (eksperymentalne, wymaga płytki): połączenia i wiadomości
   w szklanym banerze, OK rozwija treść ([jak to działa](docs/NOTIFICATIONS.md), po angielsku)
 - **Szybkie menu**: 2× OK — motyw, czcionka, wyciszenie i inne bez dotykania telefonu
+- **Własna deska** z kafelków na siatce i pięć motywów kolorów
+- **Ostrzeżenia** na desce: gorący silnik, lód, nowy kod błędu, mało powietrza, bateria telefonu;
+  eksperymentalne wykrywanie wywrotki i czujniki opon Bluetooth ([szczegóły](docs/DASHBOARD.md),
+  po angielsku)
 - **Kody błędów**: odczyt zapisanych kodów i kasowanie (lampka FI) — apka sama sprawdza
   wynik ([jak to działa](docs/DIAGNOSTICS.md), po angielsku)
 - **Gra**: wąż 🐍 z rekordem (na postoju, proszę)
@@ -81,6 +85,8 @@ z czujnika motocykla.
 | <img src="docs/media/still_classic_can_light.png" width="420"><br>**Jasny motyw** na pełne słońce | <img src="docs/media/still_perf.png" width="420"><br>**Pomiary** 0–100, ¼ mili |
 | <img src="docs/media/still_snake.png" width="420"><br>**Wąż** | <img src="docs/media/still_quick_menu.png" width="420"><br>**Szybkie menu** (2× OK) |
 | <img src="docs/media/still_notification.png" width="420"><br>**Powiadomienie** | <img src="docs/media/still_notification_open.png" width="420"><br>**Powiadomienie rozwinięte** przez OK |
+| <img src="docs/media/still_custom.png" width="420"><br>**Moja deska** — ułożona przez Ciebie | <img src="docs/media/still_themes.png" width="420"><br>**Motywy kolorów** |
+| <img src="docs/media/still_ghost.png" width="420"><br>**Duch** najlepszego przejazdu na odcinku | |
 
 ### 🟩 Terminal CAN
 

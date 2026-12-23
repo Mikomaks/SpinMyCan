@@ -286,6 +286,7 @@ extension ContentView {
         case .disco:       return "Disco"
         case .memories:    return String(localized: "Wspomnienia")
         case .hacker:      return String(localized: "Terminal")
+        case .custom:      return String(localized: "Moja deska")
         }
     }
 

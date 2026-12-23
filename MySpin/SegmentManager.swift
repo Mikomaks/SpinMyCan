@@ -85,6 +85,16 @@ private struct Gate {
     }
 }
 
+/// The best run riding along with us: where it was after the same time.
+struct GhostSnapshot: Equatable {
+    var name: String
+    var delta: Double                   // seconds behind (+) or ahead (−) of the best run
+    var progress: Double, ghost: Double // 0…1 along the segment: me and the best run
+    var gapM: Double                    // metres between us; + = the ghost is ahead
+    var predicted: Double               // finishing time if the difference stays
+    var best: Double
+}
+
 final class SegmentManager: ObservableObject {
 
     // MARK: — Stan publiczny (UI)
@@ -109,6 +119,7 @@ final class SegmentManager: ObservableObject {
     private let storeURL: URL
     private let lock = NSLock()
     private var chip: DashChip? = nil
+    private var ghost: GhostSnapshot? = nil
 
     // nagrywanie nowego odcinka
     private var recTrace: [SegPoint] = []
@@ -152,7 +163,7 @@ final class SegmentManager: ObservableObject {
 
     func startRecording() {
         guard !isRecording else { return }
-        live = nil; liveActive = false
+        live = nil; liveActive = false; setGhost(nil)
         recTrace = []; recStart = nil; recLast = nil
         recDistM = 0; recSec = 0
         isRecording = true
@@ -351,7 +362,7 @@ final class SegmentManager: ObservableObject {
         l.off = bestDist > Self.offRouteM ? l.off + 1 : 0
         let refTotal = pts.last?.t ?? 0
         if l.off >= 5 || elapsed > refTotal * 3 + 120 {
-            live = nil; liveActive = false
+            live = nil; liveActive = false; setGhost(nil)
             liveText = String(localized: "Odcinek \(seg.name) przerwany")
             setChip(DashChip(text: String(localized: "⏱ \(seg.name) — przerwany"), tone: .quiet))
             resultUntil = Date().addingTimeInterval(6)
@@ -359,6 +370,9 @@ final class SegmentManager: ObservableObject {
         }
 
         live = l
+        let total = max(1, seg.lengthM), ghostD = Self.distance(in: pts, at: elapsed), best = pts.last?.t ?? 0
+        setGhost(GhostSnapshot(name: seg.name, delta: l.delta, progress: min(1, dNow / total), ghost: min(1, ghostD / total),
+                               gapM: ghostD - dNow, predicted: best + l.delta, best: best))
         let sign = l.delta <= 0 ? "−" : "+"
         let txt = String(format: "⏱ %@  %@%.1f s", seg.name, sign, abs(l.delta))
         liveText = txt
@@ -392,7 +406,7 @@ final class SegmentManager: ObservableObject {
         rebuildGates()
         save()
 
-        live = nil; liveActive = false
+        live = nil; liveActive = false; setGhost(nil)
         let diff = prevBest.map { time - $0 }
         var txt = "🏁 \(seg.name)  \(Self.fmt(time))"
         if let d = diff { txt += String(format: "  %@%.1f s", d <= 0 ? "−" : "+", abs(d)) }
@@ -401,6 +415,18 @@ final class SegmentManager: ObservableObject {
         setChip(DashChip(text: txt, tone: isRecord ? .good : .bad))
         resultUntil = Date().addingTimeInterval(Self.resultShowSec)
     }
+
+    /// How far the reference run had got after `t` seconds.
+    static func distance(in pts: [SegPoint], at t: Double) -> Double {
+        guard let last = pts.last, t < last.t else { return pts.last?.d ?? 0 }
+        guard let j = pts.firstIndex(where: { $0.t > t }), j > 0 else { return 0 }
+        let a = pts[j - 1], b = pts[j]
+        return a.d + (b.d - a.d) * (b.t > a.t ? (t - a.t) / (b.t - a.t) : 0)
+    }
+
+    private func setGhost(_ g: GhostSnapshot?) { lock.lock(); ghost = g; lock.unlock() }
+    /// For the renderer (any thread); nil = not on a segment.
+    func ghostSnapshot() -> GhostSnapshot? { lock.lock(); defer { lock.unlock() }; return ghost }
 
     static func fmt(_ sec: Double) -> String {
         let m = Int(sec) / 60

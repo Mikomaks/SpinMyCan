@@ -200,31 +200,23 @@ final class JoystickState: ObservableObject {
 
     /// Wykonuje akcję po jej stabilnym id.
     private func execute(_ actionId: String) {
+        // The same on every screen that has them.
+        if actionId.hasSuffix(".screenPrev") { cycleScreen(-1); return }
+        if actionId.hasSuffix(".screenNext") { cycleScreen(+1); return }
         switch actionId {
-        // Muzyka
-        case "classic.prev":
+        // Music
+        case "classic.prev", "disco.prev", "custom.prev":
             let now = Date()
             if now.timeIntervalSince(lastPrevPress) < prevDoubleWindow {
                 spotify?.previousTrack(); lastPrevPress = .distantPast
             } else {
                 spotify?.seekToStart(); lastPrevPress = now
             }
-        case "classic.next", "disco.next":           spotify?.nextTrack()
-        case "classic.playpause", "disco.playpause": spotify?.togglePlayPause()
-        case "disco.prev":
-            let now = Date()
-            if now.timeIntervalSince(lastPrevPress) < prevDoubleWindow {
-                spotify?.previousTrack(); lastPrevPress = .distantPast
-            } else {
-                spotify?.seekToStart(); lastPrevPress = now
-            }
+        case "classic.next", "disco.next", "custom.next":                spotify?.nextTrack()
+        case "classic.playpause", "disco.playpause", "custom.playpause": spotify?.togglePlayPause()
 
         // Kalibracja
         case "classic.calibrate", "lean.calibrate": motion?.startCalibration()
-
-        // Przełączanie ekranów
-        case "classic.screenPrev", "lean.screenPrev", "nav.screenPrev", "perf.screenPrev", "video.screenPrev", "navc.screenPrev", "disco.screenPrev", "mem.screenPrev", "hack.screenPrev": cycleScreen(-1)
-        case "classic.screenNext", "lean.screenNext", "nav.screenNext", "perf.screenNext", "video.screenNext", "navc.screenNext", "disco.screenNext", "mem.screenNext", "hack.screenNext": cycleScreen(+1)
 
         // Wspomnienia — ręczna zmiana zdjęcia
         case "mem.next": memories?.manualNext()
