@@ -142,40 +142,30 @@ extension ContentView {
             }
 
             if !spotify.isConnected {
-                // ── Instrukcja i Client ID ──
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Wymaga bezpłatnego Spotify Developer Account:")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                    Text("1. developer.spotify.com → utwórz app\n2. Redirect URI: spinmycan://spotify-callback\n3. Wklej Client ID poniżej")
-                        .font(.system(size: 10, design: .monospaced))
-                        .foregroundColor(.secondary)
-                        .padding(6)
-                        .background(AppStyle.inset)
-                        .cornerRadius(6)
-
-                    HStack(spacing: 8) {
-                        TextField("Client ID (32 znaki hex)", text: $spotifyClientID)
-                            .textFieldStyle(.roundedBorder)
-                            .font(.system(.caption, design: .monospaced))
-                            .autocorrectionDisabled()
-                            .textInputAutocapitalization(.never)
-                            .onChange(of: spotifyClientID) {
-                                spotify.clientID = spotifyClientID
-                            }
-
-                        Button {
-                            spotify.clientID = spotifyClientID
-                            spotify.authenticate()
-                        } label: {
-                            Text("Połącz")
-                                .font(.caption.bold())
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 6)
+                // The Client ID is asked for once; how to get one is in the README.
+                if spotifyEditID || spotifyClientID.count < 32 {
+                    TextField("Client ID", text: $spotifyClientID)
+                        .textFieldStyle(.roundedBorder)
+                        .font(.system(.caption, design: .monospaced))
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .onChange(of: spotifyClientID) {
+                            spotify.clientID = spotifyClientID.trimmingCharacters(in: .whitespacesAndNewlines)
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.green)
-                        .disabled(spotifyClientID.count < 20)
+                }
+                HStack {
+                    Button("Połącz") {
+                        spotifyEditID = false
+                        spotify.authenticate()
+                    }
+                    .font(.caption.bold())
+                    .buttonStyle(.borderedProminent)
+                    .tint(.green)
+                    .disabled(spotifyClientID.count < 32)
+                    Spacer()
+                    if !spotifyEditID, spotifyClientID.count >= 32 {
+                        Button("Zmień Client ID") { spotifyEditID = true }
+                            .font(.caption).foregroundColor(.secondary)
                     }
                 }
             } else {
@@ -221,29 +211,20 @@ extension ContentView {
                 }
                 // Notice o nowych uprawnieniach (sterowanie joystickiem wymaga modify scope)
                 if spotify.statusText.contains("modify") {
-                    Text("💡 Rozłącz i połącz ponownie — potrzebne nowe uprawnienie do sterowania odtwarzaniem")
+                    Text("Połącz Spotify ponownie, żeby sterować muzyką z kierownicy.")
                         .font(.system(size: 10))
                         .foregroundColor(.orange)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
 
-            // Skąd deska bierze „co gra": system (MR) albo Spotify (SP)
-            Group {
-                if !nowPlaying.title.isEmpty {
-                    Text("🎵 MR: \(nowPlaying.title) — \(nowPlaying.artist)")
-                        .foregroundColor(.green)
-                } else if !spotify.title.isEmpty {
-                    Text("🎵 SP: \(spotify.title) — \(spotify.artist)")
-                        .foregroundColor(.cyan)
-                } else {
-                    Text("🎵 \(nowPlaying.debugInfo)")
-                        .foregroundColor(.orange)
-                }
+            // Music from another app (Spotify's own title is shown above)
+            if !nowPlaying.title.isEmpty {
+                Text("Na desce: \(nowPlaying.title) — \(nowPlaying.artist)")
+                    .font(.caption).foregroundColor(.secondary)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .font(.system(size: 10, design: .monospaced))
-            .lineLimit(1)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .card()
     }

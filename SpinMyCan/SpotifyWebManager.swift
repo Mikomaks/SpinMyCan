@@ -141,7 +141,7 @@ final class SpotifyWebManager: NSObject, ObservableObject {
 
     func authenticate() {
         guard !clientID.isEmpty else {
-            statusText = String(localized: "⚠️ Wprowadź Client ID z Spotify Developer Dashboard")
+            statusText = String(localized: "⚠️ Wpisz Client ID")
             return
         }
 
@@ -501,7 +501,7 @@ final class SpotifyWebManager: NSObject, ObservableObject {
                     self?.refreshAccessToken()
                 case 403:
                     // Brakuje scope user-modify-playback-state — wymagane ponowne logowanie
-                    self?.statusText = String(localized: "⚠️ Rozłącz i połącz Spotify ponownie (brak uprawnienia modify)")
+                    self?.statusText = String(localized: "⚠️ Połącz Spotify ponownie")
                 case 404:
                     self?.statusText = String(localized: "Spotify: brak aktywnego urządzenia")
                 default:

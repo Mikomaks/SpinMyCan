@@ -62,8 +62,8 @@ temperatures, suspension, odometer and the exact lean angle from the bike's own 
   glass banner, OK opens the text ([how it works](docs/NOTIFICATIONS.md))
 - **Quick menu**: press OK twice — theme, font, mute and more without touching the phone
 - **Your own dash** from tiles on a grid, and five colour themes
-- **Warnings** on the dash: hot engine, ice, a new fault code, low tyre pressure, phone battery;
-  experimental fall detection and Bluetooth tyre sensors ([details](docs/DASHBOARD.md))
+- **Warnings** on the dash: hot engine, ice, a new fault code, phone battery; experimental
+  fall detection ([details](docs/DASHBOARD.md))
 - **Trouble codes**: read the stored codes and clear them (FI light) — the app checks the
   result itself ([how it works](docs/DIAGNOSTICS.md))
 - **Game**: snake 🐍 with a high score (when parked, please)
@@ -186,6 +186,9 @@ Requirements: macOS with Xcode 26, an iPhone on iOS 26, Python 3; PlatformIO for
 3. Phone: `make install DEVICE_UDID=<UDID>` (UDID: `xcrun devicectl list devices`)
 4. Board (optional): `make fw-key` (once — your own update signing key), then
    `make fw-flash` over USB, or `make fw-bundle` + `make install` (update from the app).
+5. Spotify (optional): create an app at [developer.spotify.com](https://developer.spotify.com/dashboard),
+   add the redirect URI `spinmycan://spotify-callback`, then paste its Client ID in the app under
+   Settings → Spotify.
 
 The built-in video for the "Video" screen is optional: `video/isle_of_man_tt.mp4` + `make video`
 (ffmpeg) — or add your own videos in the app from Photos / Files.

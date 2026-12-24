@@ -19,7 +19,7 @@ extension FrameRenderer {
         save("custom", .custom) { _ in }
         save("custom_tiles", .custom) { r in
             r.theme = .blue
-            r.customLayout = CustomLayout(tiles: [DashTile(.speed, 0, 0, .init(1, 1)), DashTile(.gear, 1, 0), DashTile(.rpm, 2, 0, .init(2, 1)), DashTile(.tyres, 0, 1),
+            r.customLayout = CustomLayout(tiles: [DashTile(.speed, 0, 0, .init(1, 1)), DashTile(.gear, 1, 0), DashTile(.rpm, 2, 0, .init(2, 1)), DashTile(.air, 0, 1),
                 DashTile(.compass, 1, 1), DashTile(.mode, 2, 1), DashTile(.maxLean, 3, 1), DashTile(.odo, 0, 2), DashTile(.clock, 1, 2), DashTile(.music, 2, 2, .init(2, 1))])
         }
         save("custom_pixel", .custom, dark: false, font: .pixel) { r in

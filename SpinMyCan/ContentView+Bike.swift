@@ -326,7 +326,7 @@ extension ContentView {
                             .font(.caption2).foregroundColor(.secondary)
                     }
                 } else {
-                    Text("Jest nowszy program płytki (v\(target)). Ta wersja płytki nie umie jeszcze aktualizacji przez Bluetooth — raz trzeba wgrać kablem: make fw-flash")
+                    Text("Jest nowszy program płytki (v\(target)). Ten jeden raz trzeba go wgrać kablem, następne pójdą przez Bluetooth.")
                         .font(.caption2)
                         .foregroundColor(.orange)
                 }

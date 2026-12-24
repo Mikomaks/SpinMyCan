@@ -29,7 +29,6 @@ final class NowPlayingManager: ObservableObject {
     @Published var elapsed:   Double   = 0
     @Published var duration:  Double   = 0
     @Published var isPlaying: Bool     = false
-    @Published var debugInfo: String   = "—"
 
     // MARK: — Prywatne
 
@@ -49,7 +48,6 @@ final class NowPlayingManager: ObservableObject {
             "/System/Library/PrivateFrameworks/MediaRemote.framework/MediaRemote",
             RTLD_NOW)
         else {
-            debugInfo = "MR: dlopen failed"
             return
         }
         if let sym = dlsym(handle, "MRMediaRemoteGetNowPlayingInfo") {
@@ -108,8 +106,6 @@ final class NowPlayingManager: ObservableObject {
         t.setEventHandler { [weak self] in self?.fetchMR() }
         t.resume()
         pollTimer = t
-
-        debugInfo = "init: MRGet=\(mrGetInfo != nil ? "✓" : "✗") reg=\(mrRegister != nil ? "✓" : "✗")"
     }
 
     func stop() {
@@ -131,7 +127,6 @@ final class NowPlayingManager: ObservableObject {
 
     private func fetchMR() {
         guard let fn = mrGetInfo else {
-            debugInfo = "MR: dlsym=nil → MP fallback"
             fetchViaMP()
             return
         }
@@ -141,7 +136,6 @@ final class NowPlayingManager: ObservableObject {
 
             guard let info = rawInfo, !info.isEmpty else {
                 // MR zwrócił nil/pusty — nic nie gra lub brak dostępu
-                self.debugInfo = "MR: callback=nil → MP fallback"
                 self.fetchViaMP()
                 return
             }
@@ -159,9 +153,6 @@ final class NowPlayingManager: ObservableObject {
                         ?? (info["PlaybackRate"]                             as? Double) ?? 0
 
             if mrTitle.isEmpty {
-                // Mamy słownik, ale bez tytułu — loguj klucze do diagnozy
-                let keys = info.keys.sorted().prefix(6).joined(separator: "|")
-                self.debugInfo = "MR: \(info.count) kluczy, brak Title — [\(keys)]"
                 self.fetchViaMP()
                 return
             }
@@ -178,8 +169,7 @@ final class NowPlayingManager: ObservableObject {
                 duration:    mrDur,
                 elapsed:     mrElap,
                 rate:        mrRate,
-                artworkData: artData,
-                source:      "MR"
+                artworkData: artData
             )
         }
     }
@@ -193,12 +183,6 @@ final class NowPlayingManager: ObservableObject {
               let t = info[MPMediaItemPropertyTitle] as? String,
               !t.isEmpty
         else {
-            let count = MPNowPlayingInfoCenter.default().nowPlayingInfo?.count ?? -1
-            if count < 0 {
-                debugInfo = "MR→MP: oba nil (Spotify używa prywatnego API)"
-            } else {
-                debugInfo = "MP: \(count) kluczy, brak tytułu"
-            }
             if !title.isEmpty { clearNowPlaying() }
             return
         }
@@ -215,8 +199,7 @@ final class NowPlayingManager: ObservableObject {
             duration:    info[MPMediaItemPropertyPlaybackDuration] as? Double ?? 0,
             elapsed:     info[MPNowPlayingInfoPropertyElapsedPlaybackTime] as? Double ?? 0,
             rate:        info[MPNowPlayingInfoPropertyPlaybackRate] as? Double ?? 0,
-            artworkData: artData,
-            source:      "MP"
+            artworkData: artData
         )
     }
 
@@ -224,7 +207,7 @@ final class NowPlayingManager: ObservableObject {
 
     private func applyInfo(title t: String, artist a: String,
                            duration d: Double, elapsed e: Double, rate: Double,
-                           artworkData: Data?, source: String) {
+                           artworkData: Data?) {
         let trackChanged = t != title || a != artist
         title         = t
         artist        = a
@@ -233,7 +216,6 @@ final class NowPlayingManager: ObservableObject {
         lastFetchTime = Date()
         elapsed       = e
         isPlaying     = rate > 0
-        debugInfo     = "\(source) ▶︎ \(t.prefix(22))"
 
         // Artwork: zawsze aktualizuj gdy dane dostępne (fix: ta sama piosenka po pauzie)
         // Jeśli artworkData = nil → zachowaj stare gdy ten sam utwór, wyczyść gdy zmiana

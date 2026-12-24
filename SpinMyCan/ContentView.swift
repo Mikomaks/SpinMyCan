@@ -25,7 +25,6 @@ struct ContentView: View {
     @StateObject var memories    = MemoriesManager()
     @StateObject var segments    = SegmentManager()
     @StateObject var bikeLink    = BikeLinkManager()
-    @StateObject var tyres       = TyreSensors()
     @StateObject var fallAlarm   = FallAlarm()
     @State var alerts            = DashAlerts()
     @State var showLayoutEditor  = false
@@ -76,6 +75,7 @@ struct ContentView: View {
 
 
     @State var spotifyClientID: String = ""
+    @State var spotifyEditID = false
 
     /// Stan joysticka — ref-type żeby closure onEvent zawsze widziała aktualną wartość
     @StateObject var joyState = JoystickState()
@@ -163,14 +163,9 @@ struct ContentView: View {
                   systemImage: "hourglass.bottomhalf.filled")
                 .font(.headline).foregroundColor(.red)
             Text(days < 0
-                 ? String(localized: "iOS przestanie uruchamiać apkę. Podłącz telefon do Maca i odśwież.")
-                 : String(localized: "Darmowe konto Apple podpisuje apkę tylko na 7 dni. Odśwież PRZED wyjazdem."))
+                 ? String(localized: "iOS nie uruchomi już apki. Trzeba ją wgrać ponownie.")
+                 : String(localized: "Potem apka się nie uruchomi. Wgraj ją ponownie przed wyjazdem."))
                 .font(.caption).foregroundColor(.secondary)
-            Text("Na Macu:  make refresh")
-                .font(.system(size: 12, design: .monospaced))
-                .padding(6)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color(.systemGray5)).cornerRadius(6)
         }
         .padding()
         .background(Color.red.opacity(0.10))

@@ -49,7 +49,6 @@ enum FeatureSelfTest {
         testCornersAndCompare()
         testDashExtras()
         testFall()
-        testTyres()
         testHomeAndWidget()
         testGPX()
 
@@ -293,7 +292,12 @@ enum FeatureSelfTest {
         check("układ: powiększenie bez miejsca odrzucone", { var c = CustomLayout.standard; return !c.resize(c.tiles[1].id, to: .init(2, 3)) }())
         let d = UserDefaults(suiteName: "layouttest")!; d.removePersistentDomain(forName: "layouttest")
         check("układ: bez zapisu — początkowy", CustomLayout.load(d).tiles.map(\.kind) == CustomLayout.standard.tiles.map(\.kind))
-        l.save(d); check("układ: zapis i odczyt", CustomLayout.load(d) == l); d.removePersistentDomain(forName: "layouttest")
+        l.save(d); check("układ: zapis i odczyt", CustomLayout.load(d) == l)
+        // A layout saved by 1.33–1.35 with the removed tyre tile
+        let old = String(decoding: d.data(forKey: CustomLayout.key)!, as: UTF8.self).replacingOccurrences(of: "\"kind\":\"speed\"", with: "\"kind\":\"tyres\"")
+        d.set(Data(old.utf8), forKey: CustomLayout.key)
+        check("układ: nieznany kafelek znika, reszta zostaje", old.contains("tyres") && CustomLayout.load(d).tiles == l.tiles.filter { $0.kind != .speed })
+        d.removePersistentDomain(forName: "layouttest")
         let full = CustomLayout.standard.rect(DashTile(.speed, 2, 1), in: CGSize(width: 864, height: 320))
         check("układ: prostokąt kafelka", full == CGRect(x: 432, y: 128, width: 432, height: 192))
 
@@ -342,8 +346,6 @@ enum FeatureSelfTest {
         let fresh = a.update(.init(codes: two))
         check("ostrzeżenia: nowy kod zgłoszony raz", kinds(fresh) == [202] && fresh[0].title.contains("P1640") && a.update(.init(codes: two)).isEmpty)
         check("ostrzeżenia: niepełna lista kodów czeka", a.update(.init(codes: StoredCodes(total: 3, codes: ["U0155"]))).isEmpty && a.update(.init(codes: two)).isEmpty)
-        let low = TyreSnapshot(front: .init(bar: 1.8, tempC: 20, isLow: true, isStale: false), rear: .init(bar: 1.0, tempC: 20, isLow: true, isStale: true))
-        check("ostrzeżenia: opona — tylko świeży odczyt", kinds(a.update(.init(tyres: low))) == [203])
         check("ostrzeżenia: bateria, nie podczas ładowania", a.update(.init(phoneBattery: 0.1, phoneCharging: true)).isEmpty && kinds(a.update(.init(phoneBattery: 0.14))) == [204])
 
         // Warnings on the dash: shown when muted, and nothing covers the fall alarm
@@ -404,29 +406,6 @@ enum FeatureSelfTest {
         check("ekran główny: co robi duży przycisk", ContentView.homeStep(recording: false, imageOn: false, wifiKnown: false) == .ride
               && ContentView.homeStep(recording: false, imageOn: false, wifiKnown: true) == .joinWifi && ContentView.homeStep(recording: false, imageOn: true, wifiKnown: true) == .ride
               && ContentView.homeStep(recording: true, imageOn: false, wifiKnown: true) == .stop)
-    }
-
-    private static func testTyres() {
-        func hex(_ s: String) -> Data { Data(hexString: s) }
-        // The example published with the format: 28.131 kPa, 27.9 °C, battery 91%
-        let a = TyreReading.parse(hex("000180EACA108A78E36D0000E60A00005B00"), name: "TPMS1_108A78")
-        check("opony: typ A z opisu formatu", a.map { abs($0.bar - 0.28131) < 1e-6 && abs($0.tempC - 27.9) < 0.01 && $0.battery == 0.91 } == true, "\(String(describing: a))")
-        // 2.5 bar on the gauge = 50.96 psi absolute → 0x01FE; 21 °C; 2.9 V
-        let b = TyreReading.parse(Data([0x20, 29, 21, 0x01, 0xFE, 0, 0]), name: "BR")
-        check("opony: typ B, ciśnienie bez atmosferycznego", b.map { abs($0.bar - 2.5) < 0.02 && $0.tempC == 21 && $0.battery > 0.8 } == true, "\(String(describing: b))")
-        check("opony: obce urządzenia odrzucone", TyreReading.parse(hex("4C000215AABBCC"), name: "iBeacon") == nil && TyreReading.parse(Data(), name: nil) == nil
-              && TyreReading.parse(Data([0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0]), name: "BR") == nil)
-        let d = UserDefaults(suiteName: "tyretest")!; d.removePersistentDomain(forName: "tyretest")
-        let t = TyreSensors(defaults: d), f = UUID(), r = UUID()
-        check("opony: nic nieprzypisane — nic na desce", t.snapshot() == nil)
-        t.heard(f, name: "F", TyreReading(bar: 2.5, tempC: 20, battery: 1)); t.heard(r, name: "R", TyreReading(bar: 2.0, tempC: 20, battery: 1))
-        t.assign(f, to: .front); t.assign(r, to: .rear)
-        check("opony: próg ostrzeżenia", t.snapshot()?.front?.isLow == false && t.snapshot()?.rear?.isLow == true)
-        t.heard(f, name: "F", TyreReading(bar: 2.5, tempC: 20, battery: 1), at: Date().addingTimeInterval(-3600))
-        check("opony: stary odczyt oznaczony", t.snapshot()?.front?.isStale == true)
-        t.assign(f, to: .rear)
-        check("opony: jeden czujnik nie może być na dwóch kołach", t.assigned[.front] == nil && t.assigned[.rear] == f && TyreSensors(defaults: d).assigned == [.rear: f])
-        d.removePersistentDomain(forName: "tyretest")
     }
 
     // MARK: — Navigation

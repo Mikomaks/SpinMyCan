@@ -1,12 +1,12 @@
 // DashAlerts.swift
-// Warnings on the dash: engine too hot, ice, a new trouble code, low tyre pressure, phone
-// battery. Each one comes up once, and again only after it has gone away and come back.
+// Warnings on the dash: engine too hot, ice, a new trouble code, phone battery.
+// Each one comes up once, and again only after it has gone away and come back.
 
 import Foundation
 import UIKit
 
 struct DashAlerts {
-    enum Kind: String, CaseIterable { case coolant, ice, code, tyre, battery }
+    enum Kind: String, CaseIterable { case coolant, ice, code, battery }
 
     struct Input {
         var coolantC: Double?
@@ -14,13 +14,12 @@ struct DashAlerts {
         var speedKmh = 0.0
         var engineRunning = false
         var codes: StoredCodes?             // from frame 0x441; nil = not seen
-        var tyres: TyreSnapshot?
         var phoneBattery: Double?           // 0…1; nil = unknown
         var phoneCharging = false
     }
 
     /// ANCS-like categories of our own, so the banner can pick the icon and colour (DashOverlayPaint).
-    static func category(_ k: Kind) -> UInt8 { [.coolant: 200, .ice: 201, .code: 202, .tyre: 203, .battery: 204][k]! }
+    static func category(_ k: Kind) -> UInt8 { [.coolant: 200, .ice: 201, .code: 202, .battery: 204][k]! }
 
     private var active: Set<String> = []
     private var knownCodes: Set<String>?    // codes already there when we first looked are not news
@@ -58,12 +57,6 @@ struct DashAlerts {
                 }
             }
             knownCodes = now
-        }
-        for (key, wheel, name) in [("tyreF", i.tyres?.front, String(localized: "przód")), ("tyreR", i.tyres?.rear, String(localized: "tył"))] {
-            guard let w = wheel, !w.isStale else { continue }
-            if edge(key, on: w.isLow, off: !w.isLow) {
-                note(.tyre, String(format: String(localized: "Mało powietrza, %@: %.1f bar"), name, w.bar), String(localized: "Zwolnij i sprawdź oponę przy najbliższej okazji."))
-            }
         }
         if let b = i.phoneBattery, edge("battery", on: b <= 0.15 && !i.phoneCharging, off: b > 0.25 || i.phoneCharging) {
             note(.battery, String(localized: "Telefon: \(Int((b * 100).rounded()))% baterii"), String(localized: "Gdy padnie, zniknie deska i nawigacja. Podłącz ładowanie."))

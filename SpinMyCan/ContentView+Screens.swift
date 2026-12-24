@@ -282,7 +282,7 @@ extension ContentView {
                 }
             }
 
-            Text("Zatrzymaj się i rusz — pomiar startuje automatycznie. GPS + akcelerometr telefonu, zero zależności od motocykla.")
+            Text("Zatrzymaj się i rusz — pomiar startuje sam.")
                 .font(.caption).foregroundColor(.secondary)
 
             if perfMeter.runs.isEmpty {
